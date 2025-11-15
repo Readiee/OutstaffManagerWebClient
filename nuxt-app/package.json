@@ -1,0 +1,41 @@
+{
+  "name": "nuxt-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint --ext .js,.ts,.vue ./",
+    "fsd:graph": "fsd graph"
+  },
+  "dependencies": {
+    "nuxt": "^4.2.1",
+    "vue": "^3.5.24",
+    "vue-router": "^4.6.3",
+    "pinia": "^3.0.4",
+    "@pinia/nuxt": "^0.11.3",
+    "@vueuse/core": "^14.0.0",
+    "primevue": "^4.4.1",
+    "primeicons": "^7.0.0",
+    "tailwindcss": "^4.1.17",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6"
+  },
+  "devDependencies": {
+    "@feature-sliced/cli": "^1.0.0",
+    "@feature-sliced/eslint-config": "^0.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-feature-sliced": "^0.0.2",
+    "@nuxt/eslint-config": "^1.10.0",
+    "typescript": "^5.9.3",
+    "@typescript-eslint/eslint-plugin": "^8.46.4",
+    "@typescript-eslint/parser": "^8.46.4",
+    "eslint-plugin-vue": "^10.5.1",
+    "vite": "^7.2.2",
+    "postcss": "^8.5.6",
+    "autoprefixer": "^10.4.22"
+  }
+}
