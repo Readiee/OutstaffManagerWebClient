@@ -1,6 +1,8 @@
 <template>
   <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+<!--    <NuxtRouteAnnouncer />-->
+<!--    <NuxtWelcome />-->
+    <Button label="Verify" class="mt-10"/>
   </div>
 </template>
+  

@@ -1,0 +1,7 @@
+/* assets/css/tailwind.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PrimeUI for Tailwind */
+@import "tailwindcss-primeui";
