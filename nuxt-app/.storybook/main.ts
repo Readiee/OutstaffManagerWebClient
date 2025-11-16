@@ -1,17 +1,23 @@
-import type { StorybookConfig } from '@storybook-vue/nuxt';
+import type { StorybookConfig } from '@storybook/vue3-vite';
 
 const config: StorybookConfig = {
-  "stories": [
+  stories: [
     "../components/**/*.mdx",
     "../components/**/*.stories.@(js|jsx|ts|tsx|mdx)"
   ],
-  "addons": [
-    "@chromatic-com/storybook",
-    "@storybook/addon-docs"
+  addons: [
+    "@storybook/addon-essentials",
+    "@storybook/addon-interactions",
   ],
-  "framework": {
-    "name": "@storybook-vue/nuxt",
-    "options": {}
+
+  framework: {
+    name: '@storybook/vue3-vite',
+    options: {}
+  },
+
+  features: {
+    interactionsDebugger: true
   }
 };
+
 export default config;
