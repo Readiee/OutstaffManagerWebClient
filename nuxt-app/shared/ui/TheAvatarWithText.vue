@@ -26,7 +26,7 @@ const initial = computed(() => {
     />
     <div class="flex flex-col text-left overflow-hidden">
       <slot name="name">
-        <span class="font-semibold truncate">{{ name }}</span>
+        <span class="font-semibold text-sm truncate">{{ name }}</span>
         <slot name="tags">
 <TheTag v-if="tag" :value="tag" :severity="tagSeverity" size="small" />
         </slot>

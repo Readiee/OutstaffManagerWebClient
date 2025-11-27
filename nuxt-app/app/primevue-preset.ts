@@ -16,5 +16,12 @@ export const MyPreset = definePreset(Aura, {
             900: '{blue.900}',
             950: '{blue.950}'
         }
+    },
+    components: {
+        Card: {
+            root: {
+                class: 'border border-surface-200 dark:border-surface-700'
+            }
+        }
     }
 });

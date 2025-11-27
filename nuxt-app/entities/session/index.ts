@@ -1,5 +1,5 @@
-import TheUserItem from "./ui/TheUserItem.vue";
-import { useSessionStore } from "./model/store";
-import { User } from "./model/types";
+import { useSessionStore } from './model/store';
+import { type User, type Role } from './model/types';
+import TheUserItem from './ui/TheUserItem.vue';
 
-export { TheUserItem, useSessionStore, User };
+export { TheUserItem, useSessionStore, type User, type Role };
