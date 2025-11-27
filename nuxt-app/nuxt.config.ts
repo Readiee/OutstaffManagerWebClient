@@ -63,13 +63,6 @@ export default defineNuxtConfig({
 					darkModeSelector: 'system',
 					cssLayer: false
 				}
-			},
-			pt: {
-				Card: {
-					root: {
-						class: 'border border-surface-200 dark:border-surface-700'
-					}
-				}
 			}
 		}
 	}
