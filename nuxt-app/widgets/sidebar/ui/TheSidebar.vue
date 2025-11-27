@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import TheUserItem from "@entities/session/ui/TheUserItem.vue";
-import TheLogo from "@shared/ui/TheLogo.vue";
-import { useSessionStore } from "@entities/session/model/store";
+import { TheUserItem, useSessionStore } from "@entities/session";
 import { storeToRefs } from "pinia";
 import { ref, computed } from "vue";
+import { SessionRoleSwitcher } from "@features/session-role-switcher";
 
 const sessionStore = useSessionStore();
 const { user } = storeToRefs(sessionStore);
@@ -117,6 +116,10 @@ const bottomItems = ref([
     
     <!-- Bottom menu -->
     <template #end>
+        
+        <!-- FIXME: Remove Role Switcher Feature later -->
+        <SessionRoleSwitcher />
+
         <div class="mt-auto  flex flex-col gap-2 p-2">
             <a v-for="item in bottomItems" :key="item.label" v-ripple class="flex items-center p-3 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md transition-colors duration-200" @click="item.command">
                 <span :class="item.icon" />
