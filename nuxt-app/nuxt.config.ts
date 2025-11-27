@@ -1,6 +1,6 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import tailwindcss from '@tailwindcss/vite'
-import { MyPreset } from './app/primevue-preset'
+import { MyPreset, MyPT } from './app/primevue-preset'
 import path from 'path';
 import svgLoader from 'vite-svg-loader'
 
@@ -64,13 +64,7 @@ export default defineNuxtConfig({
 					cssLayer: false
 				}
 			},
-			pt: {
-				Card: {
-					root: {
-						class: 'border border-surface-200 dark:border-surface-700'
-					}
-				}
-			}
+			pt: MyPT
 		}
 	}
 })

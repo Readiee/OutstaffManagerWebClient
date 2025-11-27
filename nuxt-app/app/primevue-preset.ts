@@ -16,11 +16,13 @@ export const MyPreset = definePreset(Aura, {
             900: '{blue.900}',
             950: '{blue.950}'
         }
-    },
-    // FIXME: does nothing, necessary for Tailwind classes registration
-    components: {
-        Card: {
-            class: 'border border-surface-200 dark:border-surface-700' 
-        }
     }
 });
+
+export const MyPT = {
+    Card: {
+        root: {
+            class: 'border border-surface-200 dark:border-surface-700'
+        }
+    }
+};
