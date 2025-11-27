@@ -1,9 +1,24 @@
 <script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { CompanyRow, type Company, getCompanies } from '@entities/company';
+
+const companies = ref<Company[]>([]);
+
+onMounted(async () => {
+    companies.value = await getCompanies();
+});
 </script>
 
 <template>
   <div class="p-4">
-    <h1 class="text-2xl font-bold mb-4">Компании</h1>
-    <p>Здесь будет список компаний.</p>
+    <SectionHeader title="Компании">
+      <template #end>
+          <!-- TODO: CompanyFilters -->
+      </template>
+    </SectionHeader>
+    <div class="flex flex-col">
+    <CompanyRow v-for="company in companies" :key="company.id" :company="company" />
+    </div>
   </div>
 </template>
+  

@@ -1,12 +1,14 @@
+<script setup lang="ts">
+import { RecentProjectsList } from '@widgets/projects/recent-projects-list';
+import { SessionRoleSwitcher } from '@features/session-role-switcher';
+</script>
+
 <template>
-  <div class="p-4">
-    <h1 class="text-2xl font-bold mb-4">Главная страница</h1>
-    <p>Добро пожаловать в систему.</p>
+  <div class="p-4 flex flex-col gap-6">
+    <!-- Recent Projects Feature -->
+    <RecentProjectsList />
   </div>
 </template>
-
-<script setup>
-</script>
 
 <style scoped>
 </style>
