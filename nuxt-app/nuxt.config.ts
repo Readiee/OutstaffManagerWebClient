@@ -1,12 +1,36 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import tailwindcss from '@tailwindcss/vite'
 import Aura from '@primeuix/themes/aura'
+import path from 'path';
+import svgLoader from 'vite-svg-loader'
 
 export default defineNuxtConfig({
+	alias: {
+		'@app': path.resolve(__dirname, 'app'),
+		'@pages': path.resolve(__dirname, 'pages'),
+		'@widgets': path.resolve(__dirname, 'widgets'),
+		'@features': path.resolve(__dirname, 'features'),
+		'@entities': path.resolve(__dirname, 'entities'),
+		'@shared': path.resolve(__dirname, 'shared'),
+		'@assets': path.resolve(__dirname, 'app/assets'),
+	},
+	srcDir: 'app',
+	dir: {
+		pages: 'routes',
+		layouts: 'layouts',
+		assets: 'assets',
+		public: '../public'
+	},
+	components: [
+		{
+			path: path.resolve(__dirname, 'shared/ui'),
+			extensions: ['.vue'],
+		},
+	],
 	devtools: { enabled: true },
 	css: [
-		'@/assets/css/vars.css',
-		'@/assets/css/main.css',
+		'@assets/css/vars.css',
+		'@assets/css/main.css',
 		'primeicons/primeicons.css'
 	],
 	modules: [
@@ -15,7 +39,8 @@ export default defineNuxtConfig({
 	],
 	vite: {
 		plugins: [
-			tailwindcss()
+			tailwindcss(),
+			svgLoader()
 		]
 	},
 	build: {
@@ -25,7 +50,6 @@ export default defineNuxtConfig({
 	postcss: {
 		plugins: {
 			'postcss-import': {},
-			'@tailwindcss/postcss': {},
 			autoprefixer: {}
 		}
 	},
@@ -36,7 +60,8 @@ export default defineNuxtConfig({
 				preset: Aura,
 				options: {
 					prefix: 'p',
-					darkModeSelector: 'system'
+					darkModeSelector: 'system',
+					cssLayer: false
 				}
 			}
 		}

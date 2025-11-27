@@ -2,6 +2,13 @@
 
 /* Tailwind base/styles */
 @import "tailwindcss";
+@source "../../../pages";
+@source "../../../widgets";
+@source "../../../features";
+@source "../../../entities";
+@source "../../../shared";
+@source "../../../layers";
+@source "../../../components";
 
 /* Tailwind components (pre-PrimeVue so components can be inserted after) */
 /*@import "tailwindcss/components";*/
@@ -15,7 +22,3 @@
 
 /* Tailwind utilities */
 @import "tailwindcss/utilities";
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
