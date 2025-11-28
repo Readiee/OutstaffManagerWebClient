@@ -43,7 +43,7 @@ const tags = computed(() => {
 </script>
 
 <template>
-    <GeneralRow>
+    <GeneralRow class="cursor-pointer">
         <template #start>
             <TheAvatarWithText 
                 :image="company.avatar" 

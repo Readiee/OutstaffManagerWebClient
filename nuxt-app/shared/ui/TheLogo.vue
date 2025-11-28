@@ -11,12 +11,12 @@ const props = defineProps({
     type: String,
     default: "medium",
     validator: (value) =>
-      ["xs", "small", "medium", "large", "xlarge"].includes(value),
+      ["xsmall", "small", "medium", "large", "xlarge"].includes(value),
   },
 });
 
 const sizeMap = {
-  xs: "64px",
+  xsmall: "64px",
   small: "96px",
   medium: "144px",
   large: "192px",
