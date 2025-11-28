@@ -1,5 +1,15 @@
-import TheUserItem from "./ui/TheUserItem.vue";
-import { useSessionStore } from "./model/store";
-import { User } from "./model/types";
+import { useSessionStore } from './model/store';
+import { type User} from './model/types';
+import { type Role } from '@shared';
+import UserItem from './ui/UserItem.vue';
+import { loginUser, type LoginCredentials, type LoginResponse } from './api/auth';
 
-export { TheUserItem, useSessionStore, User };
+export { 
+    UserItem, 
+    useSessionStore, 
+    loginUser,
+    type User, 
+    type Role, 
+    type LoginCredentials,
+    type LoginResponse
+};

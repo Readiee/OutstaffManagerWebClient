@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import TheUserItem from "@entities/session/ui/TheUserItem.vue";
-import TheLogo from "@shared/ui/TheLogo.vue";
-import { useSessionStore } from "@entities/session/model/store";
+import { UserItem, useSessionStore } from "@entities/session";
+import { SessionRoleSwitcher } from "@features/session-role-switcher";
+import { ROLES } from "@shared";    
 import { storeToRefs } from "pinia";
 import { ref, computed } from "vue";
 
@@ -24,8 +24,7 @@ const userMenuItems = ref([
         label: 'Профиль',
         icon: 'pi pi-user',
         command: () => {
-            // Navigate to profile or show modal
-            console.log('Profile clicked');
+            navigateTo('/profile');
         }
     },
     {
@@ -55,7 +54,7 @@ const topItems = computed(() => {
         }
     ];
 
-    if (role === 'Менеджер') {
+    if (role === ROLES.MANAGER) {
         items.push({
             label: 'Компании',
             icon: 'pi pi-building',
@@ -103,20 +102,14 @@ const bottomItems = ref([
                 <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             </a>
         </router-link>
-        <!-- Menu item with command -->
-        <a v-else 
-            v-ripple 
-            class="flex items-center cursor-pointer" 
-            v-bind="props.action" 
-            @click="(event) => item.command && item.command({ originalEvent: event, item })">
-             <span :class="item.icon" />
-             <span class="ml-2">{{ item.label }}</span>
-             <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
-        </a>
     </template>
     
     <!-- Bottom menu -->
     <template #end>
+        
+        <!-- FIXME: Remove Role Switcher Feature later -->
+        <SessionRoleSwitcher />
+
         <div class="mt-auto  flex flex-col gap-2 p-2">
             <a v-for="item in bottomItems" :key="item.label" v-ripple class="flex items-center p-3 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md transition-colors duration-200" @click="item.command">
                 <span :class="item.icon" />
@@ -125,7 +118,7 @@ const bottomItems = ref([
             </a>
             
             <button @click="toggleUserMenu" v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md cursor-pointer transition-colors duration-200">
-                <TheUserItem :user="user"></TheUserItem>
+                <UserItem :user="user"></UserItem>
             </button>
         </div>
         

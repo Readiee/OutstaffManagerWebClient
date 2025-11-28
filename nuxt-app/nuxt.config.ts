@@ -1,6 +1,6 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import tailwindcss from '@tailwindcss/vite'
-import Aura from '@primeuix/themes/aura'
+import { MyPreset, MyPT } from './app/primevue-preset'
 import path from 'path';
 import svgLoader from 'vite-svg-loader'
 
@@ -57,13 +57,14 @@ export default defineNuxtConfig({
 		options: {
 			ripple: true,
 			theme: {
-				preset: Aura,
+				preset: MyPreset,
 				options: {
 					prefix: 'p',
 					darkModeSelector: 'system',
 					cssLayer: false
 				}
-			}
+			},
+			pt: MyPT
 		}
 	}
 })
