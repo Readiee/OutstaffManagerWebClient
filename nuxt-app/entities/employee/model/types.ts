@@ -5,6 +5,9 @@ export interface Skill {
     level: SkillLevel;
 }
 
+export type SelectionStatus = 'selected' | 'rejected' | 'none';
+export type ResumeStatus = 'original' | 'modified';
+
 export interface Employee {
     id: number;
     name: string;

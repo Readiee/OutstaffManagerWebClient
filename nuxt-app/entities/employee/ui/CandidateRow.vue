@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import type { Employee } from '../model/types';
+import type { Employee, SelectionStatus, ResumeStatus } from '../model/types';
 import { getSkillLevelSeverity, getSkillLevelPriority } from '@shared';
 import { computed } from 'vue';
-
-type SelectionStatus = 'selected' | 'rejected' | 'none';
-type ResumeStatus = 'original' | 'modified';
 
 const props = withDefaults(defineProps<{
     candidate: Employee;
@@ -67,8 +64,8 @@ const showResumeWarning = computed(() => {
                     <template #description>
                         <!-- Статус резюме -->
                         <div v-if="resumeStatusText" class="flex items-center gap-2 text-sm text-surface-500">
-                            <i v-if="showResumeWarning" class="pi pi-exclamation-triangle text-warn-500"></i>
-                            <i v-else class="pi pi-check text-success-500"></i>
+                            <i v-if="showResumeWarning" class="pi pi-exclamation-triangle" />
+                            <i v-else class="pi pi-check text-success-500" />
                             <span>{{ resumeStatusText }}</span>
                         </div>
                     </template>

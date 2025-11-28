@@ -19,7 +19,7 @@ const props = defineProps<{
             />
         </template>
         <template #end>
-            <i class="pi pi-chevron-right text-surface-400 ml-2"></i>
+            <i class="pi pi-chevron-right text-surface-400 ml-2" />
         </template>
     </GeneralRow>
 </template>
