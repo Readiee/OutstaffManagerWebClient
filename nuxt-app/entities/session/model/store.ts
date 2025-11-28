@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia';
-import type { User, Role } from './types';
+import type { User } from './types';
+import { Role, ROLES } from '@shared'; 
 import { ref, computed } from 'vue';
+import { loginUser, type LoginCredentials } from '../api/auth';
 
 
 export const useSessionStore = defineStore('session', () => {
@@ -8,15 +10,19 @@ export const useSessionStore = defineStore('session', () => {
     const user = ref<User | null>({
         id: 1,
         name: 'Алексей Пупынин',
-        role: 'Менеджер',
+        role: ROLES.MANAGER,
         email: 'alexey@example.com',
         avatar: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png'
     });
 
     const isAuthenticated = computed(() => !!user.value);
 
-    const login = (mockUser: User) => {
-        user.value = mockUser;
+    const login = async (credentials: LoginCredentials) => {
+        const response = await loginUser(credentials);
+        user.value = response.user;
+        // TODO: Store token when real API is implemented
+        // localStorage.setItem('token', response.token);
+        router.replace('/');
     };
 
     const logout = () => {

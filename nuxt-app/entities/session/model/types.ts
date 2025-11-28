@@ -1,4 +1,4 @@
-export type Role = 'Компания' | 'Сотрудник' | 'Менеджер';
+import type { Role } from '@shared';
 
 export interface User {
     id: number;

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSessionStore, type Role } from '@entities/session';
+import { ROLES } from '@shared';
 
 const sessionStore = useSessionStore();
 
@@ -15,21 +16,22 @@ const switchRole = (role: Role) => {
         icon="pi pi-refresh" 
         severity="secondary" 
         outlined 
-        @click="switchRole('Менеджер')"
+        @click="switchRole(ROLES.MANAGER)"
       />
       <Button 
         :label="`Employee View`" 
         icon="pi pi-refresh" 
         severity="secondary" 
         outlined 
-        @click="switchRole('Сотрудник')"
+        @click="switchRole(ROLES.EMPLOYEE)"
       />
       <Button 
         :label="`Company View`" 
         icon="pi pi-refresh" 
         severity="secondary" 
         outlined 
-        @click="switchRole('Компания')"
+        @click="switchRole(ROLES.COMPANY)"
       />
     </div>
 </template>
+

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { Project } from '../model/types';
 import { computed } from 'vue';
-import { pluralizeRoles } from '@shared/lib/pluralize';
+import { type Role, ROLES, pluralizeRoles } from '@shared';
 
 const props = defineProps<{
     project: Project;
     variant?: 'default' | 'compact';
-    role?: 'Менеджер' | 'Сотрудник' | 'Компания';
+    role?: Role;    
 }>();
 
 const statusSeverity = computed(() => {
@@ -43,14 +43,14 @@ const statusSeverity = computed(() => {
         <template #footer>
             <div class="flex justify-between">
                 <!-- Role-specific content -->
-                <div v-if="role === 'Менеджер'" class="flex flex-col gap-1">
+                <div v-if="role === ROLES.MANAGER" class="flex flex-col gap-1">
                     <span v-if="project.rolesCount" class="text-xs font-medium">{{ pluralizeRoles(project.rolesCount) }}</span>
                     <span v-if="project.createdAt" class="text-xs text-surface-400">Создано: {{ project.createdAt }}</span>
                 </div>
-                <div v-else-if="role === 'Сотрудник'" class="flex flex-col gap-1">
+                <div v-else-if="role === ROLES.EMPLOYEE" class="flex flex-col gap-1">
                     <span v-if="project.role" class="text-sm font-semibold">{{ project.role }}</span>
                 </div>
-                <div v-else-if="role === 'Компания'" class="flex flex-col gap-1">
+                <div v-else-if="role === ROLES.COMPANY" class="flex flex-col gap-1">
                     <span v-if="project.rolesCount" class="text-xs font-medium">{{ pluralizeRoles(project.rolesCount) }}</span>
                 </div>
                 <TheTag :value="project.status" :severity="statusSeverity" rounded></TheTag>
