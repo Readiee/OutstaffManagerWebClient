@@ -1,4 +1,4 @@
-export type ProjectStatus = 'Черновик' | 'Ожидает' | 'Согласование' | 'Активный' | 'Завершен' | 'Отменен';
+import type { ProjectStatus } from '@shared';
 
 export interface Project {
     id: number;
@@ -10,3 +10,4 @@ export interface Project {
     role?: string; // For "Employee" view
     rolesCount?: number; // For "Manager" and "Company" view
 }
+

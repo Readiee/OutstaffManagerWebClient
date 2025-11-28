@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Project } from '../model/types';
+import { type Role, ROLES, pluralizeRoles, getProjectStatusSeverity } from '@shared';
 import { computed } from 'vue';
-import { type Role, ROLES, pluralizeRoles } from '@shared';
 
 const props = defineProps<{
     project: Project;
@@ -10,15 +10,7 @@ const props = defineProps<{
 }>();
 
 const statusSeverity = computed(() => {
-    switch (props.project.status) {
-        case 'Черновик': return 'secondary';
-        case 'Ожидает': return 'warn';
-        case 'Согласование': return 'info';
-        case 'Активный': return 'success';
-        case 'Завершен': return 'contrast';
-        case 'Отменен': return 'danger';
-        default: return 'secondary';
-    }
+    return getProjectStatusSeverity(props.project.status);
 });
 </script>
 

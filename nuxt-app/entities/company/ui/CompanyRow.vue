@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Company } from '../model/types';
 import { computed } from 'vue';
-import { pluralizeProjects } from '@shared';
+import { pluralizeProjects, PROJECT_STATUSES, getProjectStatusSeverity } from '@shared';
 
 const props = defineProps<{
     company: Company;
@@ -13,28 +13,28 @@ const tags = computed(() => {
     if (props.company.draftProjectsCount !== undefined && props.company.draftProjectsCount !== 0) {
         result.push({ 
             value: `${props.company.draftProjectsCount} черновик`, 
-            severity: 'secondary' as const 
+            severity: getProjectStatusSeverity(PROJECT_STATUSES.DRAFT)
         });
     }
     
     if (props.company.awaitingProjectsCount !== undefined && props.company.awaitingProjectsCount !== 0) {
         result.push({ 
             value: `${props.company.awaitingProjectsCount} ожидает`, 
-            severity: 'warn' as const 
+            severity: getProjectStatusSeverity(PROJECT_STATUSES.AWAITING)
         });
     }
     
     if (props.company.approvalProjectsCount !== undefined && props.company.approvalProjectsCount !== 0) {
         result.push({ 
             value: `${props.company.approvalProjectsCount} на согласовании`, 
-            severity: 'info' as const 
+            severity: getProjectStatusSeverity(PROJECT_STATUSES.APPROVAL)
         });
     }
     
     if (props.company.activeProjectsCount !== undefined && props.company.activeProjectsCount !== 0) {
         result.push({ 
             value: `${props.company.activeProjectsCount} активный`, 
-            severity: 'success' as const 
+            severity: getProjectStatusSeverity(PROJECT_STATUSES.ACTIVE)
         });
     }
     

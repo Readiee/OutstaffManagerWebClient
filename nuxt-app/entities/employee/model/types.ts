@@ -1,4 +1,4 @@
-export type SkillLevel = 'junior' | 'middle' | 'senior';
+import type { SkillLevel } from '@shared';
 
 export interface Skill {
     name: string;

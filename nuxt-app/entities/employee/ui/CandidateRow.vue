@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { Employee, Skill, SkillLevel } from '../model/types';
+import type { Employee } from '../model/types';
+import { getSkillLevelSeverity, getSkillLevelPriority } from '@shared';
 import { computed } from 'vue';
 
 type SelectionStatus = 'selected' | 'rejected' | 'none';
@@ -16,28 +17,11 @@ const props = withDefaults(defineProps<{
     maxSkills: 10
 });
 
-const skillLevelToSeverity = (level: SkillLevel): 'success' | 'warn' | 'danger' => {
-    switch (level) {
-        case 'senior':
-            return 'danger';
-        case 'middle':
-            return 'warn';
-        case 'junior':
-            return 'success';
-    }
-};
-
 const displayedSkills = computed(() => {
     if (!props.candidate.skills) return [];
     
-    const levelPriority: Record<SkillLevel, number> = {
-        'senior': 3,
-        'middle': 2,
-        'junior': 1
-    };
-    
     return [...props.candidate.skills]
-        .sort((a, b) => levelPriority[b.level] - levelPriority[a.level])
+        .sort((a, b) => getSkillLevelPriority(b.level) - getSkillLevelPriority(a.level))
         .slice(0, props.maxSkills);
 });
 
@@ -75,7 +59,7 @@ const showResumeWarning = computed(() => {
                                 v-for="skill in displayedSkills"
                                 :key="skill.name"
                                 :value="skill.name"
-                                :severity="skillLevelToSeverity(skill.level)"
+                                :severity="getSkillLevelSeverity(skill.level)"
                                 size="small"
                             />
                         </div>
