@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { EmployeesPage } from '@pages/employees';
+
+definePageMeta({
+  layout: 'default',
+  middleware: 'auth'
+});
 </script>
 
 <template>

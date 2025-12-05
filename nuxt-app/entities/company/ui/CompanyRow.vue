@@ -62,7 +62,7 @@ const tags = computed(() => {
                     :severity="tag.severity"
                     size="small"
                 />
-                <i class="pi pi-chevron-right text-surface-400 ml-2"></i>
+                <i class="pi pi-chevron-right text-surface-400 ml-2" />
             </div>
         </template>
     </GeneralRow>
