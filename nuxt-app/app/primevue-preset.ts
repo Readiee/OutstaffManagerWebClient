@@ -22,7 +22,7 @@ export const MyPreset = definePreset(Aura, {
 export const MyPT = {
     Card: {
         root: {
-            class: 'border border-surface-200 dark:border-surface-700'
+            class: 'border border-surface-200 dark:border-surface-700 shadow-none'
         }
     }
 };

@@ -3,6 +3,7 @@ import type { Project } from '../model/types';
 import { type Role, getProjectStatusSeverity } from '@shared';
 import { computed } from 'vue';
 import ProjectRoleInfo from './ProjectRoleInfo.vue';
+import { ROLES } from '@shared';
 
 const props = defineProps<{
     project: Project;
@@ -20,15 +21,33 @@ const statusSeverity = computed(() => {
         <template #title>
             <div class="flex justify-between items-start gap-2">
                 <div class="flex flex-col w-full">
-                    <span class="text-lg font-semibold leading-6 mb-2 line-clamp-2">{{ project.title }}</span>
-                    <div class="text-sm font-medium">{{ project.company }}</div>
+                    <span 
+                        class="text-lg font-semibold leading-6 mb-2"
+                        :class="variant === 'compact' ? 'line-clamp-1' : 'line-clamp-2'"
+                    >
+                        {{ project.title }}
+                    </span>
+                    <div 
+                        v-if="project.company && role !== ROLES.COMPANY && !(variant === 'compact' && role === ROLES.MANAGER)" 
+                        class="text-sm font-medium"
+                    >
+                        {{ project.company }}
+                    </div>
                 </div>
-                <Avatar v-if="project.company" :label="project.company.substring(0, 2).toUpperCase()" shape="circle" class="bg-surface-200 text-surface-600 dark:bg-surface-700 dark:text-surface-200 shrink-0" />
+                <Avatar 
+                    v-if="project.company && role !== ROLES.COMPANY && !(variant === 'compact' && role === ROLES.MANAGER)" 
+                    :label="project.company.substring(0, 2).toUpperCase()" 
+                    shape="circle" 
+                    class="bg-surface-200 text-surface-600 dark:bg-surface-700 dark:text-surface-200 shrink-0" 
+                />
             </div>
         </template>
 
         <template #subtitle>
-            <p class="text-sm line-clamp-3 mb-2">
+            <p 
+                class="text-sm mb-2"
+                :class="variant === 'compact' ? 'line-clamp-2' : 'line-clamp-3'"
+            >
                 {{ project.description }}
             </p>
         </template>

@@ -1,1 +1,1 @@
-export type SkillLevel = 'junior' | 'middle' | 'senior';
+export type SkillLevel = 'junior' | 'middle' | 'senior' | 'any';

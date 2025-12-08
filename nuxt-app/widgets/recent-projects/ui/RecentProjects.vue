@@ -35,7 +35,7 @@ const responsiveOptions = ref([
     <section class="recent-projects">
         <SectionHeader title="Недавние проекты">
             <template #actions>
-                <Button size="small" label="Все проекты" @click="navigateTo('/projects')" icon="pi pi-chevron-right" iconPos="right" />
+                <Button label="Все проекты" @click="navigateTo('/projects')" icon="pi pi-chevron-right" iconPos="right" />
             </template>
         </SectionHeader>
         
