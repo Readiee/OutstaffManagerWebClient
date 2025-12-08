@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import type { ProjectRole } from '@entities/project-role';
+import RoleRow from '@entities/project-role/ui/RoleRow.vue';
+import { DeleteProjectRoleButton } from '@features/project-role/delete';
+import { type Role, ROLES, SELECTION_STATUSES } from '@shared';
+
+const props = defineProps<{
+    role: ProjectRole;
+    userRole: Role;
+    projectId?: number; // Optional: only manager needs it for deletion
+    companyId?: number; // Needed for routing
+}>();
+
+const emit = defineEmits<{
+    (e: 'refresh'): void; // Changed from delete to refresh
+    (e: 'viewResume', roleId: number): void;
+}>();
+
+const router = useRouter();
+
+const isManager = computed(() => props.userRole === ROLES.MANAGER);
+const isEmployee = computed(() => props.userRole === ROLES.EMPLOYEE);
+const isClient = computed(() => props.userRole === ROLES.COMPANY);
+
+const handleConfigure = () => {
+    if (props.companyId && props.projectId) {
+        router.push(`/companies/${props.companyId}/projects/${props.projectId}/roles?role=${props.role.id}`);
+    } else {
+        console.warn('Missing companyId or projectId for routing');
+    }
+};
+</script>
+
+<template>
+    <RoleRow :role="role">
+        <template #actions>
+            <!-- Manager actions -->
+            <template v-if="isManager">
+                <Button 
+                    label="Настроить" 
+                    icon="pi pi-cog" 
+                    severity="secondary"
+                    outlined
+                    size="small"
+                    @click="handleConfigure"
+                />
+                <DeleteProjectRoleButton 
+                    v-if="projectId"
+                    :projectId="projectId" 
+                    :roleId="role.id" 
+                    @deleted="emit('refresh')" 
+                />
+            </template>
+            
+            <!-- Employee actions -->
+            <template v-if="isEmployee">
+                <Tag 
+                    :value="role.selectionStatus" 
+                    :severity="role.selectionStatus === SELECTION_STATUSES.SELECTED ? 'success' : 'secondary'"
+                />
+                <Button 
+                    label="Подробнее" 
+                    icon="pi pi-chevron-right" 
+                    iconPos="right"
+                    severity="secondary"
+                    outlined
+                    size="small"
+                    @click="handleConfigure"
+                />
+            </template>
+            
+            <!-- Client actions -->
+            <template v-if="isClient">
+                <Button 
+                    label="Подробнее" 
+                    icon="pi pi-chevron-right" 
+                    iconPos="right"
+                    severity="secondary"
+                    outlined
+                    size="small"
+                    @click="handleConfigure"
+                />
+            </template>
+        </template>
+        
+        <template #footer>
+            <!-- Manager footer -->
+            <template v-if="isManager">
+                <div v-if="role.candidatesCount === 0" class="flex items-center gap-2 text-orange-600">
+                    <i class="pi pi-exclamation-triangle text-sm" />
+                    <span class="text-sm">Кандидаты не назначены</span>
+                </div>
+                <div v-else class="text-sm text-surface-600 dark:text-surface-400">
+                    {{ role.candidatesCount }} кандидатов
+                </div>
+            </template>
+            
+            <!-- Employee footer -->
+            <template v-if="isEmployee">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i v-if="role.resumeStatus === 'Оригинальное резюме'" class="pi pi-check-circle text-green-600 text-sm" />
+                        <i v-else class="pi pi-exclamation-triangle text-orange-600 text-sm" />
+                        <span class="text-sm text-surface-600 dark:text-surface-400">
+                            {{ role.resumeStatus }}
+                        </span>
+                    </div>
+                    <Button 
+                        label="Резюме" 
+                        link 
+                        size="small"
+                        icon="pi pi-chevron-right"
+                        iconPos="right"
+                        @click="emit('viewResume', role.id)"
+                    />
+                </div>
+            </template>
+            
+            <!-- Client footer -->
+            <template v-if="isClient && role.selectedCandidate">
+                <div class="flex items-center gap-3">
+                    <Chip :label="role.selectedCandidate.name" :image="role.selectedCandidate.avatar" />
+                    <Button 
+                        label="Резюме" 
+                        link 
+                        size="small"
+                        icon="pi pi-chevron-right"
+                        iconPos="right"
+                        @click="emit('viewResume', role.id)"
+                    />
+                </div>
+            </template>
+        </template>
+    </RoleRow>
+</template>

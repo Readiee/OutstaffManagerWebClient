@@ -1,3 +1,11 @@
-import ProjectsPage from './ui/ProjectsPage.vue';
+import ProjectsGridPage from './ui/ProjectsGridPage.vue';
+import ProjectsManagementPage from './ui/ProjectsManagementPage.vue';
+import ProjectsEmployeePage from './ui/ProjectsEmployeePage.vue';
+import ProjectsCompanyPage from './ui/ProjectsCompanyPage.vue';
 
-export { ProjectsPage };
+export {
+    ProjectsGridPage,
+    ProjectsManagementPage,
+    ProjectsEmployeePage,
+    ProjectsCompanyPage
+};

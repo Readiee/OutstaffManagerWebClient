@@ -1,154 +1,125 @@
+// TODO: Заменить на реальные API-вызовы при подключении backend
+
 import type { Project } from '../model/types';
-
-// TODO: Replace with real API calls when backend is ready
-
-/**
- * Mock data for projects
- */
-const mockProjects: Project[] = [
-    {
-        id: 1,
-        title: 'Разработка мобильного приложения',
-        company: 'ООО "ТехноСофт"',
-        description: 'Создание кроссплатформенного мобильного приложения для управления задачами с интеграцией облачных сервисов',
-        status: 'Активный',
-        createdAt: '15.11.2024',
-        rolesCount: 5,
-        role: 'Frontend Developer'
-    },
-    {
-        id: 2,
-        title: 'Внедрение CRM системы',
-        company: 'ПАО "Инновации"',
-        description: 'Разработка и внедрение корпоративной CRM системы для автоматизации работы с клиентами',
-        status: 'Согласование',
-        createdAt: '10.11.2024',
-        rolesCount: 3
-    },
-    {
-        id: 3,
-        title: 'Модернизация веб-портала',
-        company: 'АО "Цифровые решения"',
-        description: 'Обновление дизайна и функционала корпоративного веб-портала с миграцией на современный стек технологий',
-        status: 'Ожидает',
-        createdAt: '08.11.2024',
-        rolesCount: 7,
-        role: 'UI/UX Designer'
-    },
-    {
-        id: 4,
-        title: 'Система аналитики данных',
-        company: 'ООО "ДатаПро"',
-        description: 'Разработка платформы для сбора, обработки и визуализации больших объемов данных',
-        status: 'Активный',
-        createdAt: '05.11.2024',
-        rolesCount: 4
-    },
-    {
-        id: 5,
-        title: 'Интернет-магазин электроники',
-        company: 'ИП Петров А.С.',
-        description: 'Создание полнофункционального интернет-магазина с системой оплаты и доставки',
-        status: 'Черновик',
-        createdAt: '01.11.2024',
-        rolesCount: 2,
-        role: 'Backend Developer'
-    },
-    {
-        id: 6,
-        title: 'Автоматизация складского учета',
-        company: 'ООО "Логистика+"',
-        description: 'Разработка системы автоматизации складских операций с интеграцией сканеров штрих-кодов',
-        status: 'Завершен',
-        createdAt: '20.10.2024',
-        rolesCount: 3
-    },
-    {
-        id: 7,
-        title: 'Образовательная платформа',
-        company: 'НОУ "Знание"',
-        description: 'Создание онлайн-платформы для дистанционного обучения с видеоконференциями и тестированием',
-        status: 'Активный',
-        createdAt: '18.10.2024',
-        rolesCount: 6,
-        role: 'Full Stack Developer'
-    },
-    {
-        id: 8,
-        title: 'Система бронирования отелей',
-        company: 'ООО "ТурСервис"',
-        description: 'Разработка платформы для онлайн-бронирования номеров в отелях с интеграцией платежных систем',
-        status: 'Отменен',
-        createdAt: '15.10.2024',
-        rolesCount: 4
-    },
-    {
-        id: 9,
-        title: 'Корпоративный мессенджер',
-        company: 'ПАО "КомТех"',
-        description: 'Создание защищенного корпоративного мессенджера с шифрованием и файловым хранилищем',
-        status: 'Согласование',
-        createdAt: '12.10.2024',
-        rolesCount: 5
-    },
-    {
-        id: 10,
-        title: 'Приложение для фитнес-трекинга',
-        company: 'ООО "ЗдоровьеТех"',
-        description: 'Разработка мобильного приложения для отслеживания физической активности и питания',
-        status: 'Активный',
-        createdAt: '08.10.2024',
-        rolesCount: 3,
-        role: 'Mobile Developer'
-    },
-    {
-        id: 11,
-        title: 'Платформа для фриланса',
-        company: 'ИП Сидорова М.В.',
-        description: 'Создание маркетплейса для поиска исполнителей и заказчиков фриланс-услуг',
-        status: 'Черновик',
-        createdAt: '05.10.2024',
-        rolesCount: 8
-    },
-    {
-        id: 12,
-        title: 'Система управления проектами',
-        company: 'АО "ПроектМенеджмент"',
-        description: 'Разработка комплексной системы для планирования, контроля и отчетности по проектам',
-        status: 'Ожидает',
-        createdAt: '01.10.2024',
-        rolesCount: 6,
-        role: 'Project Manager'
-    }
-];
+import { mockProjects } from '../lib/mock-db';
 
 /**
- * Get all projects
- * @returns Promise with array of projects
+ * Параметры фильтрации/сортировки для API
+ * TODO: Передавать эти параметры на backend при реальной интеграции
  */
-export async function getProjects(): Promise<Project[]> {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 300));
-    return [...mockProjects];
+export interface ProjectQueryParams {
+    search?: string;
+    status?: string;
+    sort?: 'newest' | 'oldest';
+    companyId?: number;
+    page?: number;
+    limit?: number;
 }
 
 /**
- * Get recent projects (last 6)
- * @returns Promise with array of recent projects
+ * Получить все проекты
+ * TODO: GET /api/projects с параметрами фильтрации
+ */
+export async function getProjects(params?: ProjectQueryParams): Promise<Project[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    // TODO: Заменить на API запрос: api.get('/projects', { params })
+    let result = [...mockProjects];
+    
+    // Фильтрация (TODO: будет на стороне backend)
+    if (params?.search) {
+        const query = params.search.toLowerCase();
+        result = result.filter(p => 
+            p.title.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+        );
+    }
+    if (params?.status) {
+        result = result.filter(p => p.status === params.status);
+    }
+    if (params?.companyId) {
+        result = result.filter(p => p.companyId === params.companyId);
+    }
+    
+    // Сортировка (TODO: будет на стороне backend)
+    if (params?.sort === 'oldest') {
+        result.reverse();
+    }
+    
+    return result;
+}
+
+/**
+ * Получить недавние проекты
+ * TODO: GET /api/projects?recent=true&limit=6
  */
 export async function getRecentProjects(): Promise<Project[]> {
-    // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 300));
     return mockProjects.slice(0, 6);
 }
 
 /**
- * Get project by ID
- * @param id - Project ID
- * @returns Promise with project or null if not found
+ * Получить проект по ID
+ * TODO: GET /api/projects/:id
  */
 export async function getProjectById(id: number): Promise<Project | null> {
-    // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 300));
     return mockProjects.find(project => project.id === id) || null;
+}
+
+/**
+ * Получить проекты компании
+ * TODO: GET /api/companies/:companyId/projects
+ */
+export async function getProjectsByCompany(companyId: number, params?: ProjectQueryParams): Promise<Project[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    // TODO: Заменить на API запрос
+    let result = mockProjects.filter(p => p.companyId === companyId);
+    
+    if (params?.search) {
+        const query = params.search.toLowerCase();
+        result = result.filter(p => 
+            p.title.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+        );
+    }
+    if (params?.status) {
+        result = result.filter(p => p.status === params.status);
+    }
+    if (params?.sort === 'oldest') {
+        result.reverse();
+    }
+    
+    return result;
+}
+
+/**
+ * Получить проекты менеджера
+ * TODO: GET /api/manager/projects
+ */
+export async function getManagerProjects(params?: ProjectQueryParams): Promise<Project[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    // TODO: Заменить на API запрос с авторизацией менеджера
+    return getProjects(params);
+}
+
+/**
+ * Получить проекты сотрудника
+ * TODO: GET /api/employee/projects
+ */
+export async function getEmployeeProjects(params?: ProjectQueryParams): Promise<Project[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    // TODO: Заменить на API запрос, вернёт только проекты где сотрудник назначен
+    return mockProjects.filter(p => p.role !== undefined);
+}
+
+/**
+ * Получить проекты клиента/компании
+ * TODO: GET /api/client/projects
+ */
+export async function getClientProjects(params?: ProjectQueryParams): Promise<Project[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    // TODO: Заменить на API запрос, вернёт проекты текущей компании
+    return mockProjects.slice(0, 5);
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useRoute } from 'nuxt/app';
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
+import { getCompanyById } from '@entities/company';
+import { getProjectById } from '@entities/project';
 
 const route = useRoute();
 
@@ -10,41 +12,94 @@ const home = ref({
     route: '/'
 });
 
+const companyName = ref<string | null>(null);
+const projectName = ref<string | null>(null);
+
+const loadDynamicNames = async () => {
+    const path = route?.path || '';
+    const parts = path.split('/').filter(Boolean);
+    
+    // Load company name if in /companies/:id route
+    const companiesIndex = parts.indexOf('companies');
+    if (companiesIndex !== -1 && parts[companiesIndex + 1]) {
+        const companyId = Number(parts[companiesIndex + 1]);
+        if (!isNaN(companyId)) {
+            const company = await getCompanyById(companyId);
+            companyName.value = company?.name || null;
+        }
+    } else {
+        companyName.value = null;
+    }
+    
+    // Load project name from query param
+    const projectId = route.query.project;
+    if (projectId) {
+        const project = await getProjectById(Number(projectId));
+        projectName.value = project?.title || null;
+    } else {
+        projectName.value = null;
+    }
+};
+
+watch(() => [route.path, route.query.project], loadDynamicNames, { immediate: true });
+
 const breadcrumbItems = computed(() => {
     const path = route?.path;
     if (!path) return [];
     
     const parts = path.split('/').filter(Boolean);
+    const items: { label: string; route: string }[] = [];
     
-    return parts.map((part: string, index: number) => {
-        const to = '/' + parts.slice(0, index + 1).join('/');
-        let label = part;
-
-        // Simple mapping for demo purposes. 
-        // In a real app, this might come from route meta or a translation file.
-        switch (part) {
-            case 'employees':
-                label = 'Сотрудники';
-                break;
-            case 'projects':
-                label = 'Проекты';
-                break;
-            case 'companies':
-                label = 'Компании';
-                break;
-            case 'notifications':
-                label = 'Уведомления';
-                break;
-            case 'dashboard':
-                label = 'Главная';
-                break;
+    for (let i = 0; i < parts.length; i++) {
+        const part = parts[i]!;
+        const to = '/' + parts.slice(0, i + 1).join('/');
+        let label: string = part;
+        
+        // Check if this is a dynamic segment (company ID)
+        if (parts[i - 1] === 'companies' && !isNaN(Number(part))) {
+            if (companyName.value) {
+                label = companyName.value;
+            } else {
+                label = `Компания ${part}`;
+            }
+        } else {
+            switch (part) {
+                case 'employees':
+                    label = 'Сотрудники';
+                    break;
+                case 'projects':
+                    label = 'Проекты';
+                    break;
+                case 'companies':
+                    label = 'Компании';
+                    break;
+                case 'notifications':
+                    label = 'Уведомления';
+                    break;
+                case 'dashboard':
+                    label = 'Главная';
+                    break;
+                case 'roles':
+                    label = 'Роли';
+                    break;
+            }
         }
-
-        return {
-            label: label.charAt(0).toUpperCase() + label.slice(1),
+        
+        items.push({
+            label: label ? label.charAt(0).toUpperCase() + label.slice(1) : part,
             route: to
-        };
-    });
+        });
+    }
+    
+    // Add project name from query if present
+    if (projectName.value && route.query.project) {
+        items.push({
+            label: projectName.value,
+            route: route.fullPath
+        });
+    }
+    
+    return items;
 });
 </script>
 

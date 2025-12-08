@@ -1,5 +1,29 @@
 import ProjectCard from './ui/ProjectCard.vue';
-import type { Project, ProjectStatus } from './model/types';
-import { getProjects, getRecentProjects } from './api';
+import type { Project } from './model/types';
+import { 
+    getProjects, 
+    getRecentProjects, 
+    getProjectById, 
+    getProjectsByCompany, 
+    getManagerProjects,
+    getEmployeeProjects,
+    getClientProjects,
+    type ProjectQueryParams
+} from './api';
 
-export { ProjectCard, type Project, type ProjectStatus, getProjects, getRecentProjects };
+export { 
+    ProjectCard, 
+    type Project,
+    type ProjectQueryParams,
+    getProjects, 
+    getRecentProjects, 
+    getProjectById, 
+    getProjectsByCompany, 
+    getManagerProjects,
+    getEmployeeProjects,
+    getClientProjects,
+};
+
+// Экспорт mock данных для features (CUD операций)
+import { mockProjects } from './lib/mock-db';
+export { mockProjects };

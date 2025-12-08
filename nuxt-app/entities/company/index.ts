@@ -1,5 +1,9 @@
-import { getCompanies } from './api';
+import { getCompanies, getCompanyById } from './api';
+import CompanyRow from './ui/CompanyRow.vue';
+import CompanyInfoCard from './ui/CompanyInfoCard.vue';
+import { type Company } from './model/types';
 
-export { type Company } from './model/types';
-export { default as CompanyRow } from './ui/CompanyRow.vue';
-export { getCompanies };
+export { CompanyRow };
+export { CompanyInfoCard };
+export { getCompanies, getCompanyById };
+export { type Company };

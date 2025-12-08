@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ProjectsPage } from '@pages/projects';
+import { ProjectsManagementPage } from '@pages/projects';
 
 definePageMeta({
   layout: 'default',
@@ -8,5 +8,5 @@ definePageMeta({
 </script>
 
 <template>
-  <ProjectsPage />
+  <ProjectsManagementPage />
 </template>
