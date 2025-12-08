@@ -42,8 +42,7 @@ const isClient = computed(() => props.userRole === ROLES.COMPANY);
 
 const isReadonly = computed(() => {
     if (!isManager.value) return true;
-    if (project.value?.status !== PROJECT_STATUSES.DRAFT) return true;
-    return false;
+    return project.value?.status !== PROJECT_STATUSES.DRAFT;
 });
 
 const isDraft = computed(() => project.value?.status === PROJECT_STATUSES.DRAFT);
