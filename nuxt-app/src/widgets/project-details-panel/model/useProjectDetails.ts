@@ -8,7 +8,7 @@ import { useAddProjectRole } from '@features/project-role/add';
 
 
 interface UseProjectDetailsProps {
-    projectId: Ref<number | null>;
+    projectId: Ref<number | undefined>;
     userRole: Ref<Role>;
     companyId: Ref<number | undefined>;
     emit: (event: any, ...args: any[]) => void;

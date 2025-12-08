@@ -10,7 +10,7 @@ import ProjectReadonlyInfo from './components/ProjectReadonlyInfo.vue';
 import ProjectRolesManager from './components/ProjectRolesManager.vue';
 
 const props = defineProps<{
-    projectId: number | null;
+    projectId: number | undefined;
     companyId?: number;
     userRole: Role;
 }>();

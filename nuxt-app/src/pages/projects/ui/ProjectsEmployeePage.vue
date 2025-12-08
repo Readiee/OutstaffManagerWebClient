@@ -13,7 +13,7 @@ const loading = ref(true);
 const selectedProjectId = computed({
     get: () => {
         const p = route.query.project;
-        return p ? Number(p) : null;
+        return p ? Number(p) : undefined;
     },
     set: (val) => {
         if (val) {
