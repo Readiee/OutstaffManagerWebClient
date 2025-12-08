@@ -55,7 +55,6 @@ onMounted(loadData);
         
         <template #right-panel>
             <ProjectDetailsPanel 
-                v-if="selectedProjectId"
                 :projectId="selectedProjectId"
                 :userRole="ROLES.EMPLOYEE"
             />

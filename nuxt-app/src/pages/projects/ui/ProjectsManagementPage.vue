@@ -24,8 +24,10 @@ const selectedProjectId = ref<number | null>(null);
 
 const { createDraft, isCreating } = useCreateDraftProject();
 
-const loadData = async () => {
-    loading.value = true;
+const loadData = async (silent: boolean = false) => {
+    if (!silent) {
+        loading.value = true;
+    }
     
     company.value = await getCompanyById(companyId.value);
     if (!company.value) {
@@ -33,14 +35,16 @@ const loadData = async () => {
         return;
     }
     
-    // TODO: Передавать параметры фильтрации на backend
+    // TODO: Передавать параметры фильтрации на backend (params: ProjectQueryParams)
     projects.value = await getProjectsByCompany(companyId.value);
     
     if (selectedProjectIdFromQuery.value) {
         selectedProjectId.value = selectedProjectIdFromQuery.value;
     }
     
-    loading.value = false;
+    if (!silent) {
+        loading.value = false;
+    }
 };
 
 const handleSelectProject = (projectId: number) => {
@@ -65,7 +69,12 @@ const handleSubmitProject = () => {
 
 onMounted(loadData);
 
-watch(companyId, loadData);
+watch(companyId, () => loadData(false));
+watch(selectedProjectIdFromQuery, () => {
+    if (selectedProjectIdFromQuery.value === null) {
+        selectedProjectId.value = null;
+    }
+});
 </script>
 
 <template>
@@ -95,7 +104,7 @@ watch(companyId, loadData);
                 :projectId="selectedProjectId"
                 :companyId="company?.id"
                 :userRole="ROLES.MANAGER"
-                @update-list="loadData"
+                @update-list="() => loadData(true)"
                 @submit="handleSubmitProject"
             />
         </template>

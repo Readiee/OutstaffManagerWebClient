@@ -119,7 +119,7 @@ const handleConfigure = () => {
             <!-- Client footer -->
             <template v-if="isClient && role.selectedCandidate">
                 <div class="flex items-center gap-3">
-                    <Chip :label="role.selectedCandidate.name" :image="role.selectedCandidate.avatar" />
+                    <Chip class="text-sm" :label="role.selectedCandidate.name" :image="role.selectedCandidate.avatar" />
                     <Button 
                         label="Резюме" 
                         link 

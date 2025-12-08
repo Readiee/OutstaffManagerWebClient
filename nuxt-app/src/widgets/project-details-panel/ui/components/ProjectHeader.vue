@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Project } from '@entities/project';
 import { getProjectStatusSeverity } from '@shared';
+import { type Role, ROLES } from '@shared';
 
 defineProps<{
     project: Project;
-    isManager: boolean;
+    role: Role;
     isDraft: boolean;
 }>();
 </script>
@@ -18,7 +19,7 @@ defineProps<{
         <span class="text-sm text-surface-500">
             Создан: {{ project.createdAt }}
         </span>
-         <div v-if="!isManager" class="flex items-center gap-2 ml-auto">
+        <div v-if="role === ROLES.EMPLOYEE" class="flex items-center gap-2 ml-auto">
              <Avatar 
                 v-if="project.company"
                 :label="project.company.substring(0, 2).toUpperCase()" 
@@ -28,7 +29,7 @@ defineProps<{
             />
             <span class="text-sm font-medium">{{ project.company }}</span>
         </div>
-         <span v-else-if="!isDraft" class="text-sm font-semibold text-surface-500 ml-auto">
+        <span v-else-if="role === ROLES.MANAGER && !isDraft" class="text-sm font-semibold text-surface-500 ml-auto">
             <span class="ml-4">Только для чтения</span>
         </span>
     </div>
