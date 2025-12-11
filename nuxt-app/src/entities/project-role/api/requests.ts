@@ -1,7 +1,7 @@
 import { apiClient } from '@shared';
 import type { ProjectRole } from '../model/types';
 import { mapRole } from './mappers';
-import type { RoleBackend } from './types';
+import type { RoleResponse } from './types';
 
 
 /**
@@ -9,7 +9,7 @@ import type { RoleBackend } from './types';
  * GET /project/:projectId/role
  */
 export async function getProjectRoles(projectId: number): Promise<ProjectRole[]> {
-    const response = await apiClient<RoleBackend[]>(`/project/${projectId}/role`, {
+    const response = await apiClient<RoleResponse[]>(`/project/${projectId}/role`, {
         method: 'GET'
     });
     return response.map(mapRole);

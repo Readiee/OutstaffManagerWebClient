@@ -7,7 +7,7 @@ export type ProjectQueryParams = {
     limit?: number;
 }
 
-export type ProjectBackend = {
+export type ProjectResponse = {
     id: number;
     name: string;
     client_id: number;

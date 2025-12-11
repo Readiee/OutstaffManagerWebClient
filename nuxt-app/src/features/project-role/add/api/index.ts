@@ -1,7 +1,7 @@
 import { apiClient } from '@shared';
 import type { ProjectRole } from '@entities/project-role';
 import { mapRole } from '@entities/project-role/api/mappers';
-import type { CreateRoleDTO, RoleBackend } from '@entities/project-role/api/types';
+import type { CreateRoleDTO, RoleResponse } from '@entities/project-role/api/types';
 
 /**
  * Добавить роль в проект
@@ -12,7 +12,7 @@ export async function addProjectRole(projectId: number, roleTitle: string): Prom
         name: roleTitle
     };
 
-    const response = await apiClient<RoleBackend>(`/project/${projectId}/role`, {
+    const response = await apiClient<RoleResponse>(`/project/${projectId}/role`, {
         method: 'POST',
         body: data
     });

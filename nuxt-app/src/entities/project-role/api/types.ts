@@ -1,4 +1,4 @@
-export type RoleBackend = {
+export type RoleResponse = {
     id: number;
     name: string;
     description: string;

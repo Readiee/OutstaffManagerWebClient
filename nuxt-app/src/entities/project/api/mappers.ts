@@ -1,8 +1,8 @@
 import type { Project } from '../model/types';
 import type { ProjectStatus } from '@shared';
-import type { ProjectBackend } from './types';
+import type { ProjectResponse } from './types';
 
-export function mapProject(p: ProjectBackend): Project {
+export function mapProject(p: ProjectResponse): Project {
     const statusMap: Record<string, ProjectStatus> = {
         'draft': 'Черновик',
         'awaiting': 'Ожидает',

@@ -1,7 +1,7 @@
 import { apiClient } from '@shared';
 import { mapProject } from '@entities/project/api/mappers';
 import type { Project } from '@entities/project';
-import type { CreateProjectDTO, ProjectBackend } from '@entities/project/api/types';
+import type { CreateProjectDTO, ProjectResponse } from '@entities/project/api/types';
 
 export async function createDraftProject(companyId: number, companyName: string, managerId: number): Promise<Project> {
     const data: CreateProjectDTO = {
@@ -14,7 +14,7 @@ export async function createDraftProject(companyId: number, companyName: string,
         end_date: new Date().toISOString(),
     };
 
-    const response = await apiClient<ProjectBackend>('/project', {
+    const response = await apiClient<ProjectResponse>('/project', {
         method: 'POST',
         body: data
     });

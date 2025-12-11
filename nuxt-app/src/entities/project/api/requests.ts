@@ -1,14 +1,14 @@
 import { apiClient } from '@shared';
 import type { Project } from '../model/types';
 import { mapProject } from './mappers';
-import type { ProjectBackend, ProjectQueryParams } from './types';
+import type { ProjectResponse, ProjectQueryParams } from './types';
 
 /**
  * Получить все проекты
  * GET /project
  */
 export async function getProjects(params?: ProjectQueryParams): Promise<Project[]> {
-    const response = await apiClient<ProjectBackend[]>('/project', {
+    const response = await apiClient<ProjectResponse[]>('/project', {
         method: 'GET',
         params: {
             ...params,
@@ -33,7 +33,7 @@ export async function getRecentProjects(): Promise<Project[]> {
  */
 export async function getProjectById(id: number): Promise<Project | null> {
     try {
-        const response = await apiClient<ProjectBackend>(`/project/${id}`, {
+        const response = await apiClient<ProjectResponse>(`/project/${id}`, {
             method: 'GET'
         });
         return mapProject(response);

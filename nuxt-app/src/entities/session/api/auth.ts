@@ -33,8 +33,6 @@ export async function loginUser(credentials: LoginCredentials): Promise<LoginRes
 }
 
 
-
-
 function mapRole(backendType: string): Role {
     switch (backendType.toLowerCase()) {
         case 'manager': return ROLES.MANAGER;
