@@ -1,0 +1,52 @@
+import { ref } from 'vue';
+import type { Skill } from '@entities/skill';
+import type { SkillLevel } from '@shared';
+import { addSkillToRole, getAvailableSkills } from '../api';
+
+export function useAddSkill() {
+    const isAdding = ref(false);
+    const error = ref<string | null>(null);
+    const availableSkills = ref<{ name: string; id: number }[]>([]);
+    const isLoadingSkills = ref(false);
+
+    const loadAvailableSkills = async () => {
+        isLoadingSkills.value = true;
+        try {
+            availableSkills.value = await getAvailableSkills();
+        } catch (e) {
+            error.value = 'Ошибка при загрузке доступных навыков';
+        } finally {
+            isLoadingSkills.value = false;
+        }
+    };
+
+    const addSkill = async (roleId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+        isAdding.value = true;
+        error.value = null;
+        
+        try {
+            const skillData = {
+                name: skillName,
+                level,
+                description,
+                maxLength: description?.length || 100
+            };
+            
+            return await addSkillToRole(roleId, skillData);
+        } catch (e) {
+            error.value = 'Ошибка при добавлении навыка';
+            return null;
+        } finally {
+            isAdding.value = false;
+        }
+    };
+
+    return {
+        addSkill,
+        loadAvailableSkills,
+        isAdding,
+        isLoadingSkills,
+        error,
+        availableSkills
+    };
+}
