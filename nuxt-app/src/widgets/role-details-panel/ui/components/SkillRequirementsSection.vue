@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import type { ProjectRoleSkill } from '@entities/project-role';
-import { getSkillLevelSeverity } from '@shared';
+import { SkillCard } from '@widgets/skill-card';
 
 defineProps<{
+    roleId: number;
     skills: (ProjectRoleSkill & { description?: string })[];
     isReadonly: boolean;
 }>();
 
 const emit = defineEmits<{
-    (e: 'remove', skillIndex: number): void;
+    (e: 'refresh'): void;
 }>();
 </script>
 
@@ -19,35 +20,14 @@ const emit = defineEmits<{
         </h3>
         
         <div class="space-y-3">
-            <Card v-for="(skill, index) in skills" :key="index" class="relative">
-                <template #content>
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="font-medium text-surface-900 dark:text-surface-0">
-                                    {{ skill.name }}
-                                </span>
-                                <TheTag 
-                                    :value="skill.level" 
-                                    :severity="getSkillLevelSeverity(skill.level)" 
-                                    size="small"
-                                />
-                            </div>
-                            <p v-if="skill.description" class="text-sm text-surface-500 m-0">
-                                {{ skill.description }}
-                            </p>
-                        </div>
-                        <Button 
-                            v-if="!isReadonly"
-                            icon="pi pi-times" 
-                            severity="danger" 
-                            text
-                            rounded
-                            @click="emit('remove', index)"
-                        />
-                    </div>
-                </template>
-            </Card>
+            <SkillCard
+                v-for="skill in skills" 
+                :key="skill.id" 
+                :skill="skill"
+                :roleId="roleId"
+                :showDeleteButton="!isReadonly"
+                @deleted="emit('refresh')"
+            />
         </div>
         
         <div v-if="skills.length === 0" class="text-center py-4 text-surface-500">

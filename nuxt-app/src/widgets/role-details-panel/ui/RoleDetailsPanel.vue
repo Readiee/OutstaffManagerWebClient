@@ -4,6 +4,7 @@ import type { Employee, SelectionStatus, ResumeStatus } from '@entities/employee
 import { getProjectRoles } from '@entities/project-role';
 import { getEmployees } from '@entities/employee';
 import { type Role, ROLES } from '@shared';
+import { ref, computed } from 'vue';
 
 import CandidatesSection from './components/CandidatesSection.vue';
 import SkillRequirementsSection from './components/SkillRequirementsSection.vue';
@@ -119,6 +120,8 @@ watch(() => props.roleId, () => {
         <SkillRequirementsSection 
             :skills="skillRequirements"
             :isReadonly="!isManager"
+            :roleId="roleId"
+            @refresh="handleRefresh"
         />
         
         <Divider />
