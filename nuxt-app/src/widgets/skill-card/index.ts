@@ -1,1 +1,1 @@
-export { default as SkillCard } from './ui/SkillCard.vue';
+export * from './ui';

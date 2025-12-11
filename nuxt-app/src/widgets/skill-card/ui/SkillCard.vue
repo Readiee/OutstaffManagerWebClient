@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Skill } from '../../../entities/skill/model/types';
-import SkillItem from '../../../entities/skill/ui/SkillItem.vue';
-import { DeleteSkillButton } from '../../../features/skill/delete';
+import type { Skill } from '@entities/skill';
+import { SkillItem } from '@entities/skill';
+import { DeleteSkillButton } from '@features/skill';
 
 const props = defineProps<{
     skill: Skill;
