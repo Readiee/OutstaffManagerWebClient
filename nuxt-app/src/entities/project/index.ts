@@ -8,7 +8,7 @@ import {
     getManagerProjects,
     getEmployeeProjects,
     getClientProjects,
-    type ProjectQueryParams
+    type ProjectQueryParams,
 } from './api';
 
 export { 
