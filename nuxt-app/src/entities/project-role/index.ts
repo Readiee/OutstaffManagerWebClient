@@ -1,5 +1,5 @@
 import RoleRow from './ui/RoleRow.vue';
-import type { ProjectRole } from './model/types';
+import type { ProjectRole, ProjectRoleSkill } from './model/types';
 import { 
     getProjectRoles, 
     getEmployeeProjectRoles, 
@@ -11,7 +11,8 @@ import { mockProjectRoles, mockEmployeeRoles, mockClientRoles } from './lib/mock
 
 export { 
     RoleRow, 
-    type ProjectRole, 
+    type ProjectRole,
+    type ProjectRoleSkill,
     getProjectRoles, 
     getEmployeeProjectRoles, 
     getClientProjectRoles,

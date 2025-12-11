@@ -47,3 +47,12 @@ export function pluralizeRoles(count: number): string {
 export function pluralizeProjects(count: number): string {
     return pluralize(count, 'проект', 'проекта', 'проектов');
 }
+
+/**
+ * Склонение слова "кандидат"
+ * @param count - количество кандидатов
+ * @returns строка вида "1 кандидат", "2 кандидата", "5 кандидатов"
+ */
+export function pluralizeCandidates(count: number): string {
+    return pluralize(count, 'кандидат', 'кандидата', 'кандидатов');
+}
