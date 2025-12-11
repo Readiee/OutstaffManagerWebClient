@@ -41,7 +41,7 @@ const statusOptions = computed(() => [
 ]);
 
 const handleProjectClick = (project: Project) => {
-    if (userRole.value === ROLES.MANAGER && project.companyId) {
+    if (userRole.value === ROLES.MANAGER && project.companyId !== null) {
         router.push(`/companies/${project.companyId}/projects?project=${project.id}`);
     } else {
         router.push(`/projects/${project.id}`);
