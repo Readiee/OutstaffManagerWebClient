@@ -1,13 +1,13 @@
 
-import { ref, computed, watch, type Ref } from 'vue';
+import { ref, reactive, computed, watch, type Ref } from 'vue';
 import { getProjectById, type Project } from '@entities/project';
 import { getProjectRoles, getEmployeeProjectRoles, getClientProjectRoles, type ProjectRole } from '@entities/project-role';
 import { PROJECT_STATUSES, ROLES, type Role, parseDate, formatDate } from '@shared';
 import { useUpdateProject } from '@features/project/update';
-import { useAddProjectRole } from '@features/project-role/add';
 
 
-interface UseProjectDetailsProps {
+
+type UseProjectDetailsProps = {
     projectId: Ref<number | undefined>;
     userRole: Ref<Role>;
     companyId: Ref<number | undefined>;
@@ -29,7 +29,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
 
     // Hooks
     const { updateProject } = useUpdateProject();
-    const { addRole, isAdding } = useAddProjectRole();
+
 
     // Computed
     const isManager = computed(() => userRole.value === ROLES.MANAGER);
@@ -120,48 +120,38 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
         }
     };
 
-    const handleAddRole = async (roleTitle: string) => {
-        if (project.value) {
-            const newRole = await addRole(project.value.id, roleTitle);
-            if (newRole) {
-                rolesLoading.value = true;
-                try {
-                    await fetchRoles();
-                } finally {
-                    rolesLoading.value = false;
-                }
-            }
-        }
-    };
+
 
     const handleRefresh = async () => {
         await loadData();
     };
 
     return {
-        // State
-        project,
-        roles,
-        loading,
-        rolesLoading,
-        isAddingRole: isAdding,
+        state: reactive({
+            project,
+            roles,
+            loading,
+            rolesLoading,
+        }),
         
-        // Editable Refs
-        editableTitle,
-        editableDescription,
-        editableStartDate,
-        editableEndDate,
+        form: reactive({
+            title: editableTitle,
+            description: editableDescription,
+            startDate: editableStartDate,
+            endDate: editableEndDate,
+        }),
 
-        // Computed
-        isManager,
-        isReadonly,
-        isDraft,
-        canSubmit,
-        isEmployee,
+        status: reactive({
+            isManager,
+            isReadonly,
+            isDraft,
+            canSubmit,
+            isEmployee,
+        }),
 
-        // Methods
-        handleUpdate,
-        handleAddRole,
-        handleRefresh,
+        actions: {
+            update: handleUpdate,
+            refresh: handleRefresh,
+        }
     };
 }

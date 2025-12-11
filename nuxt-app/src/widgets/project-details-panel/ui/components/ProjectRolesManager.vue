@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ProjectRole } from '@entities/project-role';
 import { ProjectRoleCard } from '@widgets/project-role-card';
+import { AddProjectRoleButton } from '@features/project-role/add';
 import type { Role } from '@shared';
 
 const props = defineProps<{
@@ -9,13 +10,11 @@ const props = defineProps<{
     projectId: number;
     companyId?: number;
     isReadonly: boolean;
-    isAdding: boolean;
     isEmployee: boolean;
     loading?: boolean;
 }>();
 
 const emit = defineEmits<{
-    (e: 'add-role', role: string): void;
     (e: 'refresh'): void;
 }>();
 
@@ -31,11 +30,9 @@ const availableRoles = [
     { label: 'Project Manager', value: 'Project Manager' },
 ];
 
-const handleAddRole = () => {
-    if (selectedRoleToAdd.value) {
-        emit('add-role', selectedRoleToAdd.value);
-        selectedRoleToAdd.value = null;
-    }
+const handleRoleAdded = () => {
+    selectedRoleToAdd.value = null;
+    emit('refresh');
 }
 </script>
 
@@ -54,12 +51,10 @@ const handleAddRole = () => {
                 placeholder="Выберите роль"
                 class="flex-1"
             />
-            <Button 
-                label="+ Добавить роль" 
-                severity="primary"
-                :disabled="!selectedRoleToAdd"
-                :loading="isAdding"
-                @click="handleAddRole"
+            <AddProjectRoleButton 
+                :projectId="projectId"
+                :roleTitle="selectedRoleToAdd"
+                @added="handleRoleAdded"
             />
         </div>
         
