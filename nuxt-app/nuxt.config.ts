@@ -5,6 +5,13 @@ import path from 'path';
 import svgLoader from 'vite-svg-loader'
 
 export default defineNuxtConfig({
+    nitro: {
+        routeRules: {
+            '/api/**': {
+                proxy: 'https://dudypool.ru/outstaff/api/**' // TODO: for dev only
+            }
+        }
+    },
 	alias: {
 		'@app': path.resolve(__dirname, 'src/app'),
 		'@pages': path.resolve(__dirname, 'src/pages'),

@@ -1,25 +1,30 @@
-// TODO: Заменить на реальный API POST /api/projects при подключении backend
-
+import { apiClient } from '@shared';
+import { mapProject } from '@entities/project/api/mappers';
 import type { Project } from '@entities/project';
-import { mockProjects } from '@entities/project';
+import type { CreateProjectDTO, ProjectBackend } from '@entities/project/api/types';
 
-export async function createDraftProject(companyId: number, companyName: string): Promise<Project> {
-    await new Promise(resolve => setTimeout(resolve, 300));
-    
-    // TODO: Заменить на API запрос: api.post('/projects', { companyId, status: 'Черновик' })
-    const newProject: Project = {
-        id: Date.now(),
-        title: 'Новый проект',
-        company: companyName,
-        companyId,
+export async function createDraftProject(companyId: number, companyName: string, managerId: number): Promise<Project> {
+    const data: CreateProjectDTO = {
+        name: 'Новый проект',
+        client_id: companyId,
+        manager_id: managerId,
         description: '',
-        status: 'Черновик',
-        createdAt: new Date().toLocaleDateString('ru-RU'),
-        rolesCount: 0,
+        status: 'draft', 
+        start_date: new Date().toISOString(),
+        end_date: new Date().toISOString(),
     };
+
+    const response = await apiClient<ProjectBackend>('/project', {
+        method: 'POST',
+        body: data
+    });
     
-    // TODO: Убрать манипуляцию с mock при подключении backend
-    mockProjects.unshift(newProject);
+    const newProject = mapProject(response);
+    
+    // TODO: take company name from backend when it is available
+    if (!newProject.company) {
+        newProject.company = companyName;
+    }
     
     return newProject;
 }

@@ -3,7 +3,7 @@ import type { ProjectRole } from './model/types';
 import { 
     getProjectRoles, 
     getEmployeeProjectRoles, 
-    getClientProjectRoles 
+    getClientProjectRoles,
 } from './api';
 
 // Export mocks for features
@@ -17,5 +17,5 @@ export {
     getClientProjectRoles,
     mockProjectRoles,
     mockEmployeeRoles,
-    mockClientRoles
+    mockClientRoles,
 };
