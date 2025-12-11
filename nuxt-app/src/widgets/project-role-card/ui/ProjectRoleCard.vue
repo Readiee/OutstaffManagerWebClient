@@ -7,12 +7,12 @@ import { type Role, ROLES, SELECTION_STATUSES } from '@shared';
 const props = defineProps<{
     role: ProjectRole;
     userRole: Role;
-    projectId?: number; // Optional: only manager needs it for deletion
-    companyId?: number; // Needed for routing
+    projectId?: number;
+    companyId?: number;
 }>();
 
 const emit = defineEmits<{
-    (e: 'refresh'): void; // Changed from delete to refresh
+    (e: 'refresh'): void;
     (e: 'viewResume', roleId: number): void;
 }>();
 

@@ -3,7 +3,6 @@ import { toRefs } from 'vue';
 import { type Role } from '@shared';
 import { useProjectDetails } from '../model/useProjectDetails';
 
-// Sub-components
 import ProjectHeader from './components/ProjectHeader.vue';
 import ProjectEditForm from './components/ProjectEditForm.vue';
 import ProjectReadonlyInfo from './components/ProjectReadonlyInfo.vue';

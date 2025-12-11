@@ -19,7 +19,6 @@ const loadDynamicNames = async () => {
     const path = route?.path || '';
     const parts = path.split('/').filter(Boolean);
     
-    // Load company name if in /companies/:id route
     const companiesIndex = parts.indexOf('companies');
     if (companiesIndex !== -1 && parts[companiesIndex + 1]) {
         const companyId = Number(parts[companiesIndex + 1]);
@@ -31,7 +30,6 @@ const loadDynamicNames = async () => {
         companyName.value = null;
     }
     
-    // Load project name from query param
     const projectId = route.query.project;
     if (projectId) {
         const project = await getProjectById(Number(projectId));
@@ -55,7 +53,6 @@ const breadcrumbItems = computed(() => {
         const to = '/' + parts.slice(0, i + 1).join('/');
         let label: string = part;
         
-        // Check if this is a dynamic segment (company ID)
         if (parts[i - 1] === 'companies' && !isNaN(Number(part))) {
             if (companyName.value) {
                 label = companyName.value;
@@ -91,7 +88,6 @@ const breadcrumbItems = computed(() => {
         });
     }
     
-    // Add project name from query if present
     if (projectName.value && route.query.project) {
         items.push({
             label: projectName.value,
