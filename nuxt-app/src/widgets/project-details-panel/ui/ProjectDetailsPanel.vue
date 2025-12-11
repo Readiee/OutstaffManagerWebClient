@@ -23,25 +23,10 @@ const emit = defineEmits<{
 const { projectId, userRole, companyId } = toRefs(props);
 
 const {
-    project,
-    roles,
-    loading,
-    rolesLoading,
-    isAddingRole,
-    
-    editableTitle,
-    editableDescription,
-    editableStartDate,
-    editableEndDate,
-
-    isReadonly,
-    isDraft,
-    canSubmit,
-    isEmployee,
-
-    handleUpdate,
-    handleAddRole,
-    handleRefresh
+    state,
+    form,
+    status,
+    actions
 } = useProjectDetails({
     projectId,
     userRole,
@@ -50,64 +35,62 @@ const {
 });
 
 const handleUpdateFromForm = (data: { [key: string]: any }) => {
-    handleUpdate(data);
+    actions.update(data);
 };
 </script>
 
 <template>
-    <div v-if="loading" class="flex items-center justify-center mt-12">
+    <div v-if="state.loading" class="flex items-center justify-center mt-12">
         <ProgressSpinner />
     </div>
 
-    <div v-else-if="project" class="p-6 h-full overflow-y-auto">
+    <div v-else-if="state.project" class="p-6 h-full overflow-y-auto">
         <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0 mb-6">Основная информация</h2>
         
         <ProjectHeader 
-            :project="project" 
+            :project="state.project" 
             :role="userRole" 
-            :isDraft="isDraft" 
+            :isDraft="status.isDraft" 
         />
         
         <!-- Editable Fields -->
         <ProjectEditForm 
-            v-if="!isReadonly"
-            v-model:title="editableTitle"
-            v-model:description="editableDescription"
-            v-model:startDate="editableStartDate"
-            v-model:endDate="editableEndDate"
+            v-if="!status.isReadonly"
+            v-model:title="form.title"
+            v-model:description="form.description"
+            v-model:startDate="form.startDate"
+            v-model:endDate="form.endDate"
             @update="handleUpdateFromForm"
         />
 
         <!-- Readonly View -->
         <ProjectReadonlyInfo 
             v-else
-            :project="project"
+            :project="state.project"
         />
         
         <Divider class="my-6!"/>
         
         <ProjectRolesManager 
-            :roles="roles"
+            :roles="state.roles"
             :userRole="userRole"
-            :projectId="project.id"
-            :companyId="companyId || project.companyId"
-            :isReadonly="isReadonly"
-            :isAdding="isAddingRole"
-            :isEmployee="isEmployee"
-            :loading="rolesLoading"
-            @add-role="handleAddRole"
-            @refresh="handleRefresh"
+            :projectId="state.project.id"
+            :companyId="companyId || state.project.companyId"
+            :isReadonly="status.isReadonly"
+            :isEmployee="status.isEmployee"
+            :loading="state.rolesLoading"
+            @refresh="actions.refresh"
         />
         
-        <div v-if="!isReadonly && isDraft" class="mt-8">
-             <div v-if="!canSubmit" class="text-center text-sm text-surface-500 mb-2">
+        <div v-if="!status.isReadonly && status.isDraft" class="mt-8">
+             <div v-if="!status.canSubmit" class="text-center text-sm text-surface-500 mb-2">
                 Назначьте кандидатов на все роли перед отправкой проекта на рассмотрение.
             </div>
             <Button 
                 label="Отправить на рассмотрение" 
                 class="w-full"
                 severity="warning"
-                :disabled="!canSubmit"
+                :disabled="!status.canSubmit"
                 @click="emit('submit')"
             />
         </div>
