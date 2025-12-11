@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import { toRefs } from 'vue';
+import { type Role } from '@shared';
+import { useProjectDetails } from '../model/useProjectDetails';
+
+import ProjectHeader from './components/ProjectHeader.vue';
+import ProjectEditForm from './components/ProjectEditForm.vue';
+import ProjectReadonlyInfo from './components/ProjectReadonlyInfo.vue';
+import ProjectRolesManager from './components/ProjectRolesManager.vue';
+
+const props = defineProps<{
+    projectId: number | undefined;
+    companyId?: number;
+    userRole: Role;
+}>();
+
+const emit = defineEmits<{
+    (e: 'submit'): void;
+    (e: 'update-list'): void; 
+}>();
+
+const { projectId, userRole, companyId } = toRefs(props);
+
+const {
+    state,
+    form,
+    status,
+    actions
+} = useProjectDetails({
+    projectId,
+    userRole,
+    companyId,
+    emit
+});
+
+const handleUpdateFromForm = (data: { [key: string]: any }) => {
+    actions.update(data);
+};
+</script>
+
+<template>
+    <div v-if="state.loading" class="flex items-center justify-center mt-12">
+        <ProgressSpinner />
+    </div>
+
+    <div v-else-if="state.project" class="p-6 h-full overflow-y-auto">
+        <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0 mb-6">Основная информация</h2>
+        
+        <ProjectHeader 
+            :project="state.project" 
+            :role="userRole" 
+            :isDraft="status.isDraft" 
+        />
+        
+        <!-- Editable Fields -->
+        <ProjectEditForm 
+            v-if="!status.isReadonly"
+            v-model:title="form.title"
+            v-model:description="form.description"
+            v-model:startDate="form.startDate"
+            v-model:endDate="form.endDate"
+            @update="handleUpdateFromForm"
+        />
+
+        <!-- Readonly View -->
+        <ProjectReadonlyInfo 
+            v-else
+            :project="state.project"
+        />
+        
+        <Divider class="my-6!"/>
+        
+        <ProjectRolesManager 
+            :roles="state.roles"
+            :userRole="userRole"
+            :projectId="state.project.id"
+            :companyId="companyId || state.project.companyId"
+            :isReadonly="status.isReadonly"
+            :isEmployee="status.isEmployee"
+            :loading="state.rolesLoading"
+            @refresh="actions.refresh"
+        />
+        
+        <div v-if="!status.isReadonly && status.isDraft" class="mt-8">
+             <div v-if="!status.canSubmit" class="text-center text-sm text-surface-500 mb-2">
+                Назначьте кандидатов на все роли перед отправкой проекта на рассмотрение.
+            </div>
+            <Button 
+                label="Отправить на рассмотрение" 
+                class="w-full"
+                severity="warning"
+                :disabled="!status.canSubmit"
+                @click="emit('submit')"
+            />
+        </div>
+    </div>
+
+    <div v-else class="flex items-center justify-center mt-12 text-surface-500">
+        Выберите проект для просмотра деталей
+    </div>
+</template>

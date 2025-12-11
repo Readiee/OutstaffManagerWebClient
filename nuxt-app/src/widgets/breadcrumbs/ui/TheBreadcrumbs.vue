@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import { useRoute } from 'nuxt/app';
+import { ref, computed, watch } from 'vue';
+import { getCompanyById } from '@entities/company';
+import { getProjectById } from '@entities/project';
+
+const route = useRoute();
+
+const home = ref({
+    // icon: 'pi pi-home',
+    label: 'Главная',
+    route: '/'
+});
+
+const companyName = ref<string | null>(null);
+const projectName = ref<string | null>(null);
+
+const loadDynamicNames = async () => {
+    const path = route?.path || '';
+    const parts = path.split('/').filter(Boolean);
+    
+    const companiesIndex = parts.indexOf('companies');
+    if (companiesIndex !== -1 && parts[companiesIndex + 1]) {
+        const companyId = Number(parts[companiesIndex + 1]);
+        if (!isNaN(companyId)) {
+            const company = await getCompanyById(companyId);
+            companyName.value = company?.name || null;
+        }
+    } else {
+        companyName.value = null;
+    }
+    
+    const projectId = route.query.project;
+    if (projectId) {
+        const project = await getProjectById(Number(projectId));
+        projectName.value = project?.title || null;
+    } else {
+        projectName.value = null;
+    }
+};
+
+watch(() => [route.path, route.query.project], loadDynamicNames, { immediate: true });
+
+const breadcrumbItems = computed(() => {
+    const path = route?.path;
+    if (!path) return [];
+    
+    const parts = path.split('/').filter(Boolean);
+    const items: { label: string; route: string }[] = [];
+    
+    for (let i = 0; i < parts.length; i++) {
+        const part = parts[i]!;
+        const to = '/' + parts.slice(0, i + 1).join('/');
+        let label: string = part;
+        
+        if (parts[i - 1] === 'companies' && !isNaN(Number(part))) {
+            if (companyName.value) {
+                label = companyName.value;
+            } else {
+                label = `Компания ${part}`;
+            }
+        } else {
+            switch (part) {
+                case 'employees':
+                    label = 'Сотрудники';
+                    break;
+                case 'projects':
+                    label = 'Проекты';
+                    break;
+                case 'companies':
+                    label = 'Компании';
+                    break;
+                case 'notifications':
+                    label = 'Уведомления';
+                    break;
+                case 'dashboard':
+                    label = 'Главная';
+                    break;
+                case 'roles':
+                    label = 'Роли';
+                    break;
+            }
+        }
+        
+        items.push({
+            label: label ? label.charAt(0).toUpperCase() + label.slice(1) : part,
+            route: to
+        });
+    }
+    
+    if (projectName.value && route.query.project) {
+        items.push({
+            label: projectName.value,
+            route: route.fullPath
+        });
+    }
+    
+    return items;
+});
+</script>
+
+<template>
+    <Breadcrumb class="w-full h-12 flex items-center" :home="home" :model="breadcrumbItems">
+        <template #item="{ item, props }">
+            <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
+                <a :href="href" v-bind="props.action" @click="navigate">
+                    <!-- <span :class="[item.icon, 'text-color', 'text-sm']" /> -->
+                    <span class="text-on-surface font-medium text-sm">{{ item.label }}</span>
+                </a>
+            </router-link>
+        </template>
+        <template #separator> / </template>
+    </Breadcrumb>
+</template>
