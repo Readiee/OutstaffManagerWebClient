@@ -1,6 +1,6 @@
 import type { Role } from '@shared';
 
-export interface User {
+export type User = {
     id: number;
     name: string;
     role: Role;

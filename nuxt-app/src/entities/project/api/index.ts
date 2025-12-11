@@ -7,7 +7,7 @@ import { mockProjects } from '../lib/mock-db';
  * Параметры фильтрации/сортировки для API
  * TODO: Передавать эти параметры на backend при реальной интеграции
  */
-export interface ProjectQueryParams {
+export type ProjectQueryParams = {
     search?: string;
     status?: string;
     sort?: 'newest' | 'oldest';

@@ -1,4 +1,4 @@
-export interface Company {
+export type Company = {
     id: number;
     name: string;
     avatar?: string;

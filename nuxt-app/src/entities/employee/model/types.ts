@@ -1,6 +1,6 @@
 import type { SkillLevel } from '@shared';
 
-export interface Skill {
+export type Skill = {
     name: string;
     level: SkillLevel;
 }
@@ -8,7 +8,7 @@ export interface Skill {
 export type SelectionStatus = 'selected' | 'rejected' | 'none';
 export type ResumeStatus = 'original' | 'modified';
 
-export interface Employee {
+export type Employee = {
     id: number;
     name: string;
     avatar?: string;

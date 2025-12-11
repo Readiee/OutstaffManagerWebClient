@@ -1,11 +1,11 @@
 import type { User } from '../model/types';
 
-export interface LoginCredentials {
+export type LoginCredentials = {
     username: string;
     password: string;
 }
 
-export interface LoginResponse {
+export type LoginResponse = {
     user: User;
     token?: string;
 }

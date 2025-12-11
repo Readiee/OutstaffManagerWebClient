@@ -1,9 +1,6 @@
-// Единый источник типов для Project
-// TODO: При подключении backend заменить на типы из API схемы
-
 import type { ProjectStatus } from '@shared';
 
-export interface Project {
+export type Project = {
     id: number;
     title: string;
     company?: string;

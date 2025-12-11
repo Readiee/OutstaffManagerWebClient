@@ -1,17 +1,17 @@
 import type { SkillLevel, SelectionStatus, ResumeStatus } from '@shared';
 
-export interface ProjectRoleSkill {
+export type ProjectRoleSkill = {
     name: string;
     level: SkillLevel;
 }
 
-export interface Candidate {
+export type Candidate = {
     id: number;
     name: string;
     avatar?: string;
 }
 
-export interface ProjectRole {
+export type ProjectRole = {
     id: number;
     title: string;
     skills: ProjectRoleSkill[];
