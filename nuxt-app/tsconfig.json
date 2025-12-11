@@ -14,5 +14,6 @@
     {
       "path": "./.nuxt/tsconfig.node.json"
     }
-  ]
+  ],
+  "include": ["**/*.ts", "**/*.vue", "auto-imports.d.ts", "components.d.ts"]
 }
