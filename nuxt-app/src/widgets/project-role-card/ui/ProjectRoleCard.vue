@@ -45,8 +45,6 @@ const handleConfigure = () => {
                     @click="handleConfigure"
                 />
                 <DeleteProjectRoleButton 
-                    v-if="projectId"
-                    :projectId="projectId" 
                     :roleId="role.id" 
                     @deleted="emit('refresh')" 
                 />
