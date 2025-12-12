@@ -8,13 +8,13 @@ defineProps<{
 </script>
 
 <template>
-    <div class="border border-surface-200 dark:border-surface-700 rounded-lg p-4 bg-surface-0 dark:bg-surface-800">
+    <div class="border border-surface-200 dark:border-surface-700 rounded-lg px-4 py-3 bg-surface-0 dark:bg-surface-800">
         <div class="flex justify-between items-start gap-4">
             <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-2">
-                    <h4 class="text-lg font-semibold text-surface-900 dark:text-surface-0">
+                <div class="flex items-center gap-2">
+                    <h5 class="text-sm font-semibold text-surface-900 dark:text-surface-0">
                         {{ skill.name }}
-                    </h4>
+                    </h5>
                     <TheTag 
                         :value="skill.level"
                         :severity="getSkillLevelSeverity(skill.level)"

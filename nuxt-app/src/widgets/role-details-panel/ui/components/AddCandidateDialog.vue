@@ -121,11 +121,11 @@ watch(visible, (isVisible) => {
             <ProgressSpinner />
         </div>
         
-        <div v-else class="max-h-96 overflow-y-auto space-y-2">
+        <div v-else class="h-96 overflow-y-auto space-y-2">
             <div 
                 v-for="employee in filteredEmployees" 
                 :key="employee.id"
-                class="flex items-center justify-between p-3 border border-surface-200 dark:border-surface-700 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
+                class="flex items-center justify-between p-3 border border-surface-200 dark:border-surface-700 rounded-lg"
             >
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                     <Avatar 

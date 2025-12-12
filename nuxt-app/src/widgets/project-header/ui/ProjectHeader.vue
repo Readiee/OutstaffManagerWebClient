@@ -17,33 +17,33 @@ const handleEdit = () => {
 </script>
 
 <template>
-    <div class="p-4 bg-surface-50 dark:bg-surface-900">
-        <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-1">
+    <div class="p-4 bg-surface-50 dark:bg-surface-900 flex justify-between items-center">
+        <div class="flex flex-col">
+           <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-1">
             {{ project.title }}
-        </h1>
-        <div class="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400 mb-3">
-            <span v-if="project.startDate">
-                Дата начала: {{ project.startDate }}
-            </span>
-            <span class="text-surface-300">•</span>
-            <span v-if="project.endDate">
-                Дата окончания: {{ project.endDate }}
-            </span>
-            <span v-else>
-                Дата окончания: не указано
-            </span>
+            </h1>
+            <div class="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400 mb-2">
+                <span v-if="project.startDate">
+                    Дата начала: {{ project.startDate }}
+                </span>
+                <span class="text-surface-300">•</span>
+                <span v-if="project.endDate">
+                    Дата окончания: {{ project.endDate }}
+                </span>
+                <span v-else>
+                    Дата окончания: не указано
+                </span>
+            </div>
+            <p v-if="project.description" class="text-surface-600 dark:text-surface-400 text-sm">
+                {{ project.description }}
+            </p> 
         </div>
-        <p v-if="project.description" class="text-surface-600 dark:text-surface-400 text-sm max-w-3xl">
-            {{ project.description }}
-        </p>
         
-        <div class="flex justify-end mt-2">
-            <Button 
-                label="Редактировать" 
-                icon="pi pi-pencil" 
-                severity="primary"
-                @click="handleEdit"
-            />
-        </div>
+        <Button 
+            label="Редактировать" 
+            icon="pi pi-pencil" 
+            severity="primary"
+            @click="handleEdit"
+        />
     </div>
 </template>

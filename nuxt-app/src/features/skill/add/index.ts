@@ -1,3 +1,4 @@
-export * from './api';
-export * from './model';
-export * from './ui';
+import AddSkillForm from './ui/AddSkillForm.vue';
+import { useAddSkill } from './model/useAddSkill';
+
+export { AddSkillForm, useAddSkill };

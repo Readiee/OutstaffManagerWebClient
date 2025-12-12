@@ -1,3 +1,4 @@
-export * from './api';
-export * from './model';
-export * from './ui';
+import DeleteSkillButton from './ui/DeleteSkillButton.vue';
+import { useDeleteSkill } from './model/useDeleteSkill';
+
+export { DeleteSkillButton, useDeleteSkill };

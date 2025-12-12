@@ -42,7 +42,7 @@ const handleRoleAdded = () => {
                 {{ isEmployee ? 'Ваши роли' : 'Роли' }}
         </h2>
         
-        <div v-if="!isReadonly" class="flex gap-2 mb-4">
+        <div v-if="!isReadonly" class="flex gap-2 mb-4 items-center">
             <Select 
                 v-model="selectedRoleToAdd" 
                 :options="availableRoles" 
@@ -51,7 +51,7 @@ const handleRoleAdded = () => {
                 placeholder="Выберите роль"
                 class="flex-1"
             />
-            <AddProjectRoleButton 
+            <AddProjectRoleButton
                 :projectId="projectId"
                 :roleTitle="selectedRoleToAdd"
                 @added="handleRoleAdded"

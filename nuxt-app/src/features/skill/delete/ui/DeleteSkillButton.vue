@@ -25,7 +25,7 @@ const handleDelete = async () => {
 
 <template>
     <Button 
-        icon="pi pi-trash" 
+        icon="pi pi-times" 
         severity="danger" 
         text
         rounded

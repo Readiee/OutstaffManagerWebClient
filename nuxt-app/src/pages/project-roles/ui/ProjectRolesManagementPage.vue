@@ -81,7 +81,7 @@ watch(selectedRoleIdFromQuery, () => {
         <ProgressSpinner />
     </div>
     
-    <SplitPanelLayout v-else>
+    <SplitPanelLayout min-width="450" v-else>
         <template v-if="project" #top-panel>
             <ProjectHeader :project="project" :company="company" />
         </template>

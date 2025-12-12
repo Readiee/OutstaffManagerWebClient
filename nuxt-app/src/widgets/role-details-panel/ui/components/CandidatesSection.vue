@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Employee, SelectionStatus, ResumeStatus } from '@entities/employee/model/types';
 import { CandidateRow } from '@entities/employee';
+import { Card } from 'primevue';
 
 const props = defineProps<{
     candidates: (Employee & { status: SelectionStatus; resumeStatus: ResumeStatus })[];
@@ -70,14 +71,12 @@ const getStatusSeverity = (status: SelectionStatus): 'success' | 'danger' | 'war
                     optionLabel="label"
                     optionValue="value"
                     class="w-40"
-                    size="small"
                 />
                 <Button 
                     v-if="isManager"
                     label="Добавить" 
                     icon="pi pi-plus" 
-                    severity="success"
-                    size="small"
+                    severity="primary"
                     @click="emit('add')"
                 />
             </div>
@@ -88,10 +87,10 @@ const getStatusSeverity = (status: SelectionStatus): 'success' | 'danger' | 'war
         </div>
         
         <div v-else class="space-y-2">
-            <div 
+            <div     
                 v-for="candidate in filteredCandidates" 
                 :key="candidate.id"
-                class="border border-surface-200 dark:border-surface-700 rounded-lg bg-surface-0 dark:bg-surface-800"
+                class="rounded-lg py-1 px-3 border border-surface-200 dark:border-surface-700"
             >
                 <CandidateRow 
                     :candidate="candidate" 

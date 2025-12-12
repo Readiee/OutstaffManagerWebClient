@@ -2,7 +2,6 @@
 import { useDeleteProjectRole } from '../model/useDeleteProjectRole';
 
 const props = defineProps<{
-    projectId: number;
     roleId: number;
 }>();
 
@@ -15,7 +14,7 @@ const { deleteRole, isDeleting } = useDeleteProjectRole();
 const handleDelete = async () => {
     // TODO: Add confirmation dialog (maybe ConfirmationService)
     if (confirm('Вы уверены, что хотите удалить эту роль?')) {
-        const success = await deleteRole(props.projectId, props.roleId);
+        const success = await deleteRole(props.roleId);
         if (success) {
             emit('deleted');
         }
@@ -25,7 +24,7 @@ const handleDelete = async () => {
 
 <template>
     <Button 
-        icon="pi pi-trash" 
+        icon="pi pi-times" 
         severity="danger" 
         text
         rounded

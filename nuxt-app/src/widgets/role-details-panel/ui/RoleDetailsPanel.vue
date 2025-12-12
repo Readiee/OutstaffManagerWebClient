@@ -107,7 +107,7 @@ watch(() => props.roleId, () => {
         <!-- Описание роли -->
         <section class="mb-6">
             <h3 class="text-lg font-semibold text-surface-900 dark:text-surface-0 mb-3">Описание</h3>
-            <Card>
+            <Card class="shadow-none!">
                 <template #content>
                     <p class="text-surface-600 dark:text-surface-400 m-0">
                         {{ roleDescription }}
@@ -116,7 +116,7 @@ watch(() => props.roleId, () => {
             </Card>
         </section>
         
-        <!-- Требования к навыкам -->
+        <!-- Требования к навыкам, TODO: draftMode (project.status === 'draft')-->
         <SkillRequirementsSection 
             :skills="skillRequirements"
             :isReadonly="!isManager"
@@ -124,7 +124,7 @@ watch(() => props.roleId, () => {
             @refresh="handleRefresh"
         />
         
-        <Divider />
+        <Divider class="my-6!" />
         
         <!-- Кандидаты -->
         <CandidatesSection 

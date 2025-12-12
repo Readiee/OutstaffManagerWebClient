@@ -19,7 +19,7 @@ const emit = defineEmits<{
             Требования к навыкам
         </h3>
         
-        <div class="space-y-3">
+        <div class="space-y-2">
             <SkillCard
                 v-for="skill in skills" 
                 :key="skill.id" 
