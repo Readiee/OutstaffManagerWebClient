@@ -10,25 +10,20 @@ import type { ProjectBackend, ProjectQueryParams } from './types';
 export async function getProjects(params?: ProjectQueryParams): Promise<Project[]> {
     const queryParams: any = {};
     if (params) {
-        const filters: any = {};
-        if (params.search) filters.search = params.search;
-        if (params.status) filters.status = params.status;
-        if (params.sort) filters.sort = params.sort;
-        if (params.client_id) filters.client_id = params.client_id;
-        if (params.with_draft !== undefined) filters.with_draft = params.with_draft;
+        if (params.search) queryParams.search = params.search;
+        if (params.status) queryParams.status = params.status;
+        if (params.sort) queryParams.sort = params.sort;
+        if (params.client_id) queryParams.client_id = params.client_id;
+        if (params.with_draft !== undefined) queryParams.with_draft = params.with_draft;
         
-        if (Object.keys(filters).length > 0) {
-            queryParams.filters = filters;
-        }
         
-        // is not supported by backend yet
-
-        // if (params.page) queryParams.page = params.page;
-        // if (params.limit) queryParams.limit = params.limit;
+        if (params.page) queryParams.page = params.page;
+        if (params.limit) queryParams.limit = params.limit;
     }
 
     const response = await apiClient<ProjectBackend[]>('/project', {
         method: 'GET',
+        query: queryParams,
         params: queryParams,
     });
 
@@ -37,10 +32,10 @@ export async function getProjects(params?: ProjectQueryParams): Promise<Project[
 
 /**
  * Получить недавние проекты
- * GET /project?sort=asc&limit=6
+ * GET /project?sort=desc
  */
 export async function getRecentProjects(): Promise<Project[]> {
-    return getProjects({ sort: 'asc', limit: 6 });
+    return getProjects({ sort: 'desc', limit: 6 });
 }
 
 /**
@@ -57,4 +52,3 @@ export async function getProjectById(id: number): Promise<Project | null> {
         return null;
     }
 }
-

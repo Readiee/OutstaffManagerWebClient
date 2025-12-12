@@ -25,7 +25,7 @@ export function mapProject(p: ProjectBackend): Project {
         company: p.company_name || `Company #${p.client_id}`, // TODO: remove fallback when we can fetch company details
         companyId: p.client_id,
         description: p.description,
-        status: statusMap[p.status_id] || p.status_id as ProjectStatus,
+        status: statusMap[p.status] || p.status as ProjectStatus,
         createdAt: p.created_at,
         startDate: p.start_date,
         endDate: p.end_date,

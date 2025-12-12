@@ -112,8 +112,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
             if (Object.keys(updatePayload).length > 0) {
                 const updated = await updateProject(project.value.id, updatePayload);
                 if (updated) {
-                    project.value = { ...project.value, ...updatePayload } as Project; 
-                    fetchProject(); 
+                    project.value = updated;
                     emit('update-list');
                 }
             }

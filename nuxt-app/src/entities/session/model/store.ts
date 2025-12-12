@@ -31,6 +31,7 @@ export const useSessionStore = defineStore('session', () => {
     };
 
     const initAuth = async () => {
+        if (user.value) return;
         if (getToken()) {
             try {
                 user.value = await getUserInfo();

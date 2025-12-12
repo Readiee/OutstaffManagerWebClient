@@ -14,7 +14,7 @@ export type ProjectBackend = {
     name: string;
     client_id: number;
     description: string;
-    status_id: string;
+    status: string;
     created_at: string;
     start_date: string;
     end_date: string;

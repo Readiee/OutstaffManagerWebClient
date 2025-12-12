@@ -8,10 +8,10 @@ export async function createDraftProject(companyId: number, companyName: string,
         name: 'Новый проект',
         client_id: companyId,
         manager_id: managerId,
-        description: '',
+        description: 'Короткое описание проекта',
         status: 'draft', 
-        start_date: new Date().toISOString(),
-        end_date: new Date().toISOString(),
+        start_date: new Date().toISOString().split('T')[0],
+        end_date: new Date().toISOString().split('T')[0],
     };
 
     const response = await apiClient<ProjectBackend>('/project', {
