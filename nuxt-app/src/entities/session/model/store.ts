@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue';
 import { defineStore } from 'pinia';
 import type { User } from './types';
-import { ROLES, type Role, setToken, removeToken, getToken } from '@shared'; 
+import { type Role, setToken, removeToken, getToken } from '@shared'; 
 import { loginUser, getUserInfo, type LoginCredentials } from '../api/auth';
 
 export const useSessionStore = defineStore('session', () => {
@@ -12,16 +12,12 @@ export const useSessionStore = defineStore('session', () => {
 
     const login = async (credentials: LoginCredentials) => {
         try {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            const mockToken = 'mock-jwt-token-12345';
-            setToken(mockToken);
-            user.value = {
-                id: 1,
-                email: 'mock-user@tris.com',
-                name: 'Mock User',
-                role: ROLES.MANAGER,
-            };
-            router.replace('/');
+            const response = await loginUser(credentials);
+            if (response.token) {
+                setToken(response.token);
+                user.value = await getUserInfo();
+                router.replace('/');
+            }
         } catch (error) {
             console.error('Login failed:', error);
             throw error;
@@ -37,12 +33,7 @@ export const useSessionStore = defineStore('session', () => {
     const initAuth = async () => {
         if (getToken()) {
             try {
-                user.value = {
-                    id: 1,
-                    email: 'mock-user@tris.com',
-                    name: 'Mock User',
-                    role: ROLES.MANAGER,
-                };
+                user.value = await getUserInfo();
             } catch (error) {
                 console.error('Session expired or invalid:', error);
                 logout();
