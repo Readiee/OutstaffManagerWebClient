@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { getProjectsByCompany, type Project } from '@entities/project';
+import { getProjects, type Project } from '@entities/project';
 import { getCompanyById, type Company } from '@entities/company';
 import { ProjectListPanel } from '@widgets/project-list-panel';
 import { ProjectDetailsPanel } from '@widgets/project-details-panel';
@@ -36,7 +36,7 @@ const loadData = async (silent: boolean = false) => {
     }
     
     // TODO: Передавать параметры фильтрации на backend (params: ProjectQueryParams)
-    projects.value = await getProjectsByCompany(companyId.value);
+    projects.value = await getProjects({ client_id: companyId.value });
     
     if (selectedProjectIdFromQuery.value) {
         selectedProjectId.value = selectedProjectIdFromQuery.value;

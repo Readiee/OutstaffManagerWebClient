@@ -4,7 +4,7 @@ import type { Project } from '@entities/project';
 // TODO: replace by backend-sided filtering
 export function useProjectFilter(projects: Ref<Project[]>) {
     const searchQuery = ref('');
-    const sortOrder = ref('newest');
+    const sortOrder = ref('asc');
     const statusFilter = ref<string | null>(null);
 
     const filteredProjects = computed(() => {
@@ -22,7 +22,7 @@ export function useProjectFilter(projects: Ref<Project[]>) {
             result = result.filter(p => p.status === statusFilter.value);
         }
         
-        if (sortOrder.value === 'oldest') {
+        if (sortOrder.value === 'desc') {
             result.reverse();
         }
         

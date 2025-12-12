@@ -4,10 +4,6 @@ import {
     getProjects, 
     getRecentProjects, 
     getProjectById, 
-    getProjectsByCompany, 
-    getManagerProjects,
-    getEmployeeProjects,
-    getClientProjects,
     type ProjectQueryParams,
 } from './api';
 
@@ -18,10 +14,6 @@ export {
     getProjects, 
     getRecentProjects, 
     getProjectById, 
-    getProjectsByCompany, 
-    getManagerProjects,
-    getEmployeeProjects,
-    getClientProjects,
 };
 
 // Экспорт mock данных для features (CUD операций)

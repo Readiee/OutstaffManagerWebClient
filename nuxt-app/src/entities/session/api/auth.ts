@@ -15,11 +15,11 @@ export type LoginResponse = {
 export type AccountInfoResponse = {
     type: string;
     username: string;
-    // TODO: Add other fields when they are added to the API
-    id?: number;
-    name?: string;
-    email?: string;
+    id: number;
+    name: string;
     avatar?: string;
+    // email is not yet supported
+    email?: string;
 }
 
 export async function loginUser(credentials: LoginCredentials): Promise<LoginResponse> {

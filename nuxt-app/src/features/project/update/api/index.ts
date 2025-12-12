@@ -11,7 +11,10 @@ export async function updateProject(id: number, data: Partial<Project>): Promise
                 data.status === 'Активный' ? 'active' :
                 data.status === 'Завершен' ? 'completed' : 
                 data.status === 'Отменен' ? 'cancelled' : 
-                data.status
+                data.status,
+        client_id: data.companyId,
+        start_date: data.startDate,
+        end_date: data.endDate
     };
     
     Object.keys(dto).forEach(key => dto[key] === undefined && delete dto[key]);

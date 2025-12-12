@@ -5,10 +5,8 @@ import { useSessionStore } from '@entities/session';
 import { ROLES, PROJECT_STATUSES } from '@shared';
 import { useProjectFilter } from '@features/project/filter';
 import { 
-    ProjectCard, 
-    getManagerProjects, 
-    getEmployeeProjects, 
-    getClientProjects,
+    ProjectCard,
+    getProjects, 
     type Project 
 } from '@entities/project';
 
@@ -28,8 +26,8 @@ const {
 } = useProjectFilter(projects);
 
 const sortOptions = [
-    { label: 'Сначала новые', value: 'newest' },
-    { label: 'Сначала старые', value: 'oldest' },
+    { label: 'Сначала новые', value: 'asc' },
+    { label: 'Сначала старые', value: 'desc' },
 ];
 
 const statusOptions = computed(() => [
@@ -51,19 +49,7 @@ const handleProjectClick = (project: Project) => {
 const loadProjects = async () => {
     loading.value = true;
     
-    switch (userRole.value) {
-        case ROLES.MANAGER:
-            projects.value = await getManagerProjects();
-            break;
-        case ROLES.EMPLOYEE:
-            projects.value = await getEmployeeProjects();
-            break;
-        case ROLES.COMPANY:
-            projects.value = await getClientProjects();
-            break;
-        default:
-            projects.value = await getEmployeeProjects();
-    }
+    projects.value = await getProjects();
     
     loading.value = false;
 };

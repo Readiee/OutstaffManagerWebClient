@@ -19,8 +19,8 @@ const emit = defineEmits<{
 }>();
 
 const sortOptions = [
-    { label: 'Сначала новые', value: 'newest' },
-    { label: 'Сначала старые', value: 'oldest' },
+    { label: 'Сначала новые', value: 'asc' },
+    { label: 'Сначала старые', value: 'desc' },
 ];
 
 const statusOptions = [

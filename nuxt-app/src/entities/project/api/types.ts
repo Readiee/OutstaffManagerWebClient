@@ -1,8 +1,10 @@
 export type ProjectQueryParams = {
     search?: string;
     status?: string;
-    sort?: 'newest' | 'oldest';
-    companyId?: number;
+    sort?: string;
+    client_id?: number;
+    with_draft?: boolean;
+    // Not supported yet
     page?: number;
     limit?: number;
 }
