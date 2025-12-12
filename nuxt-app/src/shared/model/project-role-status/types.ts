@@ -1,9 +1,4 @@
-export const SELECTION_STATUSES = {
-    SELECTED: 'Отобран',
-    NOT_SELECTED: 'Не отобран'
-} as const;
+export type SelectionStatus = 'Отобран' | 'Не отобран' | '';
+export type ResumeStatus = 'Оригинальное' | 'Скорректированое';
 
-export const RESUME_STATUSES = {
-    ORIGINAL: 'Оригинальное резюме',
-    EDITED: 'Резюме скорректировано'
-} as const;
+

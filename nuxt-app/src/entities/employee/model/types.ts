@@ -5,9 +5,6 @@ export type Skill = {
     level: SkillLevel;
 }
 
-export type SelectionStatus = 'selected' | 'rejected' | 'none';
-export type ResumeStatus = 'original' | 'modified';
-
 export type Employee = {
     id: number;
     name: string;

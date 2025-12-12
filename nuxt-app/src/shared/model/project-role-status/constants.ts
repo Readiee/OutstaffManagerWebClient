@@ -1,9 +1,13 @@
+import type { SelectionStatus, ResumeStatus } from './types';
+
 export const SELECTION_STATUSES = {
-    SELECTED: 'Отобран' as const,
-    NOT_SELECTED: 'Не отобран' as const,
-};
+    SELECTED: 'Отобран',
+    NOT_SELECTED: 'Не отобран',
+    NONE: ''
+} as const satisfies Record<string, SelectionStatus>;
 
 export const RESUME_STATUSES = {
-    ORIGINAL: 'Оригинальное резюме' as const,
-    CORRECTED: 'Резюме скорректировано' as const,
-};
+    ORIGINAL: 'Оригинальное',
+    EDITED: 'Скорректированое'
+} as const satisfies Record<string, ResumeStatus>;
+
