@@ -37,16 +37,9 @@ export const useSessionStore = defineStore('session', () => {
                 user.value = await getUserInfo();
             } catch (error) {
                 console.error('Session expired or invalid:', error);
-                logout();
+                removeToken();
+                user.value = null;
             }
-        }
-    };
-
-    // TODO: Remove it later
-    // Helper to switch roles for testing
-    const switchRole = (newRole: Role) => {
-        if (user.value) {
-            user.value.role = newRole;
         }
     };
 
@@ -55,7 +48,6 @@ export const useSessionStore = defineStore('session', () => {
         isAuthenticated,
         login,
         logout,
-        initAuth,
-        switchRole
+        initAuth
     };
 });

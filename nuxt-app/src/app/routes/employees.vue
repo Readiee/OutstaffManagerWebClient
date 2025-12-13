@@ -3,7 +3,7 @@ import { EmployeesPage } from '@pages/employees';
 
 definePageMeta({
   layout: 'default',
-  middleware: 'auth'
+  middleware: ['auth', 'manager']
 });
 </script>
 
