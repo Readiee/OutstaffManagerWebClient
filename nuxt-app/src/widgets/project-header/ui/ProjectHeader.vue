@@ -19,9 +19,12 @@ const handleEdit = () => {
 <template>
     <div class="p-4 bg-surface-50 dark:bg-surface-900 flex justify-between items-center">
         <div class="flex flex-col">
-           <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-1">
-            {{ project.title }}
-            </h1>
+            <div class="flex items-center gap-3">
+                <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
+                    {{ project.title }}
+                </h1>
+                <TheTag :value="project.status" />
+            </div>
             <div class="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400 mb-2">
                 <span v-if="project.startDate">
                     Дата начала: {{ project.startDate }}
