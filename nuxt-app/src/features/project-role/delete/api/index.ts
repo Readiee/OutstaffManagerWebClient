@@ -2,10 +2,11 @@ import { apiClient } from '@shared';
 
 /**
  * Удалить роль из проекта
- * DELETE /role/:roleId
+ * DELETE /project/:projectId/role/:roleId
  */
-export async function deleteProjectRole(roleId: number): Promise<void> {
-    await apiClient(`/role/${roleId}`, {
+export async function deleteProjectRole(projectId: number, roleId: number): Promise<void> {
+    await apiClient(`/project/${projectId}/role/${roleId}`, {
         method: 'DELETE'
     });
 }
+

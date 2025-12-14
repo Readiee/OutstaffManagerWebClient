@@ -12,6 +12,14 @@ export type LoginResponse = {
     token: string;
 }
 
+export type RegisterRequest = {
+    username: string;
+    password: string;
+    name: string;
+    type: 'manager' | 'employee' | 'client';
+    avatar?: string;
+}
+
 export type AccountInfoResponse = {
     type: string;
     username: string;
@@ -28,6 +36,23 @@ export async function loginUser(credentials: LoginCredentials): Promise<LoginRes
         body: {
             username: credentials.username,
             password: credentials.password
+        }
+    });
+}
+
+/**
+ * Register a new user
+ * POST /account/register
+ */
+export async function registerUser(data: RegisterRequest): Promise<void> {
+    await apiClient('/account/register', {
+        method: 'POST',
+        body: {
+            username: data.username,
+            password: data.password,
+            name: data.name,
+            type: data.type,
+            avatar: data.avatar
         }
     });
 }
@@ -58,3 +83,4 @@ export async function getUserInfo(): Promise<User> {
         avatar: response.avatar,
     };
 }
+

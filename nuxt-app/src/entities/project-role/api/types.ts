@@ -5,6 +5,21 @@ export type RoleBackend = {
     project_id: number;
 }
 
+export type SkillBackend = {
+    id: number;
+    name: string;
+    level: string;
+    description?: string;
+}
+
+export type CandidateBackend = {
+    id: number;
+    name: string;
+    avatar?: string;
+    original_employee_id?: number;
+    skills?: SkillBackend[];
+}
+
 export type CreateRoleDTO = {
     name: string;
     description?: string;

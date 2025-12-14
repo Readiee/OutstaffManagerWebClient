@@ -1,20 +1,21 @@
-import { mockProjectRoles } from '@entities/project-role';
+import { apiClient } from '@shared';
 
 /**
- * Удалить навык из роли
- * TODO: DELETE /api/roles/:roleId/skills/:skillId
+ * Remove skill from role
+ * DELETE /role/:roleId/skill/:skillId
  */
 export async function deleteSkillFromRole(roleId: number, skillId: number): Promise<void> {
-    await new Promise(resolve => setTimeout(resolve, 200));
-    
-    // TODO: Заменить на API запрос: api.delete('/roles/' + roleId + '/skills/' + skillId)
-    
-    // TODO: Убрать манипуляцию с mock при подключении backend
-    const role = mockProjectRoles.find(r => r.id === roleId);
-    if (role && role.skills) {
-        const skillIndex = role.skills.findIndex((s: any) => s.name === 'Skill ' + skillId);
-        if (skillIndex !== -1) {
-            role.skills.splice(skillIndex, 1);
-        }
-    }
+    await apiClient(`/role/${roleId}/skill/${skillId}`, {
+        method: 'DELETE'
+    });
+}
+
+/**
+ * Remove skill from employee
+ * DELETE /employee/:employeeId/skill/:skillId
+ */
+export async function deleteSkillFromEmployee(employeeId: number, skillId: number): Promise<void> {
+    await apiClient(`/employee/${employeeId}/skill/${skillId}`, {
+        method: 'DELETE'
+    });
 }

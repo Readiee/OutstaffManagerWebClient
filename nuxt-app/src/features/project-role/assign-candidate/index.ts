@@ -1,4 +1,3 @@
-export const useAssignCandidateToRole = () => {
-    // TODO: implement
-    return {};
-};
+import { useAssignCandidateToRole } from './model';
+
+export { useAssignCandidateToRole };

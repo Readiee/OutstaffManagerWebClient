@@ -1,15 +1,17 @@
 <script setup lang="ts">
 
-import { getProjects, type Project } from '@entities/project';
+import { getProjects, submitProject, type Project } from '@entities/project';
 import { getCompanyById, type Company } from '@entities/company';
 import { ProjectListPanel } from '@widgets/project-list-panel';
 import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { CompanyHeader } from '@widgets/company-header';
 import { ROLES } from '@shared';
 import { useCreateDraftProject } from '@features/project/create-draft';
+import { useToast } from 'primevue/usetoast';
 
 const route = useRoute();
 const router = useRouter();
+const toast = useToast();
 
 const companyId = computed(() => Number(route.params.companyId));
 const selectedProjectIdFromQuery = computed(() => {
@@ -62,9 +64,28 @@ const handleCreateDraft = async () => {
     }
 };
 
-const handleSubmitProject = () => {
-    // TODO: POST /api/projects/:id/submit
-    alert('Submit project for review');
+const handleSubmitProject = async () => {
+    if (!selectedProjectId.value) return;
+    
+    const result = await submitProject(selectedProjectId.value);
+    
+    if (result.success) {
+        toast.add({
+            severity: 'success',
+            summary: 'Успешно',
+            detail: 'Проект отправлен на согласование',
+            life: 3000
+        });
+        await loadData(true);
+    } else if (result.errors) {
+        const errorMessages = result.errors.map(e => `${e.field}: ${e.message}`).join('\n');
+        toast.add({
+            severity: 'error',
+            summary: 'Ошибка валидации',
+            detail: errorMessages,
+            life: 5000
+        });
+    }
 };
 
 onMounted(loadData);

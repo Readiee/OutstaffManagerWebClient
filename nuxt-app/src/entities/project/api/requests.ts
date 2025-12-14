@@ -3,6 +3,12 @@ import type { Project } from '../model/types';
 import { mapProject } from './mappers';
 import type { ProjectBackend, ProjectQueryParams } from './types';
 
+// Validation error type for submit response
+export type ProjectValidationError = {
+    field: string;
+    message: string;
+};
+
 /**
  * Получить все проекты
  * GET /project
@@ -50,5 +56,27 @@ export async function getProjectById(id: number): Promise<Project | null> {
         return mapProject(response);
     } catch (e) {
         return null;
+    }
+}
+
+/**
+ * Submit project for review
+ * POST /project/:id/submit
+ * 
+ * Status transition depends on user role:
+ * - MANAGER: 'draft' -> 'approval' (triggers BPMN validation)
+ * - CLIENT: 'approval' -> 'active'
+ */
+export async function submitProject(id: number): Promise<{ success: boolean; project?: Project; errors?: ProjectValidationError[] }> {
+    try {
+        const response = await apiClient<ProjectBackend>(`/project/${id}/submit`, {
+            method: 'POST'
+        });
+        return { success: true, project: mapProject(response) };
+    } catch (error: any) {
+        if (error.response?.status === 400 && error.data) {
+            return { success: false, errors: error.data as ProjectValidationError[] };
+        }
+        throw error;
     }
 }

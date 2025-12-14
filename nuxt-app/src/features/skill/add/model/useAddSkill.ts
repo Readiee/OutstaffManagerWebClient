@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import type { Skill } from '@entities/skill';
 import type { SkillLevel } from '@shared';
-import { addSkillToRole, getAvailableSkills } from '../api';
+import { addSkillToRole as addSkillToRoleApi, addSkillToEmployee as addSkillToEmployeeApi, getAvailableSkills } from '../api';
 
 export function useAddSkill() {
     const isAdding = ref(false);
@@ -20,7 +20,7 @@ export function useAddSkill() {
         }
     };
 
-    const addSkill = async (roleId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+    const addSkillToRole = async (roleId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
         isAdding.value = true;
         error.value = null;
         
@@ -32,9 +32,30 @@ export function useAddSkill() {
                 maxLength: description?.length || 100
             };
             
-            return await addSkillToRole(roleId, skillData);
+            return await addSkillToRoleApi(roleId, skillData);
         } catch (e) {
-            error.value = 'Ошибка при добавлении навыка';
+            error.value = 'Ошибка при добавлении навыка в роль';
+            return null;
+        } finally {
+            isAdding.value = false;
+        }
+    };
+
+    const addSkillToEmployee = async (employeeId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+        isAdding.value = true;
+        error.value = null;
+        
+        try {
+            const skillData = {
+                name: skillName,
+                level,
+                description,
+                maxLength: description?.length || 100
+            };
+            
+            return await addSkillToEmployeeApi(employeeId, skillData);
+        } catch (e) {
+            error.value = 'Ошибка при добавлении навыка для сотрудника';
             return null;
         } finally {
             isAdding.value = false;
@@ -42,7 +63,8 @@ export function useAddSkill() {
     };
 
     return {
-        addSkill,
+        addSkillToRole,
+        addSkillToEmployee,
         loadAvailableSkills,
         isAdding,
         isLoadingSkills,

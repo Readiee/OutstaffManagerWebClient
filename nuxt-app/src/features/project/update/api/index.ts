@@ -20,7 +20,7 @@ export async function updateProject(id: number, data: Partial<Project>): Promise
     Object.keys(dto).forEach(key => dto[key] === undefined && delete dto[key]);
 
     await apiClient(`/project/${id}`, {
-        method: 'PUT',
+        method: 'PATCH',
         body: dto
     });
     

@@ -4,16 +4,20 @@ import {
     getProjects, 
     getRecentProjects, 
     getProjectById, 
+    submitProject,
     type ProjectQueryParams,
+    type ProjectValidationError,
 } from './api';
 
 export { 
     ProjectCard, 
     type Project,
     type ProjectQueryParams,
+    type ProjectValidationError,
     getProjects, 
     getRecentProjects, 
     getProjectById, 
+    submitProject,
 };
 
 // Экспорт mock данных для features (CUD операций)
