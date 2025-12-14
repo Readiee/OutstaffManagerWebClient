@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Project } from '@entities/project';
 import type { Company } from '@entities/company';
-import { formatDate } from '@shared';
+import { formatIsoDate } from '@shared';
 
 defineProps<{
     project: Project;
@@ -27,11 +27,11 @@ const handleEdit = () => {
             </div>
             <div class="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400 mb-2">
                 <span v-if="project.startDate">
-                    Дата начала: {{ project.startDate }}
+                    Дата начала: {{ formatIsoDate(project.startDate) }}
                 </span>
                 <span class="text-surface-300">•</span>
                 <span v-if="project.endDate">
-                    Дата окончания: {{ project.endDate }}
+                    Дата окончания: {{ formatIsoDate(project.endDate) }}
                 </span>
                 <span v-else>
                     Дата окончания: не указано

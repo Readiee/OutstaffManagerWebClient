@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '@entities/project';
-import { getProjectStatusSeverity } from '@shared';
+import { getProjectStatusSeverity, formatIsoDate } from '@shared';
 import { type Role, ROLES } from '@shared';
 
 defineProps<{
@@ -17,10 +17,10 @@ defineProps<{
             <TheTag :value="project.status" :severity="getProjectStatusSeverity(project.status)" />
         </div>
         <span class="text-sm text-surface-500">
-            Создан: {{ project.createdAt }}
+            Создан: {{ formatIsoDate(project.createdAt) }}
         </span>
         <div v-if="role === ROLES.EMPLOYEE" class="flex items-center gap-2 ml-auto">
-             <Avatar 
+            <Avatar 
                 v-if="project.company"
                 :label="project.company.substring(0, 2).toUpperCase()" 
                 size="small"
