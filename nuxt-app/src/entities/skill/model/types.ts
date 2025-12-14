@@ -5,5 +5,4 @@ export type Skill = {
     name: string;
     level: SkillLevel;
     description?: string;
-    maxLength?: number;
 }

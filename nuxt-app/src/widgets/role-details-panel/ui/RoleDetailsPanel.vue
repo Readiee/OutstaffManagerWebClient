@@ -15,6 +15,7 @@ const props = defineProps<{
     projectId: number;
     companyId: number;
     userRole: Role;
+    isDraft?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -119,7 +120,7 @@ watch(() => props.roleId, () => {
         <!-- Требования к навыкам, TODO: draftMode (project.status === 'draft')-->
         <SkillRequirementsSection 
             :skills="skillRequirements"
-            :isReadonly="!isManager"
+            :isReadonly="!isManager || !isDraft"
             :roleId="roleId"
             @refresh="handleRefresh"
         />

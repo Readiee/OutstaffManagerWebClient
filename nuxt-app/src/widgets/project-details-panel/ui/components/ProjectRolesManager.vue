@@ -11,6 +11,7 @@ const props = defineProps<{
     companyId?: number;
     isReadonly: boolean;
     isEmployee: boolean;
+    isDraft?: boolean;
     loading?: boolean;
 }>();
 
@@ -42,7 +43,7 @@ const handleRoleAdded = () => {
                 {{ isEmployee ? 'Ваши роли' : 'Роли' }}
         </h2>
         
-        <div v-if="!isReadonly" class="flex gap-2 mb-4 items-center">
+        <div v-if="!isReadonly && isDraft" class="flex gap-2 mb-4 items-center">
             <Select 
                 v-model="selectedRoleToAdd" 
                 :options="availableRoles" 
@@ -69,6 +70,7 @@ const handleRoleAdded = () => {
                 :userRole="userRole"
                 :projectId="projectId"
                 :companyId="companyId"
+                :isDraft="isDraft"
                 @refresh="emit('refresh')"
             />
         </div>

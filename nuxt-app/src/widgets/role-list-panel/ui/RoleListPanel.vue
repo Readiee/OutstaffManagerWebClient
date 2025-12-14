@@ -11,6 +11,7 @@ const props = defineProps<{
     userRole: Role;
     projectId: number;
     showCreateButton?: boolean;
+    isDraft?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -60,7 +61,7 @@ const handleRoleDeleted = () => {
         <div class="p-4 border-b border-surface-200 dark:border-surface-700 shrink-0 bg-surface-50 dark:bg-surface-900">
             <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0 mb-4">Роли проекта</h2>
             
-            <div v-if="isManager && showCreateButton" class="flex gap-2 mb-3">
+            <div v-if="isManager && showCreateButton && isDraft" class="flex gap-2 mb-3">
                 <Select 
                     v-model="selectedRoleToAdd" 
                     :options="availableRoles" 
@@ -89,7 +90,7 @@ const handleRoleDeleted = () => {
                 <RoleRow :role="role">
                     <template #actions>
                         <DeleteProjectRoleButton 
-                            v-if="isManager"
+                            v-if="isManager && isDraft"
                             :projectId="projectId" 
                             :roleId="role.id" 
                             @deleted="handleRoleDeleted" 

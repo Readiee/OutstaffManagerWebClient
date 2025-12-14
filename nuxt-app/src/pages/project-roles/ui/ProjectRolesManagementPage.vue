@@ -5,7 +5,7 @@ import { getCompanyById, type Company } from '@entities/company';
 import { RoleListPanel } from '@widgets/role-list-panel';
 import { RoleDetailsPanel } from '@widgets/role-details-panel';
 import { ProjectHeader } from '@widgets/project-header';
-import { ROLES } from '@shared';
+import { ROLES, PROJECT_STATUSES } from '@shared';
 
 const route = useRoute();
 const router = useRouter();
@@ -19,6 +19,7 @@ const selectedRoleIdFromQuery = computed(() => {
 
 const company = ref<Company | null>(null);
 const project = ref<Project | null>(null);
+const isDraft = computed(() => project.value?.status === PROJECT_STATUSES.DRAFT);
 const roles = ref<ProjectRole[]>([]);
 const loading = ref(true);
 const selectedRoleId = ref<number | null>(null);
@@ -93,6 +94,7 @@ watch(selectedRoleIdFromQuery, () => {
                 :userRole="ROLES.MANAGER"
                 :projectId="projectId"
                 :showCreateButton="true"
+                :isDraft="isDraft"
                 @select="handleSelectRole"
                 @update="handleRolesUpdate"
             />
@@ -105,6 +107,7 @@ watch(selectedRoleIdFromQuery, () => {
                 :projectId="projectId"
                 :companyId="companyId"
                 :userRole="ROLES.MANAGER"
+                :isDraft="isDraft"
                 @update="handleRolesUpdate"
             />
         </template>

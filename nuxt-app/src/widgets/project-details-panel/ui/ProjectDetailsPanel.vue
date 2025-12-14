@@ -36,6 +36,12 @@ const {
 const handleUpdateFromForm = (data: { [key: string]: any }) => {
     actions.update(data);
 };
+const resolvedCompanyId = computed(() => {
+    // Prioritize prop, then project data
+    if (companyId.value) return companyId.value;
+    if (state.project?.companyId) return state.project.companyId;
+    return undefined;
+});
 </script>
 
 <template>
@@ -74,9 +80,10 @@ const handleUpdateFromForm = (data: { [key: string]: any }) => {
             :roles="state.roles"
             :userRole="userRole"
             :projectId="state.project.id"
-            :companyId="companyId || state.project.companyId"
+            :companyId="resolvedCompanyId"
             :isReadonly="status.isReadonly"
             :isEmployee="status.isEmployee"
+            :isDraft="status.isDraft"
             :loading="state.rolesLoading"
             @refresh="actions.refresh"
         />

@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import type { ProjectRoleSkill } from '@entities/project-role';
+import type { SkillLevel } from '@shared';
 import { SkillCard } from '@widgets/skill-card';
+import { useAddSkill, AddSkillForm } from '@features/skill/add';
 
-defineProps<{
+const props = defineProps<{
     roleId: number;
-    skills: (ProjectRoleSkill & { description?: string })[];
+    skills: (ProjectRoleSkill)[];
     isReadonly: boolean;
 }>();
 
 const emit = defineEmits<{
     (e: 'refresh'): void;
 }>();
+
+const { addSkillToRole } = useAddSkill();
+const showAddSkillForm = ref(false);
+
+const handleSkillAdded = (event: { skillName: string, level: SkillLevel, description?: string }) => {
+    addSkillToRole(props.roleId, event.skillName, event.level, event.description);
+    emit('refresh');
+    showAddSkillForm.value = false;
+}
+
 </script>
 
 <template>
@@ -29,6 +41,22 @@ const emit = defineEmits<{
                 @deleted="emit('refresh')"
             />
         </div>
+
+        <div v-if="!isReadonly">
+            <Button
+                v-if="!showAddSkillForm"
+                label="Добавить навык"
+                icon="pi pi-plus"
+                @click="showAddSkillForm = true"
+            />
+            <AddSkillForm
+                v-else
+                :roleId="roleId"
+                @added="handleSkillAdded($event)"
+                @close="showAddSkillForm = false"
+            />
+        </div>
+       
         
         <div v-if="skills.length === 0" class="text-center py-4 text-surface-500">
             Требования к навыкам не указаны

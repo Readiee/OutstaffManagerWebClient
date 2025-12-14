@@ -3,7 +3,7 @@ import type { Project } from '@entities/project';
 import { ProjectCard } from '@entities/project';
 import { CreateDraftProjectButton } from '@features/project/create-draft';
 import { useProjectFilter } from '@features/project/filter';
-import { PROJECT_STATUSES, type Role } from '@shared';
+import { PROJECT_STATUSES, ROLES, type Role } from '@shared';
 
 const props = defineProps<{
     projects: Project[];
@@ -16,6 +16,7 @@ const emit = defineEmits<{
     (e: 'select', projectId: number): void;
     (e: 'create'): void;
     (e: 'filter', params: { search?: string; status?: string; sort?: string }): void;
+    (e: 'delete', projectId: number): void;
 }>();
 
 const sortOptions = [
@@ -40,6 +41,14 @@ const {
 
 const handleProjectClick = (project: Project) => {
     emit('select', project.id);
+};
+
+const canDeleteProject = (project: Project) => {
+    return props.userRole === ROLES.MANAGER && project.status === PROJECT_STATUSES.DRAFT;
+};
+
+const handleDeleteProject = (projectId: number) => {
+    emit('delete', projectId);
 };
 
 // Drag-scroll для фильтров
@@ -111,6 +120,8 @@ const { onMouseDown, onMouseMove, onMouseUp, onMouseLeave } = useDragScroll(filt
                     :project="project" 
                     :role="userRole" 
                     variant="compact"
+                    :showDelete="canDeleteProject(project)"
+                    @delete="handleDeleteProject"
                 />
             </div>
             

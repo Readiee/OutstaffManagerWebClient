@@ -6,7 +6,6 @@ import { PROJECT_STATUSES, ROLES, type Role, parseDate, formatDate } from '@shar
 import { useUpdateProject } from '@features/project/update';
 
 
-
 type UseProjectDetailsProps = {
     projectId: Ref<number | undefined>;
     userRole: Ref<Role>;
@@ -67,20 +66,25 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
         }
     };
 
-    const loadData = async () => {
-        loading.value = true;
+    const loadData = async (silent: boolean = false) => {
+        if (!silent) {
+            loading.value = true;
+            roles.value = [];
+        }
         try {
             await Promise.all([
                 fetchProject(),
                 fetchRoles()
             ]);
         } finally {
-            loading.value = false;
+            if (!silent) {
+                loading.value = false;
+            }
         }
     };
 
     // Watchers
-    watch(projectId, loadData, { immediate: true });
+    watch(projectId, () => loadData(false), { immediate: true });
 
     // Sync editable fields from project data
     watch(project, (newProject) => {
@@ -122,7 +126,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
 
 
     const handleRefresh = async () => {
-        await loadData();
+        await loadData(true);
     };
 
     return {

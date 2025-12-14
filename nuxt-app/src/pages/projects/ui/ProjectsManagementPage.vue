@@ -7,6 +7,7 @@ import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { CompanyHeader } from '@widgets/company-header';
 import { ROLES } from '@shared';
 import { useCreateDraftProject } from '@features/project/create-draft';
+import { deleteProject } from '@features/project/delete';
 import { useToast } from 'primevue/usetoast';
 
 const route = useRoute();
@@ -81,8 +82,32 @@ const handleSubmitProject = async () => {
         const errorMessages = result.errors.map(e => `${e.field}: ${e.message}`).join('\n');
         toast.add({
             severity: 'error',
-            summary: 'Ошибка валидации',
+            summary: 'Произошла ошибка',
             detail: errorMessages,
+            life: 5000
+        });
+    }
+};
+
+const handleDeleteProject = async (projectId: number) => {
+    try {
+        await deleteProject(projectId);
+        toast.add({
+            severity: 'success',
+            summary: 'Успешно',
+            detail: 'Проект удален',
+            life: 3000
+        });
+        if (selectedProjectId.value === projectId) {
+            selectedProjectId.value = null;
+            router.push({ query: {} });
+        }
+        await loadData(true);
+    } catch (error) {
+        toast.add({
+            severity: 'error',
+            summary: 'Ошибка',
+            detail: 'Не удалось удалить проект',
             life: 5000
         });
     }
@@ -116,6 +141,7 @@ watch(selectedProjectIdFromQuery, () => {
                 :showCreateButton="true"
                 @select="handleSelectProject"
                 @create="handleCreateDraft"
+                @delete="handleDeleteProject"
             />
         </template>
         

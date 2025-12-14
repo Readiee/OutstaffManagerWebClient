@@ -23,6 +23,7 @@ export async function updateProject(id: number, data: Partial<Project>): Promise
         method: 'PATCH',
         body: dto
     });
-    
+    // TODO: remove alert
+    alert('Project updated successfully');
     return await getProjectById(id);
 }
