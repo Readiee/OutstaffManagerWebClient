@@ -2,6 +2,7 @@
 import type { Project } from '@entities/project';
 import type { Company } from '@entities/company';
 import { formatIsoDate } from '@shared';
+import { getProjectStatusSeverity } from '@shared';
 
 defineProps<{
     project: Project;
@@ -23,7 +24,7 @@ const handleEdit = () => {
                 <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
                     {{ project.title }}
                 </h1>
-                <TheTag :value="project.status" />
+                <TheTag :value="project.status" :severity="getProjectStatusSeverity(project.status)" />
             </div>
             <div class="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400 mb-2">
                 <span v-if="project.startDate">

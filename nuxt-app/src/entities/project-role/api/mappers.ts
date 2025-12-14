@@ -1,12 +1,46 @@
-import type { ProjectRole } from '../model/types';
-import type { RoleBackend } from './types';
+import type { ProjectRole, Candidate } from '../model/types';
+import type { RoleBackend, CandidateBackend } from './types';
+import type { Skill } from '@entities/skill';
+import type { SkillBackend } from '@entities/skill/api';
+import type { SelectionStatus, SkillLevel } from '@shared';
+
+function mapSkillLevel(level: string): SkillLevel {
+    const levelMap: Record<string, SkillLevel> = {
+        'junior': 'junior',
+        'middle': 'middle',
+        'senior': 'senior',
+        'any': 'any'
+    };
+    return levelMap[level] || 'any';
+}
+
+function mapSkill(s: SkillBackend): Skill {
+    return {
+        id: s.id,
+        name: s.name,
+        level: mapSkillLevel(s.level),
+        description: s.description
+    };
+}
+
+export function mapCandidate(c: CandidateBackend): Candidate {
+    return {
+        id: c.id,
+        name: c.name,
+        avatar: c.avatar,
+        originalEmployeeId: c.original_employee_id,
+        selectionStatus: c.selection_status as SelectionStatus,
+        skills: c.skills ? c.skills.map(mapSkill) : undefined,
+    };
+}
 
 export function mapRole(r: RoleBackend): ProjectRole {
     return {
         id: r.id,
-        title: r.name,
-        // Backend doesn't return skills or candidates yet
-        skills: [],
-        candidatesCount: 0,
+        name: r.name,
+        description: r.description || '',
+        skills: r.skills ? r.skills.map(mapSkill) : [],
+        candidatesCount: r.candidatesCount,
+        selectedCandidate: r.selectedCandidate ? mapCandidate(r.selectedCandidate) : undefined,
     };
 }

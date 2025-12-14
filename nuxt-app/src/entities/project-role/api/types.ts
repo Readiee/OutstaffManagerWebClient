@@ -1,15 +1,12 @@
+import type { SkillBackend } from '@entities/skill/api';
+
 export type RoleBackend = {
     id: number;
     name: string;
-    description: string;
-    project_id: number;
-}
-
-export type SkillBackend = {
-    id: number;
-    name: string;
-    level: string;
     description?: string;
+    skills?: SkillBackend[];
+    candidatesCount?: number;
+    selectedCandidate?: CandidateBackend;
 }
 
 export type CandidateBackend = {
@@ -17,6 +14,7 @@ export type CandidateBackend = {
     name: string;
     avatar?: string;
     original_employee_id?: number;
+    selection_status?: 'selected' | 'rejected' | 'none';
     skills?: SkillBackend[];
 }
 

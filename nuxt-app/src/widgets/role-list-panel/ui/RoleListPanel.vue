@@ -35,7 +35,7 @@ const filteredRoles = computed(() => {
     if (!searchQuery.value) return props.roles;
     const query = searchQuery.value.toLowerCase();
     return props.roles.filter(role => 
-        role.title.toLowerCase().includes(query)
+        role.name.toLowerCase().includes(query)
     );
 });
 

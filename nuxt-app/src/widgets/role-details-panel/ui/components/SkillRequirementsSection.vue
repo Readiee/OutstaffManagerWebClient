@@ -17,8 +17,8 @@ const emit = defineEmits<{
 const { addSkillToRole } = useAddSkill();
 const showAddSkillForm = ref(false);
 
-const handleSkillAdded = (event: { skillName: string, level: SkillLevel, description?: string }) => {
-    addSkillToRole(props.roleId, event.skillName, event.level, event.description);
+const handleSkillAdded = async (event: { skillName: string, level: SkillLevel, description?: string }) => {
+    await addSkillToRole(props.roleId, event.skillName, event.level, event.description);
     emit('refresh');
     showAddSkillForm.value = false;
 }
@@ -53,7 +53,7 @@ const handleSkillAdded = (event: { skillName: string, level: SkillLevel, descrip
                 v-else
                 :roleId="roleId"
                 @added="handleSkillAdded($event)"
-                @close="showAddSkillForm = false"
+                @cancel="showAddSkillForm = false"
             />
         </div>
        

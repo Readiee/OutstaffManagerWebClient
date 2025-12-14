@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProjectRole, ProjectRoleSkill } from '@entities/project-role';
+import type { ProjectRole, Candidate } from '@entities/project-role';
 import type { Employee, SelectionStatus, ResumeStatus } from '@entities/employee/model/types';
-import { getProjectRoles } from '@entities/project-role';
-import { getEmployees } from '@entities/employee';
+import { getProjectRoles, getRoleCandidates } from '@entities/project-role';
+import { getEmployees } from '@entities/employee'; // Can be removed if not used anymore
 import { type Role, ROLES } from '@shared';
 import { ref, computed, watch } from 'vue';
 
@@ -22,59 +22,61 @@ const emit = defineEmits<{
     (e: 'update'): void;
 }>();
 
+import { useUpdateProjectRole } from '@features/project-role/update';
+
+const { updateRoleDescription } = useUpdateProjectRole();
+
 const role = ref<ProjectRole | null>(null);
-const candidates = ref<(Employee & { status: SelectionStatus; resumeStatus: ResumeStatus })[]>([]);
+const candidates = ref<Candidate[]>([]);
 const loading = ref(true);
 const candidatesLoading = ref(false);
 
 const isManager = computed(() => props.userRole === ROLES.MANAGER);
 
-// Mock описание роли (в реальности будет приходить с бэкенда)
-const roleDescription = computed(() => {
-    return 'Короткое описание задач для роли. Lorem ipsum dolor sit amet consectetur adipisicing elit.';
-});
+const roleDescription = ref('');
 
-// Mock требования к навыкам (расширенные данные, в реальности с бэкенда)
+// Требования к навыкам
 const skillRequirements = computed(() => {
     if (!role.value) return [];
-    return role.value.skills.map(skill => ({
-        ...skill,
-        description: `Какое-то дополнительное описание к скиллу (max_length = N)`
-    }));
+    return role.value.skills;
 });
 
-const loadRole = async () => {
-    loading.value = true;
+watch(role, (newRole) => {
+    if (newRole) {
+        roleDescription.value = newRole.description || 'Описание роли';
+    }
+});
+
+const handleDescriptionUpdate = async () => {
+    if (!role.value) return;
+    await updateRoleDescription(props.projectId, props.roleId, roleDescription.value);
+};
+
+const loadRole = async (silent = false) => {
+    if (!silent) loading.value = true;
     
     const roles = await getProjectRoles(props.projectId);
     role.value = roles.find(r => r.id === props.roleId) || null;
     
-    loading.value = false;
+    if (!silent) loading.value = false;
 };
-
-const loadCandidates = async () => {
-    candidatesLoading.value = true;
     
-    const employees = await getEmployees();
+const loadCandidates = async (silent = false) => {
+    if (!silent) candidatesLoading.value = true;
     
-    // Mock: назначаем случайные статусы кандидатам
-    candidates.value = employees.slice(0, 4).map((emp, index) => ({
-        ...emp,
-        status: index === 0 ? 'selected' : (index === 1 ? 'rejected' : 'none') as SelectionStatus,
-        resumeStatus: index % 2 === 0 ? 'modified' : 'original' as ResumeStatus
-    }));
+    candidates.value = await getRoleCandidates(props.roleId);
     
-    candidatesLoading.value = false;
+    if (!silent) candidatesLoading.value = false;
 };
 
 const handleAddCandidates = () => {
     showAddCandidateDialog.value = true;
 };
 
-const handleRefresh = () => {
-    loadRole();
-    loadCandidates();
-    emit('update');
+const handleRefresh = (target: 'all' | 'role' | 'candidates' = 'all') => {
+    if (target === 'all' || target === 'role') loadRole(true);
+    if (target === 'all' || target === 'candidates') loadCandidates(true);
+    if (target === 'all') emit('update');
 };
 
 const showAddCandidateDialog = ref(false);
@@ -94,7 +96,7 @@ watch(() => props.roleId, () => {
         <!-- Header with role title and action buttons -->
         <div class="flex items-center justify-between mb-6">
             <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">
-                {{ role.title }}
+                {{ role.name }}
             </h2>
             <Button 
                 v-if="isManager && false"
@@ -108,13 +110,18 @@ watch(() => props.roleId, () => {
         <!-- Описание роли -->
         <section class="mb-6">
             <h3 class="text-lg font-semibold text-surface-900 dark:text-surface-0 mb-3">Описание</h3>
-            <Card class="shadow-none!">
-                <template #content>
-                    <p class="text-surface-600 dark:text-surface-400 m-0">
-                        {{ roleDescription }}
-                    </p>
-                </template>
-            </Card>
+            <div v-if="isManager && isDraft">
+                <Textarea 
+                    v-model="roleDescription" 
+                    rows="3" 
+                    class="w-full" 
+                    autoResize
+                    @blur="handleDescriptionUpdate"
+                />
+            </div>
+            <p v-else class="text-surface-600 dark:text-surface-400 m-0">
+                {{ roleDescription }}
+            </p>
         </section>
         
         <!-- Требования к навыкам, TODO: draftMode (project.status === 'draft')-->
@@ -122,7 +129,7 @@ watch(() => props.roleId, () => {
             :skills="skillRequirements"
             :isReadonly="!isManager || !isDraft"
             :roleId="roleId"
-            @refresh="handleRefresh"
+            @refresh="handleRefresh('role')"
         />
         
         <Divider class="my-6!" />
@@ -132,9 +139,10 @@ watch(() => props.roleId, () => {
             :candidates="candidates"
             :loading="candidatesLoading"
             :isManager="isManager"
+            :isDraft="isDraft"
             :roleId="roleId"
             :projectId="projectId"
-            @refresh="handleRefresh"
+            @refresh="handleRefresh('candidates')"
             @add="handleAddCandidates"
         />
         
@@ -143,7 +151,7 @@ watch(() => props.roleId, () => {
             v-model:visible="showAddCandidateDialog"
             :roleId="roleId"
             :projectId="projectId"
-            @added="handleRefresh"
+            @added="handleRefresh('candidates')"
         />
     </div>
 

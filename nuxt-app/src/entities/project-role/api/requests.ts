@@ -1,7 +1,8 @@
 import { apiClient } from '@shared';
 import type { ProjectRole, Candidate } from '../model/types';
-import { mapRole } from './mappers';
-import type { RoleBackend, SkillBackend, CandidateBackend } from './types';
+import { mapRole, mapCandidate } from './mappers';
+import type { RoleBackend, CandidateBackend } from './types';
+import type { SkillBackend } from '@entities/skill/api';
 
 /**
  * Получить роли проекта
@@ -28,7 +29,10 @@ export async function getEmployeeProjectRoles(projectId: number): Promise<Projec
  */
 export async function getClientProjectRoles(projectId: number): Promise<ProjectRole[]> {
     return getProjectRoles(projectId);
-}
+} 
+
+
+// TODO: replace to candidates FSD-slice?
 
 /**
  * Получить кандидатов на роль
@@ -43,12 +47,7 @@ export async function getRoleCandidates(roleId: number): Promise<Candidate[]> {
     const response = await apiClient<CandidateBackend[]>(`/role/${roleId}/candidate`, {
         method: 'GET'
     });
-    return response.map(c => ({
-        id: c.id,
-        name: c.name,
-        avatar: c.avatar,
-        originalEmployeeId: c.original_employee_id
-    }));
+    return response.map(mapCandidate);
 }
 
 /**
@@ -60,12 +59,7 @@ export async function addRoleCandidate(roleId: number, employeeId: number): Prom
         method: 'POST',
         body: { employee_id: employeeId }
     });
-    return {
-        id: response.id,
-        name: response.name,
-        avatar: response.avatar,
-        originalEmployeeId: response.original_employee_id
-    };
+    return mapCandidate(response);
 }
 
 /**

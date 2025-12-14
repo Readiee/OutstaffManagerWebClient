@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import type { Employee, SelectionStatus, ResumeStatus } from '@entities/employee/model/types';
+import type { Candidate } from '@entities/project-role';
+import type { SelectionStatus } from '@shared';
 import { CandidateRow } from '@entities/employee';
 import { Card } from 'primevue';
+import { ref, computed } from 'vue';
 
 const props = defineProps<{
-    candidates: (Employee & { status: SelectionStatus; resumeStatus: ResumeStatus })[];
+    candidates: Candidate[];
     loading: boolean;
     isManager: boolean;
+    isDraft?: boolean;
     roleId: number;
     projectId: number;
 }>();
@@ -27,12 +30,15 @@ const statusOptions = [
 
 const filteredCandidates = computed(() => {
     if (statusFilter.value === 'all') return props.candidates;
-    return props.candidates.filter(c => c.status === statusFilter.value);
+    return props.candidates.filter(c => c.selectionStatus === statusFilter.value);
 });
 
-const handleRemoveCandidate = (candidateId: number) => {
-    // TODO: Implement remove candidate from role
-    console.log('Remove candidate', candidateId);
+import { useAssignCandidateToRole } from '@features/project-role/assign-candidate';
+
+const { removeCandidate } = useAssignCandidateToRole();
+
+const handleRemoveCandidate = async (candidateId: number) => {
+    await removeCandidate(props.roleId, candidateId);
     emit('refresh');
 };
 
@@ -41,7 +47,7 @@ const handleViewResume = (candidateId: number) => {
     console.log('View resume for candidate', candidateId);
 };
 
-const getStatusText = (status: SelectionStatus): string => {
+const getStatusText = (status: SelectionStatus | undefined): string => {
     switch (status) {
         case 'selected': return 'Отобран';
         case 'rejected': return 'Не прошел отбор';
@@ -49,7 +55,7 @@ const getStatusText = (status: SelectionStatus): string => {
     }
 };
 
-const getStatusSeverity = (status: SelectionStatus): 'success' | 'danger' | 'warn' => {
+const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'danger' | 'warn' => {
     switch (status) {
         case 'selected': return 'success';
         case 'rejected': return 'danger';
@@ -73,7 +79,7 @@ const getStatusSeverity = (status: SelectionStatus): 'success' | 'danger' | 'war
                     class="w-40"
                 />
                 <Button 
-                    v-if="isManager"
+                    v-if="isManager && isDraft"
                     label="Добавить" 
                     icon="pi pi-plus" 
                     severity="primary"
@@ -113,7 +119,7 @@ const getStatusSeverity = (status: SelectionStatus): 'success' | 'danger' | 'war
                             @click="handleViewResume(candidate.id)"
                         />
                         <Button 
-                            v-if="isManager"
+                            v-if="isManager && isDraft"
                             icon="pi pi-times" 
                             severity="danger" 
                             text

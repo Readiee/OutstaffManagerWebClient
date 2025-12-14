@@ -29,13 +29,22 @@ const loadDynamicNames = async () => {
     } else {
         companyName.value = null;
     }
-    
-    const projectId = route.query.project;
-    if (projectId) {
-        const project = await getProjectById(Number(projectId));
-        projectName.value = project?.title || null;
+
+    const projectsIndex = parts.indexOf('projects');
+    if (projectsIndex !== -1 && parts[projectsIndex + 1]) {
+        const pId = Number(parts[projectsIndex + 1]);
+        if (!isNaN(pId)) {
+            const project = await getProjectById(pId);
+            projectName.value = project?.title || null;
+        }
     } else {
-        projectName.value = null;
+        const projectIdFromQuery = route.query.project;
+        if (projectIdFromQuery) {
+            const project = await getProjectById(Number(projectIdFromQuery));
+            projectName.value = project?.title || null;
+        } else {
+            projectName.value = null;
+        }
     }
 };
 
@@ -50,7 +59,7 @@ const breadcrumbItems = computed(() => {
     
     for (let i = 0; i < parts.length; i++) {
         const part = parts[i]!;
-        const to = '/' + parts.slice(0, i + 1).join('/');
+        let to = '/' + parts.slice(0, i + 1).join('/');
         let label: string = part;
         
         if (parts[i - 1] === 'companies' && !isNaN(Number(part))) {
@@ -59,6 +68,15 @@ const breadcrumbItems = computed(() => {
             } else {
                 label = `Компания ${part}`;
             }
+        } else if (parts[i - 1] === 'projects' && !isNaN(Number(part))) {
+            if (projectName.value) {
+                label = projectName.value;
+            } else {
+                label = `Проект ${part}`;
+            }
+            // Override route for project to use query parameter
+            const projectsPath = '/' + parts.slice(0, i).join('/');
+            to = `${projectsPath}?project=${part}`;
         } else {
             switch (part) {
                 case 'employees':

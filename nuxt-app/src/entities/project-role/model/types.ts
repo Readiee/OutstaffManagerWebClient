@@ -1,24 +1,22 @@
-import type { SkillLevel, SelectionStatus, ResumeStatus } from '@shared';
-
-export type ProjectRoleSkill = {
-    name: string;
-    level: SkillLevel;
-    description?: string;
-}
+import type { SelectionStatus, ResumeStatus } from '@shared';
+import type { Skill } from '@entities/skill';
 
 export type Candidate = {
     id: number;
     name: string;
     avatar?: string;
     originalEmployeeId?: number; // Only visible to MANAGER role
+    selectionStatus?: SelectionStatus;
+    resumeStatus?: ResumeStatus; 
+    skills?: Skill[];
 }
 
 export type ProjectRole = {
     id: number;
-    title: string;
-    skills: ProjectRoleSkill[];
+    name: string;
+    description: string;
+    skills: Skill[];
     candidatesCount?: number;
     selectedCandidate?: Candidate;
-    selectionStatus?: SelectionStatus;
-    resumeStatus?: ResumeStatus;
 }
+

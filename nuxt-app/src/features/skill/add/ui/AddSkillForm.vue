@@ -107,7 +107,7 @@ const levelOptions = computed(() =>
                 </label>
                 <Textarea 
                     v-model="description"
-                    placeholder="Какое-то дополнительное описание к скиллу (max_length = N)"
+                    placeholder="Описание требований к навыку"
                     :auto-resize="true"
                     rows="3"
                     class="w-full"
