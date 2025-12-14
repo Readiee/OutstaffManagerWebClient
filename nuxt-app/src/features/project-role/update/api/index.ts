@@ -13,7 +13,7 @@ export type UpdateRoleDescriptionDTO = {
  */
 export async function updateProjectRole(projectId: number, roleId: number, data: UpdateRoleDescriptionDTO): Promise<ProjectRole> {
     const response = await apiClient<RoleBackend>(`/project/${projectId}/role/${roleId}`, {
-        method: 'PUT',
+        method: 'PATCH',
         body: {
             description: data.description
         }
