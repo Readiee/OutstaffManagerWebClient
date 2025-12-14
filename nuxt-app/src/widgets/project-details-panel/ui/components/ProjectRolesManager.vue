@@ -2,7 +2,7 @@
 import type { ProjectRole } from '@entities/project-role';
 import { ProjectRoleCard } from '@widgets/project-role-card';
 import { AddProjectRoleButton } from '@features/project-role/add';
-import type { Role } from '@shared';
+import  { type Role, useRoleAutocomplete } from '@shared';
 
 const props = defineProps<{
     roles: ProjectRole[];
@@ -19,20 +19,10 @@ const emit = defineEmits<{
     (e: 'refresh'): void;
 }>();
 
-const selectedRoleToAdd = ref<string | null>(null);
-
-// TODO: move to constants (shared/api?)
-const availableRoles = [
-    { label: 'Backend-разработчик', value: 'Backend-разработчик' },
-    { label: 'Frontend-разработчик', value: 'Frontend-разработчик' },
-    { label: 'UI/UX-дизайнер', value: 'UI/UX-дизайнер' },
-    { label: 'DevOps-инженер', value: 'DevOps-инженер' },
-    { label: 'QA-инженер', value: 'QA-инженер' },
-    { label: 'Project Manager', value: 'Project Manager' },
-];
+const { selectedRole: selectedRoleToAdd, roleSuggestions, searchRole, resetSelection } = useRoleAutocomplete();
 
 const handleRoleAdded = () => {
-    selectedRoleToAdd.value = null;
+    resetSelection();
     emit('refresh');
 }
 </script>
@@ -44,11 +34,13 @@ const handleRoleAdded = () => {
         </h2>
         
         <div v-if="!isReadonly && isDraft" class="flex gap-2 mb-4 items-center">
-            <Select 
+            <AutoComplete 
                 v-model="selectedRoleToAdd" 
-                :options="availableRoles" 
+                :suggestions="roleSuggestions" 
+                @complete="searchRole"
                 optionLabel="label"
                 optionValue="value"
+                dropdown
                 placeholder="Выберите роль"
                 class="flex-1"
             />

@@ -3,7 +3,7 @@ import type { ProjectRole } from '@entities/project-role';
 import { RoleRow } from '@entities/project-role';
 import { AddProjectRoleButton } from '@features/project-role/add';
 import { DeleteProjectRoleButton } from '@features/project-role/delete';
-import { type Role, ROLES, pluralizeCandidates } from '@shared';
+import { type Role, ROLES, pluralizeCandidates, useRoleAutocomplete } from '@shared';
 
 const props = defineProps<{
     roles: ProjectRole[];
@@ -20,16 +20,7 @@ const emit = defineEmits<{
 }>();
 
 const searchQuery = ref('');
-const selectedRoleToAdd = ref<string | null>(null);
-
-const availableRoles = [
-    { label: 'Backend-разработчик', value: 'Backend-разработчик' },
-    { label: 'Frontend-разработчик', value: 'Frontend-разработчик' },
-    { label: 'UI/UX-дизайнер', value: 'UI/UX-дизайнер' },
-    { label: 'DevOps-инженер', value: 'DevOps-инженер' },
-    { label: 'QA-инженер', value: 'QA-инженер' },
-    { label: 'Project Manager', value: 'Project Manager' },
-];
+const { selectedRole: selectedRoleToAdd, roleSuggestions, searchRole, resetSelection } = useRoleAutocomplete();
 
 const filteredRoles = computed(() => {
     if (!searchQuery.value) return props.roles;
@@ -46,7 +37,7 @@ const handleRoleClick = (role: ProjectRole) => {
 };
 
 const handleRoleAdded = () => {
-    selectedRoleToAdd.value = null;
+    resetSelection();
     emit('update');
 };
 
@@ -62,11 +53,13 @@ const handleRoleDeleted = () => {
             <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0 mb-4">Роли проекта</h2>
             
             <div v-if="isManager && showCreateButton && isDraft" class="flex gap-2 mb-3">
-                <Select 
+                <AutoComplete 
                     v-model="selectedRoleToAdd" 
-                    :options="availableRoles" 
+                    :suggestions="roleSuggestions" 
+                    @complete="searchRole"
                     optionLabel="label"
                     optionValue="value"
+                    dropdown
                     placeholder="Выберите роль"
                     class="flex-1"
                 />
