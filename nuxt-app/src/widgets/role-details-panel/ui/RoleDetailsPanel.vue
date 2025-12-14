@@ -97,7 +97,7 @@ watch(() => props.roleId, () => {
                 {{ role.title }}
             </h2>
             <Button 
-                v-if="isManager"
+                v-if="isManager && false"
                 label="Кандидаты на роль" 
                 icon="pi pi-users" 
                 severity="warning"
