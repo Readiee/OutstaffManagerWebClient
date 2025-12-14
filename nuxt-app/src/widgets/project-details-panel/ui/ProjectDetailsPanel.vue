@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { toRefs } from 'vue';
+import { toRefs, computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { type Role } from '@shared';
 import { useProjectDetails } from '../model/useProjectDetails';
 
@@ -36,11 +37,14 @@ const {
 const handleUpdateFromForm = (data: { [key: string]: any }) => {
     actions.update(data);
 };
+const route = useRoute();
 const resolvedCompanyId = computed(() => {
-    // Prioritize prop, then project data
     if (companyId.value) return companyId.value;
     if (state.project?.companyId) return state.project.companyId;
-    return undefined;
+    
+    // Fallback to route param if available
+    const routeCompanyId = Number(route.params.companyId);
+    return !isNaN(routeCompanyId) ? routeCompanyId : undefined;
 });
 </script>
 
