@@ -24,11 +24,17 @@ const isEmployee = computed(() => props.userRole === ROLES.EMPLOYEE);
 const isClient = computed(() => props.userRole === ROLES.COMPANY);
 
 const handleConfigure = () => {
-    if (props.companyId && props.projectId) {
-        router.push(`/companies/${props.companyId}/projects/${props.projectId}/roles?role=${props.role.id}`);
-    } else {
-        alert('Missing companyId or projectId for routing. companyId: ' + props.companyId + ', projectId: ' + props.projectId);
+    if (!props.projectId) {
+        console.warn('Missing projectId for routing.');
+        return;
     }
+
+    let path = `/projects/${props.projectId}/roles?role=${props.role.id}`;
+    if (props.companyId && isManager.value) {
+        path = `/companies/${props.companyId}` + path;
+    }
+
+    router.push(path);
 };
 </script>
 
