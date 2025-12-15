@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import type { Employee } from '@entities/employee/model/types';
-import { getEmployees } from '@entities/employee';
-import { getSkillLevelSeverity } from '@shared';
+import { useEmployees } from '@entities/employee';
+import { getSkillLevelSeverity, SKILL_LEVELS, type SkillLevel } from '@shared';
 import { useAssignCandidateToRole } from '@features/candidate';
+import type { Skill } from '@entities/skill';
 import { ref, computed, watch } from 'vue';
 
 const props = defineProps<{
     roleId: number;
     projectId: number;
+    skillRequirements: Skill[];
 }>();
 
 const emit = defineEmits<{
@@ -17,48 +18,102 @@ const emit = defineEmits<{
 const visible = defineModel<boolean>('visible');
 
 const searchQuery = ref('');
-const selectedSkills = ref<string[]>([]);
-const employees = ref<Employee[]>([]);
-const loading = ref(false);
+const selectedFilterKeys = ref<Set<string>>(new Set());
+const { employees, loading, fetchEmployees } = useEmployees();
 const addingEmployees = ref<Set<number>>(new Set());
 const addedEmployees = ref<Set<number>>(new Set());
-
 const { assignCandidate } = useAssignCandidateToRole();
 
-const availableSkillFilters = [
-    'React Senior',
-    'Senior Skill',
-    'Middle Skill',
-    'Junior Skill',
-];
+const LEVEL_HIERARCHY: Record<SkillLevel, SkillLevel[]> = {
+    [SKILL_LEVELS.SENIOR]: [SKILL_LEVELS.SENIOR, SKILL_LEVELS.MIDDLE],
+    [SKILL_LEVELS.MIDDLE]: [SKILL_LEVELS.MIDDLE, SKILL_LEVELS.JUNIOR],
+    [SKILL_LEVELS.JUNIOR]: [SKILL_LEVELS.JUNIOR],
+    [SKILL_LEVELS.ANY]: [SKILL_LEVELS.JUNIOR], 
+};
+
+type FilterOption = {
+    label: string;
+    skillName: string;
+    skillId: number;
+    level: SkillLevel;
+    key: string;
+};
+
+const availableFilters = computed(() => {
+    const filters: FilterOption[] = [];
+    
+    props.skillRequirements.forEach(req => {
+        const skillName = (req as any).skill?.name || req.name;
+        const skillId = (req as any).skill?.id || req.id;
+        const reqLevel = req.level as SkillLevel;
+        
+        const levels = LEVEL_HIERARCHY[reqLevel] || [];
+        
+        levels.forEach(level => {
+            const key = `${skillName}:${level}`;
+            if (!filters.some(f => f.key === key)) {
+                filters.push({
+                    label: `${skillName} ${level}`,
+                    skillName: skillName,
+                    skillId: skillId,
+                    level: level,
+                    key: key
+                });
+            }
+        });
+    });
+    
+    return filters;
+});
+
+const toggleFilter = (filter: FilterOption) => {
+    if (selectedFilterKeys.value.has(filter.key)) {
+        selectedFilterKeys.value.delete(filter.key);
+    } else {
+        selectedFilterKeys.value.add(filter.key);
+    }
+    loadEmployees();
+};
 
 const filteredEmployees = computed(() => {
     let result = employees.value;
     
+    // TODO: restore if backend has no search: 
+    /*
     if (searchQuery.value) {
         const query = searchQuery.value.toLowerCase();
         result = result.filter(emp => 
             emp.name.toLowerCase().includes(query)
         );
     }
+    */
     
-    if (selectedSkills.value.length > 0) {
+    // TODO: restore if backend has no filters
+    /*
+    if (selectedFilterKeys.value.size > 0) {
         result = result.filter(emp => 
-            emp.skills?.some(skill => 
-                selectedSkills.value.some(selected => 
-                    skill.name.toLowerCase().includes(selected.toLowerCase())
-                )
-            )
+            emp.skills?.some(skill => {
+                const key = `${skill.name}:${skill.level}`;
+                return selectedFilterKeys.value.has(key);
+            })
         );
     }
+    */
     
     return result;
 });
 
 const loadEmployees = async () => {
-    loading.value = true;
-    employees.value = await getEmployees();
-    loading.value = false;
+    const activeFilters = availableFilters.value
+        .filter(f => selectedFilterKeys.value.has(f.key))
+        .map(f => ({
+            id: f.skillId,
+            level: f.level
+        }));
+
+    await fetchEmployees({
+        skills: activeFilters.length > 0 ? activeFilters : undefined
+    });
 };
 
 const handleAddEmployee = async (employeeId: number) => {
@@ -77,16 +132,15 @@ const handleAddEmployee = async (employeeId: number) => {
     emit('added');
 };
 
-const removeSkillFilter = (skill: string) => {
-    selectedSkills.value = selectedSkills.value.filter(s => s !== skill);
-};
-
 const clearSearch = () => {
     searchQuery.value = '';
+    // selectedFilterKeys.value.clear();
+    // loadEmployees(); // If search was backend, we'd call this
 };
 
 watch(visible, (isVisible) => {
     if (isVisible) {
+        // selectedFilterKeys.value.clear(); 
         loadEmployees();
         addedEmployees.value.clear();
     }
@@ -113,14 +167,15 @@ watch(visible, (isVisible) => {
             </IconField>
             
             <!-- Skill Filters -->
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2" v-if="availableFilters.length > 0">
+                <div class="w-full text-sm text-surface-500 mb-1">Фильтры по навыкам:</div>
                 <Chip 
-                    v-for="skill in selectedSkills" 
-                    :key="skill"
-                    :label="skill"
-                    removable
-                    @remove="removeSkillFilter(skill)"
-                    class="bg-primary text-white"
+                    v-for="filter in availableFilters" 
+                    :key="filter.key"
+                    :label="filter.label"
+                    class="cursor-pointer transition-colors duration-200"
+                    :class="selectedFilterKeys.has(filter.key) ? 'bg-primary text-white' : 'bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700'"
+                    @click="toggleFilter(filter)"
                 />
             </div>
         </div>
@@ -135,6 +190,7 @@ watch(visible, (isVisible) => {
                 :key="employee.id"
                 class="flex items-center justify-between p-3 border border-surface-200 dark:border-surface-700 rounded-lg"
             >
+                <!-- TODO: UI: wrap to CandidateCard -->
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                     <Avatar 
                         :image="employee.avatar"

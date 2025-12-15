@@ -3,16 +3,15 @@ import EmployeeRow from './ui/EmployeeRow.vue';
 import { 
     getEmployees,
     getEmployeeById,
-    getEmployeeSkills,
-    type SkillBackend
 } from './api';
+
+import { useEmployees } from './model/useEmployees';
 
 export { 
     type Employee, 
     EmployeeRow, 
     getEmployees, 
     getEmployeeById, 
-    getEmployeeSkills, 
-    type SkillBackend 
+    useEmployees
 };
 

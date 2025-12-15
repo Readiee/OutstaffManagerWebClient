@@ -29,7 +29,6 @@ export function useAddSkill() {
                 name: skillName,
                 level,
                 description,
-                maxLength: description?.length || 100
             };
             
             return await addSkillToRoleApi(roleId, skillData);
@@ -50,7 +49,6 @@ export function useAddSkill() {
                 name: skillName,
                 level,
                 description,
-                maxLength: description?.length || 100
             };
             
             return await addSkillToEmployeeApi(employeeId, skillData);

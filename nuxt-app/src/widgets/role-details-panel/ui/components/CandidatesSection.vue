@@ -2,7 +2,7 @@
 import type { Candidate } from '@entities/candidate';
 import type { SelectionStatus } from '@shared';
 import { CandidateRow } from '@entities/candidate';
-import { Card } from 'primevue';
+import { useRemoveCandidateFromRole } from '@features/candidate';
 import { ref, computed } from 'vue';
 
 const props = defineProps<{
@@ -26,14 +26,13 @@ const statusOptions = [
     { label: 'Отобран', value: 'selected' },
     { label: 'Не прошел отбор', value: 'rejected' },
     { label: null, value: 'none' },
-];
+] as const satisfies Array<{ label: string; value: SelectionStatus | 'all' }>;
 
 const filteredCandidates = computed(() => {
     if (statusFilter.value === 'all') return props.candidates;
     return props.candidates.filter(c => c.selectionStatus === statusFilter.value);
 });
 
-import { useRemoveCandidateFromRole } from '@features/candidate';
 
 const { removeCandidate } = useRemoveCandidateFromRole();
 
@@ -45,22 +44,22 @@ const handleRemoveCandidate = async (candidateId: number) => {
 };
 
 const handleViewResume = (candidateId: number) => {
-    // TODO: Navigate to resume view
+    // TODO: MANDATORY: Navigate to resume view
     console.log('View resume for candidate', candidateId);
 };
 
 const getStatusText = (status: SelectionStatus | undefined): string => {
     switch (status) {
         case 'selected': return 'Отобран';
-        case 'rejected': return 'Не прошел отбор';
+        case 'rejected': return 'Не отобран';
         default: return 'На рассмотрении';
     }
 };
 
-const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'danger' | 'warn' => {
+const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'secondary' | 'warn' => {
     switch (status) {
         case 'selected': return 'success';
-        case 'rejected': return 'danger';
+        case 'rejected': return 'secondary';
         default: return 'warn';
     }
 };

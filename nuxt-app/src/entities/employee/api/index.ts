@@ -1,23 +1,8 @@
 import { apiClient } from '@shared';
 import type { Employee } from '../model/types';
 import type { SkillLevel } from '@shared';
+import type { EmployeeBackend } from './types';
 
-// API Types
-export type SkillBackend = {
-    id: number;
-    name: string;
-    level: string;
-    description?: string;
-};
-
-export type EmployeeBackend = {
-    id: number;
-    name: string;
-    avatar?: string;
-    skills?: SkillBackend[];
-};
-
-// Mapper
 function mapSkillLevel(level: string): SkillLevel {
     const levelMap: Record<string, SkillLevel> = {
         'junior': 'junior',
@@ -33,7 +18,7 @@ function mapEmployee(e: EmployeeBackend): Employee {
         id: e.id,
         name: e.name,
         avatar: e.avatar,
-        projectsCount: 0, // Will be calculated from projects API if needed
+        projectsCount: 0, // TODO: API: not supported now
         skills: e.skills?.map(s => ({
             name: s.name,
             level: mapSkillLevel(s.level)
@@ -45,9 +30,24 @@ function mapEmployee(e: EmployeeBackend): Employee {
  * Get all employees
  * GET /employee
  */
-export async function getEmployees(): Promise<Employee[]> {
+export type GetEmployeesParams = {
+    skills?: {
+        id: number;
+        level: string;
+    }[];
+}
+
+export async function getEmployees(params: GetEmployeesParams = {}): Promise<Employee[]> {
+    const queryParams: Record<string, any> = {};
+    
+    if (params.skills?.length) {
+        queryParams.skills = params.skills;
+    }
+
     const response = await apiClient<EmployeeBackend[]>('/employee', {
-        method: 'GET'
+        method: 'GET',
+        query: queryParams,
+        params: queryParams // TODO: API: remove after backend check
     });
     return response.map(mapEmployee);
 }
@@ -65,15 +65,4 @@ export async function getEmployeeById(id: number): Promise<Employee | null> {
     } catch (e) {
         return null;
     }
-}
-
-/**
- * Get employee skills
- * GET /employee/:id/skill
- */
-export async function getEmployeeSkills(employeeId: number): Promise<SkillBackend[]> {
-    const response = await apiClient<SkillBackend[]>(`/employee/${employeeId}/skill`, {
-        method: 'GET'
-    });
-    return response;
 }

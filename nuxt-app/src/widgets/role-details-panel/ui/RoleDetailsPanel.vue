@@ -34,7 +34,6 @@ const isManager = computed(() => props.userRole === ROLES.MANAGER);
 
 const roleDescription = ref('');
 
-// Требования к навыкам
 const skillRequirements = computed(() => {
     if (!role.value) return [];
     return role.value.skills;
@@ -54,6 +53,7 @@ const handleDescriptionUpdate = async () => {
 const loadRole = async (silent = false) => {
     if (!silent) loading.value = true;
     
+    // TODO: API: get role by id (getRoleById - нет в api сейчас)
     const roles = await getProjectRoles(props.projectId);
     role.value = roles.find(r => r.id === props.roleId) || null;
     
@@ -150,6 +150,7 @@ watch(() => props.roleId, () => {
             v-model:visible="showAddCandidateDialog"
             :roleId="roleId"
             :projectId="projectId"
+            :skillRequirements="skillRequirements"
             @added="handleRefresh('candidates')"
         />
     </div>

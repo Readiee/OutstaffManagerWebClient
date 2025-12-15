@@ -30,7 +30,7 @@ export async function getProjects(params?: ProjectQueryParams): Promise<Project[
     const response = await apiClient<ProjectBackend[]>('/project', {
         method: 'GET',
         query: queryParams,
-        params: queryParams,
+        params: queryParams, // TODO: API: remove after backend check
     });
 
     return response.map(mapProject);

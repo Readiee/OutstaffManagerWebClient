@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { EmployeeRow, type Employee, getEmployees } from '@entities/employee';
-import { ref, onMounted } from 'vue';
+import { EmployeeRow, useEmployees } from '@entities/employee';
+import { onMounted } from 'vue';
 
-const employees = ref<Employee[]>([]);
+const { employees, fetchEmployees } = useEmployees();
 
 onMounted(async () => {
-    employees.value = await getEmployees();
+    await fetchEmployees();
 });
 </script>
 
