@@ -56,14 +56,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
 
     const fetchRoles = async () => {
         if (!projectId.value) return;
-        
-        if (isManager.value) {
-            roles.value = await getProjectRoles(projectId.value);
-        } else if (isEmployee.value) {
-            roles.value = await getEmployeeProjectRoles(projectId.value);
-        } else if (isClient.value) {
-            roles.value = await getClientProjectRoles(projectId.value);
-        }
+        roles.value = await getProjectRoles(projectId.value);
     };
 
     const loadData = async (silent: boolean = false) => {
