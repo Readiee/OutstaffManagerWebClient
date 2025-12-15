@@ -3,18 +3,29 @@ import type { Project } from '@entities/project';
 import type { Company } from '@entities/company';
 import { formatIsoDate } from '@shared';
 import { getProjectStatusSeverity } from '@shared';
+import { ROLES } from '@shared';
+import { useSessionStore } from '@entities/session';
 
-defineProps<{
+
+const props = defineProps<{
     project: Project;
     company: Company | null;
 }>();
 
 const router = useRouter();
 
-const handleEdit = () => {
-    // TODO: navigate to project edit page
-    console.log('Edit project');
+const sessionStore = useSessionStore();
+const isManager = computed(() => sessionStore.user?.role === ROLES.MANAGER);
+
+const handleBack = () => {
+    let path = `/projects?project=${props.project.id}`;
+    if (isManager.value) {
+        path = `/companies/${props.project.companyId}` + path;
+    }
+
+    router.push(path);
 };
+
 </script>
 
 <template>
@@ -44,10 +55,11 @@ const handleEdit = () => {
         </div>
         
         <Button 
-            label="Редактировать" 
-            icon="pi pi-pencil" 
+            label="Назад к проекту" 
+            icon="pi pi-chevron-left" 
+            iconPos="left"
             severity="primary"
-            @click="handleEdit"
+            @click="handleBack"
         />
     </div>
 </template>

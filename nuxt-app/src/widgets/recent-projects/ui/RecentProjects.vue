@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useSessionStore } from '@entities/session';
 import { ProjectCard, type Project, getRecentProjects } from '@entities/project/';
+import { ROLES } from '@shared';
 
 const sessionStore = useSessionStore();
 const userRole = computed(() => sessionStore.user?.role);
@@ -9,8 +10,10 @@ const userRole = computed(() => sessionStore.user?.role);
 const projects = ref<Project[]>([]);
 
 // TODO: replace by useRecentProjects()
+const loading = ref(true);
 onMounted(async () => {
     projects.value = await getRecentProjects();
+    loading.value = false;
 });
 
 const responsiveOptions = ref([
@@ -30,6 +33,16 @@ const responsiveOptions = ref([
         numScroll: 1
     }
 ]);
+
+const router = useRouter();
+
+const handleNavigateToProject = (projectId: string) => {
+    let path = `/projects?project=${projectId}`;
+    if (userRole.value === ROLES.MANAGER) {
+        path = `/companies/${projects.value.find(p => p.id === projectId)?.companyId}` + path;
+    }
+    router.push(path);
+};
 </script>
 
 <template>
@@ -40,13 +53,19 @@ const responsiveOptions = ref([
             </template>
         </SectionHeader>
         
-        <Carousel :value="projects" :numVisible="3" :numScroll="3" :responsiveOptions="responsiveOptions" :showIndicators="false">
+        <Carousel v-if="projects.length > 0" :value="projects" :numVisible="3" :numScroll="3" :responsiveOptions="responsiveOptions" :showIndicators="false">
             <template #item="slotProps">
                 <div class="p-2 h-full">
-                    <ProjectCard :project="slotProps.data" :role="userRole" />
+                    <ProjectCard 
+                        @click="handleNavigateToProject(slotProps.data.id)" 
+                        :project="slotProps.data" 
+                        :role="userRole"
+                    />
                 </div>
             </template>
         </Carousel>
+        <ProgressSpinner v-else-if="loading" />
+        <p v-else-if="projects.length === 0">Нет недавних проектов</p>
     </section>
 </template>
 
