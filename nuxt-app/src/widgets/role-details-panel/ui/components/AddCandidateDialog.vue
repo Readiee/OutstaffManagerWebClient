@@ -2,6 +2,8 @@
 import type { Employee } from '@entities/employee/model/types';
 import { getEmployees } from '@entities/employee';
 import { getSkillLevelSeverity } from '@shared';
+import { useAssignCandidateToRole } from '@features/candidate';
+import { ref, computed, watch } from 'vue';
 
 const props = defineProps<{
     roleId: number;
@@ -20,6 +22,8 @@ const employees = ref<Employee[]>([]);
 const loading = ref(false);
 const addingEmployees = ref<Set<number>>(new Set());
 const addedEmployees = ref<Set<number>>(new Set());
+
+const { assignCandidate } = useAssignCandidateToRole();
 
 const availableSkillFilters = [
     'React Senior',
@@ -60,8 +64,12 @@ const loadEmployees = async () => {
 const handleAddEmployee = async (employeeId: number) => {
     addingEmployees.value.add(employeeId);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 500));
+    const success = await assignCandidate(props.roleId, employeeId);
+    
+    if (!success) {
+        addingEmployees.value.delete(employeeId);
+        return;
+    }
     
     addingEmployees.value.delete(employeeId);
     addedEmployees.value.add(employeeId);

@@ -1,4 +1,4 @@
-import { addCandidateToRole, removeCandidateFromRole } from '../api';
+import { addCandidateToRole } from '../api';
 
 export const useAssignCandidateToRole = () => {
     const isAssigning = ref(false);
@@ -19,24 +19,8 @@ export const useAssignCandidateToRole = () => {
         }
     };
     
-    const removeCandidate = async (roleId: number, employeeId: number): Promise<boolean> => {
-        isAssigning.value = true;
-        error.value = null;
-        
-        try {
-            await removeCandidateFromRole(roleId, employeeId);
-            return true;
-        } catch (e) {
-            error.value = 'Ошибка при удалении кандидата';
-            return false;
-        } finally {
-            isAssigning.value = false;
-        }
-    };
-    
     return {
         assignCandidate,
-        removeCandidate,
         isAssigning,
         error
     };

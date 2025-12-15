@@ -1,15 +1,5 @@
-import type { SelectionStatus, ResumeStatus } from '@shared';
 import type { Skill } from '@entities/skill';
-
-export type Candidate = {
-    id: number;
-    name: string;
-    avatar?: string;
-    originalEmployeeId?: number; // Only visible to MANAGER role
-    selectionStatus?: SelectionStatus;
-    resumeStatus?: ResumeStatus; 
-    skills?: Skill[];
-}
+import type { Candidate } from '@entities/candidate';
 
 export type ProjectRole = {
     id: number;
@@ -19,4 +9,3 @@ export type ProjectRole = {
     candidatesCount?: number;
     selectedCandidate?: Candidate;
 }
-

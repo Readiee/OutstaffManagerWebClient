@@ -1,4 +1,5 @@
 import type { SkillBackend } from '@entities/skill/api';
+import type { CandidateBackend } from '@entities/candidate';
 
 export type RoleBackend = {
     id: number;
@@ -9,19 +10,10 @@ export type RoleBackend = {
     selectedCandidate?: CandidateBackend;
 }
 
-export type CandidateBackend = {
-    id: number;
-    name: string;
-    avatar?: string;
-    original_employee_id?: number;
-    selection_status?: 'selected' | 'rejected' | 'none';
-    skills?: SkillBackend[];
-}
-
 export type CreateRoleDTO = {
+    project_id: number;
     name: string;
     description?: string;
-    project_id: number;
 }
 
 export type UpdateRoleDTO = Partial<CreateRoleDTO> & { project_id: number };

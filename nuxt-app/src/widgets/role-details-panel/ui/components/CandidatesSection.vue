@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Candidate } from '@entities/project-role';
+import type { Candidate } from '@entities/candidate';
 import type { SelectionStatus } from '@shared';
-import { CandidateRow } from '@entities/employee';
+import { CandidateRow } from '@entities/candidate';
 import { Card } from 'primevue';
 import { ref, computed } from 'vue';
 
@@ -25,7 +25,7 @@ const statusOptions = [
     { label: 'Все', value: 'all' },
     { label: 'Отобран', value: 'selected' },
     { label: 'Не прошел отбор', value: 'rejected' },
-    { label: 'На рассмотрении', value: 'none' },
+    { label: null, value: 'none' },
 ];
 
 const filteredCandidates = computed(() => {
@@ -33,13 +33,15 @@ const filteredCandidates = computed(() => {
     return props.candidates.filter(c => c.selectionStatus === statusFilter.value);
 });
 
-import { useAssignCandidateToRole } from '@features/project-role/assign-candidate';
+import { useRemoveCandidateFromRole } from '@features/candidate';
 
-const { removeCandidate } = useAssignCandidateToRole();
+const { removeCandidate } = useRemoveCandidateFromRole();
 
 const handleRemoveCandidate = async (candidateId: number) => {
-    await removeCandidate(props.roleId, candidateId);
-    emit('refresh');
+    const success = await removeCandidate(props.roleId, candidateId);
+    if (success) {
+        emit('refresh');
+    }
 };
 
 const handleViewResume = (candidateId: number) => {
@@ -100,14 +102,14 @@ const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'da
             >
                 <CandidateRow 
                     :candidate="candidate" 
-                    :status="candidate.status"
+                    :status="candidate.selectionStatus"
                     :resumeStatus="candidate.resumeStatus"
                 >
                     <template #actions>
                         <TheTag 
-                            v-if="candidate.status !== 'none'"
-                            :value="getStatusText(candidate.status)" 
-                            :severity="getStatusSeverity(candidate.status)"
+                            v-if="candidate.selectionStatus !== 'none'"
+                            :value="getStatusText(candidate.selectionStatus)" 
+                            :severity="getStatusSeverity(candidate.selectionStatus)"
                             size="small"
                         />
                         <Button 

@@ -1,6 +1,18 @@
 import type { Employee } from './model/types';
 import EmployeeRow from './ui/EmployeeRow.vue';
-import CandidateRow from './ui/CandidateRow.vue';
-import { getEmployees, getEmployeeById, getEmployeeSkills } from './api';
+import { 
+    getEmployees,
+    getEmployeeById,
+    getEmployeeSkills,
+    type SkillBackend
+} from './api';
 
-export { type Employee, EmployeeRow, CandidateRow, getEmployees, getEmployeeById, getEmployeeSkills };
+export { 
+    type Employee, 
+    EmployeeRow, 
+    getEmployees, 
+    getEmployeeById, 
+    getEmployeeSkills, 
+    type SkillBackend 
+};
+

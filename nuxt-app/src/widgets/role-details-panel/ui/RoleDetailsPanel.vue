@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { ProjectRole, Candidate } from '@entities/project-role';
-import type { Employee, SelectionStatus, ResumeStatus } from '@entities/employee/model/types';
-import { getProjectRoles, getRoleCandidates } from '@entities/project-role';
-import { getEmployees } from '@entities/employee'; // Can be removed if not used anymore
+import { getProjectRoles } from '@entities/project-role';
+import { getRoleCandidates } from '@entities/candidate';
+import { useUpdateProjectRole } from '@features/project-role/update';
 import { type Role, ROLES } from '@shared';
 import { ref, computed, watch } from 'vue';
+
 
 import CandidatesSection from './components/CandidatesSection.vue';
 import SkillRequirementsSection from './components/SkillRequirementsSection.vue';
@@ -21,8 +22,6 @@ const props = defineProps<{
 const emit = defineEmits<{
     (e: 'update'): void;
 }>();
-
-import { useUpdateProjectRole } from '@features/project-role/update';
 
 const { updateRoleDescription } = useUpdateProjectRole();
 
@@ -124,7 +123,7 @@ watch(() => props.roleId, () => {
             </p>
         </section>
         
-        <!-- Требования к навыкам, TODO: draftMode (project.status === 'draft')-->
+        <!-- Требования к навыкам -->
         <SkillRequirementsSection 
             :skills="skillRequirements"
             :isReadonly="!isManager || !isDraft"
