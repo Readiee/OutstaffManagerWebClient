@@ -1,6 +1,9 @@
 import { ofetch } from 'ofetch';
 import { API_config } from './config';
 import { getToken } from './token';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 export const apiClient = ofetch.create({
     baseURL: API_config.baseURL,
@@ -12,11 +15,10 @@ export const apiClient = ofetch.create({
             options.headers = headers;
         }
     },
+    // handle 401 error and redirect to login in case of unauthenticated request
     onResponseError({ response }) {
         if (response.status === 401) {
-            // TODO: Handle unauthorized - redirect to login
-            // For now, we might want to let the caller handle it or dispatch an event
-            console.warn('Unauthorized access, session might be expired');
+            router.push('/login');
         }
     }
 });
