@@ -30,7 +30,6 @@ export async function getProjects(params?: ProjectQueryParams): Promise<Project[
     const response = await apiClient<ProjectBackend[]>('/project', {
         method: 'GET',
         query: queryParams,
-        params: queryParams, // TODO: API: remove after backend check
     });
 
     return response.map(mapProject);
@@ -38,10 +37,10 @@ export async function getProjects(params?: ProjectQueryParams): Promise<Project[
 
 /**
  * Получить недавние проекты
- * GET /project?sort=desc
+ * GET /project?sort=oldest
  */
 export async function getRecentProjects(): Promise<Project[]> {
-    return getProjects({ sort: 'desc', limit: 6 });
+    return getProjects({ sort: 'oldest', limit: 6 });
 }
 
 /**

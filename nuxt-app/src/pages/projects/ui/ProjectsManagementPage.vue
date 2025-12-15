@@ -1,18 +1,22 @@
 <script setup lang="ts">
 
-import { getProjects, submitProject, type Project } from '@entities/project';
 import { getCompanyById, type Company } from '@entities/company';
 import { ProjectListPanel } from '@widgets/project-list-panel';
 import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { CompanyHeader } from '@widgets/company-header';
-import { ROLES } from '@shared';
 import { useCreateDraftProject } from '@features/project/create-draft';
 import { deleteProject } from '@features/project/delete';
 import { useToast } from 'primevue/usetoast';
+import { useSessionStore } from '@entities/session';
+
+const store = useSessionStore();
 
 const route = useRoute();
 const router = useRouter();
 const toast = useToast();
+
+const sessionStore = useSessionStore();
+const userRole = computed(() => sessionStore.user?.role);
 
 const companyId = computed(() => Number(route.params.companyId));
 const selectedProjectIdFromQuery = computed(() => {
@@ -20,10 +24,11 @@ const selectedProjectIdFromQuery = computed(() => {
     return queryProject ? Number(queryProject) : null;
 });
 
+
 const company = ref<Company | null>(null);
-const projects = ref<Project[]>([]);
 const loading = ref(true);
 const selectedProjectId = ref<number | null>(null);
+const projectList = ref();
 
 const { createDraft, isCreating } = useCreateDraftProject();
 
@@ -37,9 +42,6 @@ const loadData = async (silent: boolean = false) => {
         router.replace('/companies');
         return;
     }
-    
-    // TODO: Передавать параметры фильтрации на backend (params: ProjectQueryParams)
-    projects.value = await getProjects({ client_id: companyId.value });
     
     if (selectedProjectIdFromQuery.value) {
         selectedProjectId.value = selectedProjectIdFromQuery.value;
@@ -59,35 +61,13 @@ const handleCreateDraft = async () => {
     if (company.value) {
         const newProject = await createDraft(company.value.id, company.value.name);
         if (newProject) {
-            projects.value.unshift(newProject);
+            projectList.value?.refresh();
             handleSelectProject(newProject.id);
         }
     }
 };
 
-const handleSubmitProject = async () => {
-    if (!selectedProjectId.value) return;
-    
-    const result = await submitProject(selectedProjectId.value);
-    
-    if (result.success) {
-        toast.add({
-            severity: 'success',
-            summary: 'Успешно',
-            detail: 'Проект отправлен на согласование',
-            life: 3000
-        });
-        await loadData(true);
-    } else if (result.errors) {
-        const errorMessages = result.errors.map(e => `${e.field}: ${e.message}`).join('\n');
-        toast.add({
-            severity: 'error',
-            summary: 'Произошла ошибка',
-            detail: errorMessages,
-            life: 5000
-        });
-    }
-};
+
 
 const handleDeleteProject = async (projectId: number) => {
     try {
@@ -102,7 +82,7 @@ const handleDeleteProject = async (projectId: number) => {
             selectedProjectId.value = null;
             router.push({ query: {} });
         }
-        await loadData(true);
+        projectList.value?.refresh();
     } catch (error) {
         toast.add({
             severity: 'error',
@@ -135,9 +115,10 @@ watch(selectedProjectIdFromQuery, () => {
         
         <template #left-panel>
             <ProjectListPanel 
-                :projects="projects"
+                ref="projectList"
+                :baseQueryParams="{ client_id: companyId }"
                 :selectedProjectId="selectedProjectId"
-                :userRole="ROLES.MANAGER"
+                :userRole="userRole"
                 :showCreateButton="true"
                 @select="handleSelectProject"
                 @create="handleCreateDraft"
@@ -146,13 +127,13 @@ watch(selectedProjectIdFromQuery, () => {
         </template>
         
         <template #right-panel>
+            <!-- TODO: NOW: remove submit logic to ProjectDetailsPanel -->
             <ProjectDetailsPanel 
                 v-if="selectedProjectId"
                 :projectId="selectedProjectId"
                 :companyId="company?.id"
-                :userRole="ROLES.MANAGER"
+                :userRole="userRole"
                 @update-list="() => loadData(true)"
-                @submit="handleSubmitProject"
             />
         </template>
     </SplitPanelLayout>

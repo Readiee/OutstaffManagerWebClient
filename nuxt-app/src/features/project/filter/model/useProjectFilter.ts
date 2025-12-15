@@ -1,38 +1,40 @@
-import { computed, type Ref, ref } from 'vue';
-import type { Project } from '@entities/project';
+import { ref, watch, type Ref } from 'vue';
+import { getProjects, type Project, type ProjectQueryParams } from '@entities/project';
 
-// TODO: replace by backend-sided filtering
-export function useProjectFilter(projects: Ref<Project[]>) {
+
+export function useProjectFilter(baseParams: () => ProjectQueryParams = () => ({})) {
+    const projects = ref<Project[]>([]);
+    const loading = ref(false);
+
     const searchQuery = ref('');
-    const sortOrder = ref('asc');
+    const sortOrder = ref('newest');
     const statusFilter = ref<string | null>(null);
 
-    const filteredProjects = computed(() => {
-        let result = [...projects.value];
-        
-        if (searchQuery.value) {
-            const query = searchQuery.value.toLowerCase();
-            result = result.filter(p => 
-                p.title.toLowerCase().includes(query) ||
-                p.description.toLowerCase().includes(query)
-            );
+    const fetchProjects = async () => {
+        loading.value = true;
+        try {
+            const params: ProjectQueryParams = {
+                ...baseParams(),
+                search: searchQuery.value || undefined,
+                sort: sortOrder.value || undefined,
+                status: statusFilter.value || undefined,
+            };
+            projects.value = await getProjects(params);
+        } finally {
+            loading.value = false;
         }
-        
-        if (statusFilter.value) {
-            result = result.filter(p => p.status === statusFilter.value);
-        }
-        
-        if (sortOrder.value === 'desc') {
-            result.reverse();
-        }
-        
-        return result;
+    };
+
+    watch([searchQuery, sortOrder, statusFilter], () => {
+        fetchProjects();
     });
 
     return {
+        projects,
+        loading,
         searchQuery,
         sortOrder,
         statusFilter,
-        filteredProjects
+        fetchProjects
     };
 }

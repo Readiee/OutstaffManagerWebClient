@@ -1,27 +1,37 @@
 <script setup lang="ts">
-import type { Project } from '@entities/project';
+import { onMounted, watch, ref } from 'vue';
+import { type Project, type ProjectQueryParams } from '@entities/project';
 import { ProjectCard } from '@entities/project';
 import { CreateDraftProjectButton } from '@features/project/create-draft';
 import { useProjectFilter } from '@features/project/filter';
-import { PROJECT_STATUSES, ROLES, type Role } from '@shared';
+import { PROJECT_STATUSES, ROLES, type Role, useDragScroll } from '@shared';
 
 const props = defineProps<{
-    projects: Project[];
+    baseQueryParams?: ProjectQueryParams;
     selectedProjectId?: number | null;
     userRole: Role;
     showCreateButton?: boolean;
+    autoSelectFirst?: boolean;
 }>();
 
 const emit = defineEmits<{
     (e: 'select', projectId: number): void;
     (e: 'create'): void;
-    (e: 'filter', params: { search?: string; status?: string; sort?: string }): void;
     (e: 'delete', projectId: number): void;
 }>();
 
+const { 
+    projects, 
+    loading,
+    searchQuery, 
+    sortOrder, 
+    statusFilter, 
+    fetchProjects 
+} = useProjectFilter(() => props.baseQueryParams || ({}));
+
 const sortOptions = [
-    { label: 'Сначала новые', value: 'asc' },
-    { label: 'Сначала старые', value: 'desc' },
+    { label: 'Сначала новые', value: 'newest' },
+    { label: 'Сначала старые', value: 'oldest' },
 ];
 
 const statusOptions = [
@@ -31,13 +41,6 @@ const statusOptions = [
     { label: PROJECT_STATUSES.APPROVAL, value: PROJECT_STATUSES.APPROVAL },
     { label: PROJECT_STATUSES.ACTIVE, value: PROJECT_STATUSES.ACTIVE },
 ];
-
-const { 
-    searchQuery, 
-    sortOrder, 
-    statusFilter, 
-    filteredProjects 
-} = useProjectFilter(computed(() => props.projects));
 
 const handleProjectClick = (project: Project) => {
     emit('select', project.id);
@@ -51,8 +54,20 @@ const handleDeleteProject = (projectId: number) => {
     emit('delete', projectId);
 };
 
-// Drag-scroll для фильтров
-import { useDragScroll } from '@shared';
+watch(() => props.baseQueryParams, () => {
+    fetchProjects();
+}, { deep: true });
+
+onMounted(async () => {
+    await fetchProjects();
+    if (props.autoSelectFirst && !props.selectedProjectId && projects.value.length > 0) {
+        emit('select', projects.value[0].id);
+    }
+});
+
+defineExpose({
+    refresh: fetchProjects
+});
 
 const filtersContainer = ref<HTMLElement | null>(null);
 const { onMouseDown, onMouseMove, onMouseUp, onMouseLeave } = useDragScroll(filtersContainer);
@@ -110,7 +125,7 @@ const { onMouseDown, onMouseMove, onMouseUp, onMouseLeave } = useDragScroll(filt
         <!-- Scrollable Project List -->
         <div class="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
             <div 
-                v-for="project in filteredProjects" 
+                v-for="project in projects" 
                 :key="project.id"
                 class="cursor-pointer"
                 :class="{ 'ring-2 ring-primary rounded-xl': project.id === selectedProjectId }"
@@ -125,7 +140,7 @@ const { onMouseDown, onMouseMove, onMouseUp, onMouseLeave } = useDragScroll(filt
                 />
             </div>
             
-            <div v-if="filteredProjects.length === 0" class="text-center py-8 text-surface-500">
+            <div v-if="projects.length === 0" class="text-center py-8 text-surface-500">
                 Проекты не найдены
             </div>
         </div>

@@ -47,7 +47,6 @@ export async function getEmployees(params: GetEmployeesParams = {}): Promise<Emp
     const response = await apiClient<EmployeeBackend[]>('/employee', {
         method: 'GET',
         query: queryParams,
-        params: queryParams // TODO: API: remove after backend check
     });
     return response.map(mapEmployee);
 }
