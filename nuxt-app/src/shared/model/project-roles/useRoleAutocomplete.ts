@@ -16,7 +16,7 @@ export const useRoleAutocomplete = () => {
     };
 
     const resetSelection = () => {
-        selectedRole.value = null;
+    selectedRole.value = null;
     };
 
     return {
