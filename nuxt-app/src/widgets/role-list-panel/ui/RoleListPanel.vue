@@ -44,6 +44,16 @@ const handleRoleAdded = () => {
 const handleRoleDeleted = () => {
     emit('update');
 };
+
+// TODO: wrap to composable? ()
+const selectedRoleValue = computed(() => {
+    if (!selectedRoleToAdd.value) return null;
+    if (typeof selectedRoleToAdd.value === 'object') {
+        const role = selectedRoleToAdd.value as any;
+        return role.value || role.label || null;
+    }
+    return selectedRoleToAdd.value;
+});
 </script>
 
 <template>
@@ -51,7 +61,7 @@ const handleRoleDeleted = () => {
         <!-- Fixed Header Section -->
         <div class="p-4 border-b border-surface-200 dark:border-surface-700 shrink-0 bg-surface-50 dark:bg-surface-900">
             <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0 mb-4">Роли проекта</h2>
-            
+            <!-- TODO: wrap to component (reuse in ProjectRolesManager and RoleListPanel) -->
             <div v-if="isManager && showCreateButton && isDraft" class="flex gap-2 mb-3">
                 <AutoComplete 
                     v-model="selectedRoleToAdd" 
@@ -65,7 +75,7 @@ const handleRoleDeleted = () => {
                 />
                 <AddProjectRoleButton 
                     :projectId="projectId"
-                    :roleTitle="selectedRoleToAdd"
+                    :roleTitle="selectedRoleValue"
                     @added="handleRoleAdded"
                 />
             </div>

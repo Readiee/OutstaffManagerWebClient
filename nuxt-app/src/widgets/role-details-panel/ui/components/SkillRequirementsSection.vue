@@ -18,9 +18,9 @@ const { addSkillToRole } = useAddSkill();
 const showAddSkillForm = ref(false);
 
 const handleSkillAdded = async (event: { skillName: string, level: SkillLevel, description?: string }) => {
+    showAddSkillForm.value = false;
     await addSkillToRole(props.roleId, event.skillName, event.level, event.description);
     emit('refresh');
-    showAddSkillForm.value = false;
 }
 
 </script>
