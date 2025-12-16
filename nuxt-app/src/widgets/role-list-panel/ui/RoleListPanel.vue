@@ -100,12 +100,12 @@ const selectedRoleValue = computed(() => {
                         />
                     </template>
                     <template #footer>
-                        <div v-if="role.candidatesCount === 0" class="flex items-center gap-2 text-orange-600">
+                        <div v-if="role.candidatesCount === 0 || !role.candidatesCount" class="flex items-center gap-2 text-yellow-600">
                             <i class="pi pi-exclamation-triangle text-sm" />
                             <span class="text-sm">Кандидаты не назначены</span>
                         </div>
                         <div v-else class="text-sm text-surface-600 dark:text-surface-400">
-                            {{ pluralizeCandidates(role.candidatesCount || 0) }}
+                            {{ pluralizeCandidates(role.candidatesCount) }}
                         </div>
                     </template>
                 </RoleRow>
