@@ -20,17 +20,16 @@ export function useAddSkill() {
         }
     };
 
-    const addSkillToRole = async (roleId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+    const addSkillToRole = async (roleId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
         isAdding.value = true;
         error.value = null;
         
         try {
             const skillData = {
-                name: skillName,
+                skill_id: skillId,
                 level,
                 description,
             };
-            
             return await addSkillToRoleApi(roleId, skillData);
         } catch (e) {
             error.value = 'Ошибка при добавлении навыка в роль';
@@ -40,13 +39,13 @@ export function useAddSkill() {
         }
     };
 
-    const addSkillToEmployee = async (employeeId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+    const addSkillToEmployee = async (employeeId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
         isAdding.value = true;
         error.value = null;
         
         try {
             const skillData = {
-                name: skillName,
+                skill_id: skillId,
                 level,
                 description,
             };

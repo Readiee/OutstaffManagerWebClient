@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { ProjectRoleSkill } from '@entities/project-role';
-import type { SkillLevel } from '@shared';
 import { SkillCard } from '@widgets/skill-card';
-import { useAddSkill, AddSkillForm } from '@features/skill/add';
+import { AddSkillForm } from '@features/skill/add';
 
 const props = defineProps<{
     roleId: number;
@@ -14,15 +13,7 @@ const emit = defineEmits<{
     (e: 'refresh'): void;
 }>();
 
-const { addSkillToRole } = useAddSkill();
 const showAddSkillForm = ref(false);
-
-const handleSkillAdded = async (event: { skillName: string, level: SkillLevel, description?: string }) => {
-    showAddSkillForm.value = false;
-    await addSkillToRole(props.roleId, event.skillName, event.level, event.description);
-    emit('refresh');
-}
-
 </script>
 
 <template>
@@ -42,7 +33,7 @@ const handleSkillAdded = async (event: { skillName: string, level: SkillLevel, d
             />
         </div>
 
-        <div v-if="!isReadonly">
+        <div class="mt-4" v-if="!isReadonly">
             <Button
                 v-if="!showAddSkillForm"
                 label="Добавить навык"
@@ -52,7 +43,7 @@ const handleSkillAdded = async (event: { skillName: string, level: SkillLevel, d
             <AddSkillForm
                 v-else
                 :roleId="roleId"
-                @added="handleSkillAdded($event)"
+                @success="emit('refresh'); showAddSkillForm = false"
                 @cancel="showAddSkillForm = false"
             />
         </div>

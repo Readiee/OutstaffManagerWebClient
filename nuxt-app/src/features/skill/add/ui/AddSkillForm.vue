@@ -4,17 +4,21 @@ import { useAddSkill } from '../model/useAddSkill';
 import { SKILL_LEVELS } from '@shared';
 import type { SkillLevel } from '@shared';
 import { getSkillLevelLabel } from '@shared';
-import type { Skill } from '@entities/skill';
 
+
+const props = defineProps<{
+    roleId?: number;
+    employeeId?: number;
+}>();
 
 const emit = defineEmits<{
-    (e: 'added', skill: Skill): void;
+    (e: 'success'): void;
     (e: 'cancel'): void;
 }>();
 
-const { loadAvailableSkills, isAdding, isLoadingSkills, error, availableSkills } = useAddSkill();
+const { loadAvailableSkills, isAdding, isLoadingSkills, error, availableSkills, addSkillToRole, addSkillToEmployee } = useAddSkill();
 
-const selectedSkill = ref<string>('');
+const selectedSkill = ref<{ label: string; value: number } | null>(null);
 const selectedLevel = ref<{ label: string; value: SkillLevel } | null>(null);
 const description = ref<string>('');
 
@@ -33,15 +37,34 @@ const handleAdd = async () => {
         return;
     }
 
-    emit('added', {
-        name: selectedSkill.value,
-        level: selectedLevel.value.value,
-        description: description.value,
-    });
+    if (!props.roleId && !props.employeeId) {
+        error.value = 'Не указан ID роли или сотрудника';
+        return;
+    }
 
-    selectedSkill.value = '';
-    selectedLevel.value = null;
-    description.value = '';
+    let result;
+    if (props.roleId) {
+        result = await addSkillToRole(
+            props.roleId, 
+            selectedSkill.value.value, 
+            selectedLevel.value.value,
+            description.value
+        );
+    } else if (props.employeeId) {
+        result = await addSkillToEmployee(
+            props.employeeId, 
+            selectedSkill.value.value, 
+            selectedLevel.value.value,
+            description.value
+        );
+    }
+
+    if (result) {
+        emit('success');
+        selectedSkill.value = null;
+        selectedLevel.value = null;
+        description.value = '';
+    }
 };
 
 const handleCancel = () => {
@@ -51,7 +74,7 @@ const handleCancel = () => {
 const skillOptions = computed(() => 
     availableSkills.value.map(skill => ({
         label: skill.name,
-        value: skill.name
+        value: skill.id
     }))
 );
 

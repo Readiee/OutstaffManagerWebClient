@@ -1,7 +1,7 @@
 import type { SkillLevel } from '@shared';
 
 export type AddSkillRequest = {
-    name: string;
+    skill_id: number;
     level: SkillLevel;
     description?: string;
 };

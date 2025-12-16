@@ -10,9 +10,9 @@ export async function addSkillToRole(roleId: number, skillData: AddSkillRequest)
     const response = await apiClient<SkillBackend>(`/role/${roleId}/skill`, {
         method: 'POST',
         body: {
-            name: skillData.name,
             level: skillData.level,
-            // description: skillData.description // TODO: NOW: restore when backend is ready
+            skill_id: skillData.skill_id,
+            description: skillData.description
         }
     });
     return mapSkill(response);
@@ -26,9 +26,9 @@ export async function addSkillToEmployee(employeeId: number, skillData: AddSkill
     const response = await apiClient<SkillBackend>(`/employee/${employeeId}/skill`, {
         method: 'POST',
         body: {
-            name: skillData.name,
             level: skillData.level,
-            // description: skillData.description // TODO: NOW: restore when backend is ready
+            skill_id: skillData.skill_id,
+            description: skillData.description
         }
     });
     return mapSkill(response);
