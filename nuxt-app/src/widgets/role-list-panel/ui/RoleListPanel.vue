@@ -17,6 +17,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     (e: 'select', roleId: number): void;
     (e: 'update'): void;
+    (e: 'delete', roleId: number): void;
 }>();
 
 const searchQuery = ref('');
@@ -41,7 +42,8 @@ const handleRoleAdded = () => {
     emit('update');
 };
 
-const handleRoleDeleted = () => {
+const handleRoleDeleted = (roleId: number) => {
+    emit('delete', roleId);
     emit('update');
 };
 
@@ -96,7 +98,7 @@ const selectedRoleValue = computed(() => {
                             v-if="isManager && isDraft"
                             :projectId="projectId" 
                             :roleId="role.id" 
-                            @deleted="handleRoleDeleted" 
+                            @deleted="handleRoleDeleted(role.id)" 
                         />
                     </template>
                     <template #footer>
