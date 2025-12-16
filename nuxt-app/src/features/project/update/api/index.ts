@@ -4,7 +4,7 @@ import { getProjectById } from '@entities/project';
 import type { UpdateProjectDTO } from '@entities/project/api/types';
 
 export async function updateProject(id: number, data: Partial<Project>): Promise<Project | null> {
-    const dto: any = {
+    const dto: UpdateProjectDTO = {
         name: data.title,
         description: data.description,
         status: data.status === 'Черновик' ? 'draft' : 
@@ -17,13 +17,11 @@ export async function updateProject(id: number, data: Partial<Project>): Promise
         end_date: data.endDate
     };
     
-    Object.keys(dto).forEach(key => dto[key] === undefined && delete dto[key]);
+    (Object.keys(dto) as Array<keyof UpdateProjectDTO>).forEach(key => dto[key] === undefined && delete dto[key]);
 
     await apiClient(`/project/${id}`, {
         method: 'PATCH',
         body: dto
     });
-    // TODO: remove alert
-    alert('Project updated successfully');
     return await getProjectById(id);
 }

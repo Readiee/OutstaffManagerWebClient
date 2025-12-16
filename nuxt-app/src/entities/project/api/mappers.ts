@@ -9,20 +9,13 @@ export function mapProject(p: ProjectBackend): Project {
         'approval': 'Согласование',
         'active': 'Активный',
         'completed': 'Завершен',
-        'cancelled': 'Отменен',
-        // Fallbacks
-        'Черновик': 'Черновик',
-        'Ожидает': 'Ожидает',
-        'Согласование': 'Согласование',
-        'Активный': 'Активный',
-        'Завершен': 'Завершен',
-        'Отменен': 'Отменен'
+        'cancelled': 'Отменен'
     };
 
     return {
         id: p.id,
         title: p.name,
-        company: p.company_name || `Company #${p.client_id}`, // TODO: remove fallback when we can fetch company details
+        company: p.client_name,
         companyId: p.client_id,
         description: p.description,
         status: statusMap[p.status] || p.status as ProjectStatus,

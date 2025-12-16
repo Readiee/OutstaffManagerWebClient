@@ -8,7 +8,7 @@ export function useCreateDraftProject() {
     const error = ref<string | null>(null);
     const sessionStore = useSessionStore();
 
-    const createDraft = async (companyId: number, companyName: string): Promise<Project | null> => {
+    const createDraft = async (companyId: number): Promise<Project | null> => {
         if (!sessionStore.user?.id) {
             error.value = 'Пользователь не авторизован';
             return null;
@@ -18,7 +18,7 @@ export function useCreateDraftProject() {
         error.value = null;
         
         try {
-            const project = await createDraftProject(companyId, companyName, sessionStore.user.id);
+            const project = await createDraftProject(companyId);
             return project;
         } catch (e) {
             console.error(e);

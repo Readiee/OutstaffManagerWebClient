@@ -1,5 +1,7 @@
 const TOKEN_KEY = 'auth_token';
 
+// TODO: use refresh token and access token
+
 export const getToken = (): string | null => {
     if (import.meta.client) {
         return localStorage.getItem(TOKEN_KEY);

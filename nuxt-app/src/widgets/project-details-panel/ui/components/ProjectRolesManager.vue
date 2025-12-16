@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import type { ProjectRole } from '@entities/project-role';
 import { ProjectRoleCard } from '@widgets/project-role-card';
 import { AddProjectRoleButton } from '@features/project-role/add';
@@ -25,6 +26,15 @@ const handleRoleAdded = () => {
     resetSelection();
     emit('refresh');
 }
+
+const selectedRoleValue = computed(() => {
+    if (!selectedRoleToAdd.value) return null;
+    if (typeof selectedRoleToAdd.value === 'object') {
+        const role = selectedRoleToAdd.value as any;
+        return role.value || role.label || null;
+    }
+    return selectedRoleToAdd.value;
+});
 </script>
 
 <template>
@@ -46,7 +56,7 @@ const handleRoleAdded = () => {
             />
             <AddProjectRoleButton
                 :projectId="projectId"
-                :roleTitle="selectedRoleToAdd"
+                :roleTitle="selectedRoleValue"
                 @added="handleRoleAdded"
             />
         </div>

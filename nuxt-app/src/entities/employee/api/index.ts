@@ -44,7 +44,7 @@ export async function getEmployees(params: GetEmployeesParams = {}): Promise<Emp
         queryParams.skills = params.skills;
     }
 
-    const response = await apiClient<EmployeeBackend[]>('/employee', {
+    const response = await apiClient<EmployeeBackend[]>('account/employee', {
         method: 'GET',
         query: queryParams,
     });

@@ -9,8 +9,6 @@ import { deleteProject } from '@features/project/delete';
 import { useToast } from 'primevue/usetoast';
 import { useSessionStore } from '@entities/session';
 
-const store = useSessionStore();
-
 const route = useRoute();
 const router = useRouter();
 const toast = useToast();
@@ -59,14 +57,13 @@ const handleSelectProject = (projectId: number) => {
 
 const handleCreateDraft = async () => {
     if (company.value) {
-        const newProject = await createDraft(company.value.id, company.value.name);
+        const newProject = await createDraft(companyId.value);
         if (newProject) {
             projectList.value?.refresh();
             handleSelectProject(newProject.id);
         }
     }
 };
-
 
 
 const handleDeleteProject = async (projectId: number) => {
@@ -127,11 +124,10 @@ watch(selectedProjectIdFromQuery, () => {
         </template>
         
         <template #right-panel>
-            <!-- TODO: NOW: remove submit logic to ProjectDetailsPanel -->
             <ProjectDetailsPanel 
                 v-if="selectedProjectId"
                 :projectId="selectedProjectId"
-                :companyId="company?.id"
+                :companyId="companyId"
                 :userRole="userRole"
                 @update-list="() => loadData(true)"
             />

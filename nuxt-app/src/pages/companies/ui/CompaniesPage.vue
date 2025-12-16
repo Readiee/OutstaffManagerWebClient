@@ -7,6 +7,11 @@ const companies = ref<Company[]>([]);
 onMounted(async () => {
     companies.value = await getCompanies();
 });
+
+const handleNavigate = (id: string) => {
+    const path = '/companies/' + id + '/projects';
+    navigateTo(path);
+};
 </script>
 
 <template>
@@ -17,7 +22,7 @@ onMounted(async () => {
       </template>
     </SectionHeader>
     <div class="flex flex-col">
-    <CompanyRow v-for="company in companies" :key="company.id" :company="company" />
+    <CompanyRow @click="handleNavigate(company.id)" v-for="company in companies" :key="company.id" :company="company" />
     </div>
   </div>
 </template>

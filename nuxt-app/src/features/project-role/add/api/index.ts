@@ -10,7 +10,6 @@ import type { CreateRoleDTO, RoleBackend } from '@entities/project-role/api/type
 export async function addProjectRole(projectId: number, roleTitle: string): Promise<ProjectRole> {
     const data: CreateRoleDTO = {
         name: roleTitle,
-        project_id: projectId
     };
 
     const response = await apiClient<RoleBackend>(`/project/${projectId}/role`, {

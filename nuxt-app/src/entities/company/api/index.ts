@@ -3,7 +3,7 @@ import type { Company } from '../model/types';
 
 // API Types
 export type ClientBackend = {
-    id: number;
+    account_id: number;
     name: string;
     avatar?: string;
     description?: string;
@@ -14,7 +14,7 @@ export type ClientBackend = {
 // Mapper
 function mapClient(c: ClientBackend): Company {
     return {
-        id: c.id,
+        id: c.account_id,
         name: c.name,
         avatar: c.avatar,
         description: c.description,

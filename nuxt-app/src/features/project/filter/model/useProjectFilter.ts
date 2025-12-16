@@ -1,5 +1,6 @@
 import { ref, watch, type Ref } from 'vue';
 import { getProjects, type Project, type ProjectQueryParams } from '@entities/project';
+import { PROJECT_STATUS_META, type ProjectStatus } from '@shared';
 
 
 export function useProjectFilter(baseParams: () => ProjectQueryParams = () => ({})) {
@@ -17,7 +18,7 @@ export function useProjectFilter(baseParams: () => ProjectQueryParams = () => ({
                 ...baseParams(),
                 search: searchQuery.value || undefined,
                 sort: sortOrder.value || undefined,
-                status: statusFilter.value || undefined,
+                status: statusFilter.value ? (PROJECT_STATUS_META[statusFilter.value as ProjectStatus] as unknown as { code: string })?.code : undefined,
             };
             projects.value = await getProjects(params);
         } finally {

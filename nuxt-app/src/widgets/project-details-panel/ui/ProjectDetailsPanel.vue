@@ -16,7 +16,6 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    (e: 'submit'): void;
     (e: 'update-list'): void; 
 }>();
 
@@ -37,14 +36,10 @@ const {
 const handleUpdateFromForm = (data: { [key: string]: any }) => {
     actions.update(data);
 };
-const route = useRoute();
+
 const resolvedCompanyId = computed(() => {
     if (companyId.value) return companyId.value;
     if (state.project?.companyId) return state.project.companyId;
-    
-    // Fallback to route param if available
-    const routeCompanyId = Number(route.params.companyId);
-    return !isNaN(routeCompanyId) ? routeCompanyId : undefined;
 });
 </script>
 
@@ -101,7 +96,7 @@ const resolvedCompanyId = computed(() => {
                 class="w-full"
                 severity="warning"
                 :disabled="!status.canSubmit"
-                @click="emit('submit')"
+                @click="actions.submit()"
             />
         </div>
     </div>

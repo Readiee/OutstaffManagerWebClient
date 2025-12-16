@@ -3,8 +3,8 @@ import type { ProjectStatus } from '@shared';
 export type Project = {
     id: number;
     title: string;
-    company?: string;
-    companyId?: number;
+    company: string;
+    companyId: number;
     description: string;
     status: ProjectStatus;
     createdAt?: string;

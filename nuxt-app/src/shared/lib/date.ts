@@ -6,7 +6,13 @@ import { ru } from 'date-fns/locale';
  */
 export const parseDate = (dateStr?: string): Date | null => {
     if (!dateStr) return null;
-    const parsed = parse(dateStr, 'dd.MM.yyyy', new Date());
+    
+    // Try parsing as ISO first (common from backend)
+    let parsed = parseISO(dateStr);
+    if (isValid(parsed)) return parsed;
+
+    // Fallback to dd.MM.yyyy (custom format)
+    parsed = parse(dateStr, 'dd.MM.yyyy', new Date());
     return isValid(parsed) ? parsed : null;
 };
 
@@ -31,4 +37,13 @@ export const formatIsoDate = (isoStr?: string, formatStr: string = 'dd.MM.yyyy')
         return isoStr || '';
     }
 };
+
+/**
+ * Helper to convert a Date object to an ISO string (yyyy-MM-dd)
+ */
+export const convertToIsoFormat = (date?: Date | null): string => {
+    if (!date) return '';
+    return format(date, 'yyyy-MM-dd');
+};
+
 

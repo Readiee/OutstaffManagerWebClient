@@ -11,9 +11,7 @@ export type RoleBackend = {
 }
 
 export type CreateRoleDTO = {
-    project_id: number;
     name: string;
-    description?: string;
 }
 
-export type UpdateRoleDTO = Partial<CreateRoleDTO> & { project_id: number };
+export type UpdateRoleDTO = Partial<CreateRoleDTO> & { description?: string };
