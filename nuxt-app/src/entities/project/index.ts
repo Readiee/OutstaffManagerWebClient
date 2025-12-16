@@ -19,7 +19,3 @@ export {
     getProjectById, 
     submitProject,
 };
-
-// Экспорт mock данных для features (CUD операций)
-import { mockProjects } from './lib/mock-db';
-export { mockProjects };
