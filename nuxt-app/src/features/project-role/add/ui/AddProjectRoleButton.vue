@@ -25,7 +25,7 @@ const handleAddRole = async () => {
 <template>
     <Button
         icon="pi pi-plus"
-        label="Добавить роль"
+        label="Добавить"
         severity="primary"
         :disabled="!props.roleTitle"
         :loading="isAdding"

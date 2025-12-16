@@ -1,16 +1,27 @@
-// TODO: Заменить на реальный API PATCH /api/projects/:id при подключении backend
-
+import { apiClient } from '@shared';
 import type { Project } from '@entities/project';
-import { mockProjects } from '@entities/project';
+import { getProjectById } from '@entities/project';
+import type { UpdateProjectDTO } from '@entities/project/api/types';
 
 export async function updateProject(id: number, data: Partial<Project>): Promise<Project | null> {
-    await new Promise(resolve => setTimeout(resolve, 300));
+    const dto: UpdateProjectDTO = {
+        name: data.title,
+        description: data.description,
+        status: data.status === 'Черновик' ? 'draft' : 
+                data.status === 'Активный' ? 'active' :
+                data.status === 'Завершен' ? 'completed' : 
+                data.status === 'Отменен' ? 'cancelled' : 
+                data.status,
+        client_id: data.companyId,
+        start_date: data.startDate,
+        end_date: data.endDate
+    };
     
-    // TODO: Заменить на API запрос: api.patch('/projects/' + id, data)
-    const project = mockProjects.find(p => p.id === id);
-    if (project) {
-        Object.assign(project, data);
-        return project;
-    }
-    return null;
+    (Object.keys(dto) as Array<keyof UpdateProjectDTO>).forEach(key => dto[key] === undefined && delete dto[key]);
+
+    await apiClient(`/project/${id}`, {
+        method: 'PATCH',
+        body: dto
+    });
+    return await getProjectById(id);
 }

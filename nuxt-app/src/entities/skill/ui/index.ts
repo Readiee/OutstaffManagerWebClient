@@ -1,1 +1,3 @@
-export { default as SkillItem } from './SkillItem.vue';
+import SkillItem from './SkillItem.vue';
+
+export { SkillItem };

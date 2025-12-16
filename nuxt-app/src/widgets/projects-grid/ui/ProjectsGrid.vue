@@ -5,10 +5,7 @@ import { useSessionStore } from '@entities/session';
 import { ROLES, PROJECT_STATUSES } from '@shared';
 import { useProjectFilter } from '@features/project/filter';
 import { 
-    ProjectCard, 
-    getManagerProjects, 
-    getEmployeeProjects, 
-    getClientProjects,
+    ProjectCard,
     type Project 
 } from '@entities/project';
 
@@ -17,15 +14,16 @@ const userRole = computed(() => sessionStore.user?.role || ROLES.MANAGER);
 
 const router = useRouter();
 
-const projects = ref<Project[]>([]);
-const loading = ref(true);
+
 
 const { 
+    projects,
+    loading,
     searchQuery, 
     sortOrder, 
     statusFilter, 
-    filteredProjects 
-} = useProjectFilter(projects);
+    fetchProjects
+} = useProjectFilter();
 
 const sortOptions = [
     { label: 'Сначала новые', value: 'newest' },
@@ -48,28 +46,8 @@ const handleProjectClick = (project: Project) => {
     }
 };
 
-const loadProjects = async () => {
-    loading.value = true;
-    
-    switch (userRole.value) {
-        case ROLES.MANAGER:
-            projects.value = await getManagerProjects();
-            break;
-        case ROLES.EMPLOYEE:
-            projects.value = await getEmployeeProjects();
-            break;
-        case ROLES.COMPANY:
-            projects.value = await getClientProjects();
-            break;
-        default:
-            projects.value = await getEmployeeProjects();
-    }
-    
-    loading.value = false;
-};
-
-onMounted(loadProjects);
-watch(() => userRole.value, loadProjects);
+onMounted(fetchProjects);
+watch(() => userRole.value, fetchProjects);
 </script>
 
 <template>
@@ -103,13 +81,13 @@ watch(() => userRole.value, loadProjects);
             <ProgressSpinner />
         </div>
         
-        <div v-else-if="filteredProjects.length === 0" class="text-center py-12 text-surface-500">
+        <div v-else-if="projects.length === 0" class="text-center py-12 text-surface-500">
             Проекты не найдены
         </div>
         
         <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             <div 
-                v-for="project in filteredProjects" 
+                v-for="project in projects" 
                 :key="project.id"
                 class="cursor-pointer"
                 @click="handleProjectClick(project)"

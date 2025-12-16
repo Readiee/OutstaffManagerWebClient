@@ -1,50 +1,82 @@
-// TODO: Заменить на реальные API-вызовы при подключении backend
-
+import { apiClient } from '@shared';
 import type { Skill } from '../model/types';
+import type { SkillLevel } from '@shared';
 
-// Mock data for development
-const mockSkills: Skill[] = [
-    {
-        id: 1,
-        name: 'Vue.js',
-        level: 'senior',
-        description: 'Advanced Vue.js development with Composition API and Nuxt.js',
-        maxLength: 100
-    },
-    {
-        id: 2,
-        name: 'Project Management',
-        level: 'middle',
-        description: 'Experience with Agile methodologies and team coordination',
-        maxLength: 150
-    },
-    {
-        id: 3,
-        name: 'TypeScript',
-        level: 'junior',
-        description: 'Basic TypeScript knowledge for type-safe JavaScript development',
-        maxLength: 200
-    }
-];
+// API Types
+export type SkillBackend = {
+    id: number;
+    name: string;
+    level: string;
+    description?: string;
+};
+
+// Mapper
+function mapSkillLevel(level: string): SkillLevel {
+    const levelMap: Record<string, SkillLevel> = {
+        'junior': 'junior',
+        'middle': 'middle',
+        'senior': 'senior',
+        'any': 'any'
+    };
+    return levelMap[level] || 'any';
+}
+
+function mapSkill(s: SkillBackend): Skill {
+    return {
+        id: s.id,
+        name: s.name,
+        level: mapSkillLevel(s.level),
+        description: s.description
+    };
+}
 
 /**
- * Получить все навыки
- * TODO: GET /api/skills
+ * Get all skills
+ * GET /skill
  */
 export async function getSkills(): Promise<Skill[]> {
-    await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос
-    return [...mockSkills];
+    const response = await apiClient<SkillBackend[]>('/skill', {
+        method: 'GET'
+    });
+    return response.map(mapSkill);
 }
 
 /**
- * Получить навык по ID
- * TODO: GET /api/skills/:id
+ * Get skill by ID
+ * GET /skill/:id
  */
 export async function getSkillById(id: number): Promise<Skill | null> {
-    await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос
-    return mockSkills.find(skill => skill.id === id) || null;
+    try {
+        const response = await apiClient<SkillBackend>(`/skill/${id}`, {
+            method: 'GET'
+        });
+        return mapSkill(response);
+    } catch (e) {
+        return null;
+    }
 }
 
-export { mockSkills };
+/**
+ * Get role skills
+ * GET /role/:roleId/skill
+ */
+export async function getRoleSkills(roleId: number): Promise<Skill[]> {
+    const response = await apiClient<SkillBackend[]>(`/role/${roleId}/skill`, {
+        method: 'GET'
+    });
+    return response.map(mapSkill);
+}
+
+/**
+ * Get employee skills
+ * GET /employee/:employeeId/skill
+ */
+export async function getEmployeeSkills(employeeId: number): Promise<Skill[]> {
+    const response = await apiClient<SkillBackend[]>(`/employee/${employeeId}/skill`, {
+        method: 'GET'
+    });
+    return response.map(mapSkill);
+}
+
+// Keep mockSkills export for backward compatibility during migration
+export const mockSkills: Skill[] = [];

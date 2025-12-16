@@ -4,17 +4,15 @@ import { useAddSkill } from '../model/useAddSkill';
 import { SKILL_LEVELS } from '@shared';
 import type { SkillLevel } from '@shared';
 import { getSkillLevelLabel } from '@shared';
+import type { Skill } from '@entities/skill';
 
-const props = defineProps<{
-    roleId: number;
-}>();
 
 const emit = defineEmits<{
-    (e: 'added', skill: any): void;
+    (e: 'added', skill: Skill): void;
     (e: 'cancel'): void;
 }>();
 
-const { addSkill, loadAvailableSkills, isAdding, isLoadingSkills, error, availableSkills } = useAddSkill();
+const { loadAvailableSkills, isAdding, isLoadingSkills, error, availableSkills } = useAddSkill();
 
 const selectedSkill = ref<string>('');
 const selectedLevel = ref<{ label: string; value: SkillLevel } | null>(null);
@@ -35,15 +33,15 @@ const handleAdd = async () => {
         return;
     }
 
-    const result = await addSkill(props.roleId, selectedSkill.value, selectedLevel.value.value, description.value);
-    
-    if (result) {
-        emit('added', result);
-        // Reset form
-        selectedSkill.value = '';
-        selectedLevel.value = null;
-        description.value = '';
-    }
+    emit('added', {
+        name: selectedSkill.value,
+        level: selectedLevel.value.value,
+        description: description.value,
+    });
+
+    selectedSkill.value = '';
+    selectedLevel.value = null;
+    description.value = '';
 };
 
 const handleCancel = () => {
@@ -109,7 +107,7 @@ const levelOptions = computed(() =>
                 </label>
                 <Textarea 
                     v-model="description"
-                    placeholder="Какое-то дополнительное описание к скиллу (max_length = N)"
+                    placeholder="Описание требований к навыку"
                     :auto-resize="true"
                     rows="3"
                     class="w-full"

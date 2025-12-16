@@ -1,15 +1,20 @@
 <script setup lang="ts">
 
-import { getProjectsByCompany, type Project } from '@entities/project';
 import { getCompanyById, type Company } from '@entities/company';
 import { ProjectListPanel } from '@widgets/project-list-panel';
 import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { CompanyHeader } from '@widgets/company-header';
-import { ROLES } from '@shared';
 import { useCreateDraftProject } from '@features/project/create-draft';
+import { deleteProject } from '@features/project/delete';
+import { useToast } from 'primevue/usetoast';
+import { useSessionStore } from '@entities/session';
 
 const route = useRoute();
 const router = useRouter();
+const toast = useToast();
+
+const sessionStore = useSessionStore();
+const userRole = computed(() => sessionStore.user?.role);
 
 const companyId = computed(() => Number(route.params.companyId));
 const selectedProjectIdFromQuery = computed(() => {
@@ -17,10 +22,11 @@ const selectedProjectIdFromQuery = computed(() => {
     return queryProject ? Number(queryProject) : null;
 });
 
+
 const company = ref<Company | null>(null);
-const projects = ref<Project[]>([]);
 const loading = ref(true);
 const selectedProjectId = ref<number | null>(null);
+const projectList = ref();
 
 const { createDraft, isCreating } = useCreateDraftProject();
 
@@ -34,9 +40,6 @@ const loadData = async (silent: boolean = false) => {
         router.replace('/companies');
         return;
     }
-    
-    // TODO: Передавать параметры фильтрации на backend (params: ProjectQueryParams)
-    projects.value = await getProjectsByCompany(companyId.value);
     
     if (selectedProjectIdFromQuery.value) {
         selectedProjectId.value = selectedProjectIdFromQuery.value;
@@ -54,17 +57,37 @@ const handleSelectProject = (projectId: number) => {
 
 const handleCreateDraft = async () => {
     if (company.value) {
-        const newProject = await createDraft(company.value.id, company.value.name);
+        const newProject = await createDraft(companyId.value);
         if (newProject) {
-            projects.value.unshift(newProject);
+            projectList.value?.refresh();
             handleSelectProject(newProject.id);
         }
     }
 };
 
-const handleSubmitProject = () => {
-    // TODO: POST /api/projects/:id/submit
-    alert('Submit project for review');
+
+const handleDeleteProject = async (projectId: number) => {
+    try {
+        await deleteProject(projectId);
+        toast.add({
+            severity: 'success',
+            summary: 'Успешно',
+            detail: 'Проект удален',
+            life: 3000
+        });
+        if (selectedProjectId.value === projectId) {
+            selectedProjectId.value = null;
+            router.push({ query: {} });
+        }
+        projectList.value?.refresh();
+    } catch (error) {
+        toast.add({
+            severity: 'error',
+            summary: 'Ошибка',
+            detail: 'Не удалось удалить проект',
+            life: 5000
+        });
+    }
 };
 
 onMounted(loadData);
@@ -89,12 +112,14 @@ watch(selectedProjectIdFromQuery, () => {
         
         <template #left-panel>
             <ProjectListPanel 
-                :projects="projects"
+                ref="projectList"
+                :baseQueryParams="{ client_id: companyId }"
                 :selectedProjectId="selectedProjectId"
-                :userRole="ROLES.MANAGER"
+                :userRole="userRole"
                 :showCreateButton="true"
                 @select="handleSelectProject"
                 @create="handleCreateDraft"
+                @delete="handleDeleteProject"
             />
         </template>
         
@@ -102,10 +127,9 @@ watch(selectedProjectIdFromQuery, () => {
             <ProjectDetailsPanel 
                 v-if="selectedProjectId"
                 :projectId="selectedProjectId"
-                :companyId="company?.id"
-                :userRole="ROLES.MANAGER"
+                :companyId="companyId"
+                :userRole="userRole"
                 @update-list="() => loadData(true)"
-                @submit="handleSubmitProject"
             />
         </template>
     </SplitPanelLayout>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import type { ProjectRole } from '@entities/project-role';
 import { ProjectRoleCard } from '@widgets/project-role-card';
 import { AddProjectRoleButton } from '@features/project-role/add';
-import type { Role } from '@shared';
+import  { type Role, useRoleAutocomplete } from '@shared';
 
 const props = defineProps<{
     roles: ProjectRole[];
@@ -11,6 +12,7 @@ const props = defineProps<{
     companyId?: number;
     isReadonly: boolean;
     isEmployee: boolean;
+    isDraft?: boolean;
     loading?: boolean;
 }>();
 
@@ -18,22 +20,21 @@ const emit = defineEmits<{
     (e: 'refresh'): void;
 }>();
 
-const selectedRoleToAdd = ref<string | null>(null);
-
-// TODO: move to constants (shared/api?)
-const availableRoles = [
-    { label: 'Backend-разработчик', value: 'Backend-разработчик' },
-    { label: 'Frontend-разработчик', value: 'Frontend-разработчик' },
-    { label: 'UI/UX-дизайнер', value: 'UI/UX-дизайнер' },
-    { label: 'DevOps-инженер', value: 'DevOps-инженер' },
-    { label: 'QA-инженер', value: 'QA-инженер' },
-    { label: 'Project Manager', value: 'Project Manager' },
-];
+const { selectedRole: selectedRoleToAdd, roleSuggestions, searchRole, resetSelection } = useRoleAutocomplete();
 
 const handleRoleAdded = () => {
-    selectedRoleToAdd.value = null;
+    resetSelection();
     emit('refresh');
 }
+
+const selectedRoleValue = computed(() => {
+    if (!selectedRoleToAdd.value) return null;
+    if (typeof selectedRoleToAdd.value === 'object') {
+        const role = selectedRoleToAdd.value as any;
+        return role.value || role.label || null;
+    }
+    return selectedRoleToAdd.value;
+});
 </script>
 
 <template>
@@ -42,18 +43,20 @@ const handleRoleAdded = () => {
                 {{ isEmployee ? 'Ваши роли' : 'Роли' }}
         </h2>
         
-        <div v-if="!isReadonly" class="flex gap-2 mb-4">
-            <Select 
+        <div v-if="!isReadonly && isDraft" class="flex gap-2 mb-4 items-center">
+            <AutoComplete 
                 v-model="selectedRoleToAdd" 
-                :options="availableRoles" 
+                :suggestions="roleSuggestions" 
+                @complete="searchRole"
                 optionLabel="label"
                 optionValue="value"
+                dropdown
                 placeholder="Выберите роль"
                 class="flex-1"
             />
-            <AddProjectRoleButton 
+            <AddProjectRoleButton
                 :projectId="projectId"
-                :roleTitle="selectedRoleToAdd"
+                :roleTitle="selectedRoleValue"
                 @added="handleRoleAdded"
             />
         </div>
@@ -69,6 +72,7 @@ const handleRoleAdded = () => {
                 :userRole="userRole"
                 :projectId="projectId"
                 :companyId="companyId"
+                :isDraft="isDraft"
                 @refresh="emit('refresh')"
             />
         </div>

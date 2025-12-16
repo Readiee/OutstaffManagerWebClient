@@ -3,10 +3,8 @@ import type { SkillLevel } from '@shared';
 export type Skill = {
     name: string;
     level: SkillLevel;
+    description?: string;
 }
-
-export type SelectionStatus = 'selected' | 'rejected' | 'none';
-export type ResumeStatus = 'original' | 'modified';
 
 export type Employee = {
     id: number;

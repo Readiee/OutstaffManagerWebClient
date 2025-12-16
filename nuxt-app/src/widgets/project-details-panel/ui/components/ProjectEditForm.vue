@@ -43,6 +43,7 @@ const emit = defineEmits<{
                     dateFormat="dd.mm.yy"
                     placeholder="Выберите дату"
                     :minDate="new Date()"
+                    @update:modelValue="(val) => emit('update', { startDate: val })"
                 />
             </div>
             <div>
@@ -53,6 +54,7 @@ const emit = defineEmits<{
                     dateFormat="dd.mm.yy"
                     placeholder="Выберите дату"
                     :minDate="startDateModel || new Date()"
+                    @update:modelValue="(val) => emit('update', { endDate: val })"
                 />
             </div>
         </div>

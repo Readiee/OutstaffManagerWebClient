@@ -2,6 +2,7 @@
 import type { Employee, SelectionStatus, ResumeStatus } from '../model/types';
 import { getSkillLevelSeverity, getSkillLevelPriority } from '@shared';
 import { computed } from 'vue';
+import { RESUME_STATUSES } from '@shared';
 
 const props = withDefaults(defineProps<{
     candidate: Employee;
@@ -9,8 +10,8 @@ const props = withDefaults(defineProps<{
     resumeStatus?: ResumeStatus;
     maxSkills?: number;
 }>(), {
-    status: 'none',
-    resumeStatus: 'original',
+    status: RESUME_STATUSES.NONE,
+    resumeStatus: RESUME_STATUSES.ORIGINAL,
     maxSkills: 10
 });
 
@@ -23,26 +24,26 @@ const displayedSkills = computed(() => {
 });
 
 const selectionStatusConfig = computed(() => {
-    if (props.status === 'none') return null;
+    if (props.status === RESUME_STATUSES.NONE) return null;
     
     return {
-        text: props.status === 'selected' ? 'Отобран' : 'Не отобран',
-        severity: props.status === 'selected' ? 'success' : 'secondary'
+        text: props.status === RESUME_STATUSES.SELECTED ? 'Отобран' : 'Не отобран',
+        severity: props.status === RESUME_STATUSES.SELECTED ? 'success' : 'secondary'
     } as const;
 });
 
 const resumeStatusText = computed(() => {
-    const isModified = props.resumeStatus === 'modified';
+    const isModified = props.resumeStatus === RESUME_STATUSES.MODIFIED;
     return isModified ? 'Резюме скорректировано' : 'Оригинальное резюме';
 });
 
 const showResumeWarning = computed(() => {
-    return props.resumeStatus === 'modified';
+    return props.resumeStatus === RESUME_STATUSES.MODIFIED;
 });
 </script>
 
 <template>
-    <GeneralRow class="border-b border-surface-200 dark:border-surface-800">
+    <GeneralRow>
         <template #start>
             <div class="flex items-center gap-3 flex-1 min-w-0">
             <TheAvatarWithText
@@ -65,7 +66,7 @@ const showResumeWarning = computed(() => {
                         <!-- Статус резюме -->
                         <div v-if="resumeStatusText" class="flex items-center gap-2 text-sm text-surface-500">
                             <i v-if="showResumeWarning" class="pi pi-exclamation-triangle" />
-                            <i v-else class="pi pi-check text-success-500" />
+                            <i v-else class="pi pi-check" />
                             <span>{{ resumeStatusText }}</span>
                         </div>
                     </template>

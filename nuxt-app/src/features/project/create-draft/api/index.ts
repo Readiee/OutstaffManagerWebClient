@@ -1,25 +1,20 @@
-// TODO: Заменить на реальный API POST /api/projects при подключении backend
-
+import { apiClient } from '@shared';
+import { mapProject } from '@entities/project/api/mappers';
 import type { Project } from '@entities/project';
-import { mockProjects } from '@entities/project';
+import type { CreateProjectDTO, ProjectBackend } from '@entities/project/api/types';
 
-export async function createDraftProject(companyId: number, companyName: string): Promise<Project> {
-    await new Promise(resolve => setTimeout(resolve, 300));
-    
-    // TODO: Заменить на API запрос: api.post('/projects', { companyId, status: 'Черновик' })
-    const newProject: Project = {
-        id: Date.now(),
-        title: 'Новый проект',
-        company: companyName,
-        companyId,
-        description: '',
-        status: 'Черновик',
-        createdAt: new Date().toLocaleDateString('ru-RU'),
-        rolesCount: 0,
+export async function createDraftProject(companyId: number): Promise<Project> {
+    const data: CreateProjectDTO = {
+        name: 'Новый проект',
+        client_id: companyId,
     };
+
+    const response = await apiClient<ProjectBackend>('/project', {
+        method: 'POST',
+        body: data
+    });
     
-    // TODO: Убрать манипуляцию с mock при подключении backend
-    mockProjects.unshift(newProject);
+    const project = mapProject(response);
     
-    return newProject;
+    return project;
 }

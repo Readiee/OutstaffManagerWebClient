@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { toRefs } from 'vue';
+import { toRefs, computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { type Role } from '@shared';
 import { useProjectDetails } from '../model/useProjectDetails';
 
@@ -15,7 +16,6 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    (e: 'submit'): void;
     (e: 'update-list'): void; 
 }>();
 
@@ -36,6 +36,11 @@ const {
 const handleUpdateFromForm = (data: { [key: string]: any }) => {
     actions.update(data);
 };
+
+const resolvedCompanyId = computed(() => {
+    if (companyId.value) return companyId.value;
+    if (state.project?.companyId) return state.project.companyId;
+});
 </script>
 
 <template>
@@ -74,9 +79,10 @@ const handleUpdateFromForm = (data: { [key: string]: any }) => {
             :roles="state.roles"
             :userRole="userRole"
             :projectId="state.project.id"
-            :companyId="companyId || state.project.companyId"
+            :companyId="resolvedCompanyId"
             :isReadonly="status.isReadonly"
             :isEmployee="status.isEmployee"
+            :isDraft="status.isDraft"
             :loading="state.rolesLoading"
             @refresh="actions.refresh"
         />
@@ -90,7 +96,7 @@ const handleUpdateFromForm = (data: { [key: string]: any }) => {
                 class="w-full"
                 severity="warning"
                 :disabled="!status.canSubmit"
-                @click="emit('submit')"
+                @click="actions.submit()"
             />
         </div>
     </div>

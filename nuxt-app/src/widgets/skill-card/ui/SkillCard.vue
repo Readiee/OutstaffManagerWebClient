@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Skill } from '@entities/skill';
 import { SkillItem } from '@entities/skill';
-import { DeleteSkillButton } from '@features/skill';
+import { DeleteSkillButton } from '@features/skill/delete';
 
 const props = defineProps<{
     skill: Skill;

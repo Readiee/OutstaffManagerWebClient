@@ -1,10 +1,9 @@
-
 import { ref, reactive, computed, watch, type Ref } from 'vue';
-import { getProjectById, type Project } from '@entities/project';
-import { getProjectRoles, getEmployeeProjectRoles, getClientProjectRoles, type ProjectRole } from '@entities/project-role';
-import { PROJECT_STATUSES, ROLES, type Role, parseDate, formatDate } from '@shared';
+import { getProjectById, submitProject, type Project, type ProjectValidationError } from '@entities/project';
+import { getProjectRoles, type ProjectRole } from '@entities/project-role';
+import { PROJECT_STATUSES, ROLES, type Role, parseDate, convertToIsoFormat } from '@shared';
 import { useUpdateProject } from '@features/project/update';
-
+import { useToast } from 'primevue/usetoast';
 
 
 type UseProjectDetailsProps = {
@@ -29,7 +28,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
 
     // Hooks
     const { updateProject } = useUpdateProject();
-
+    const toast = useToast();
 
     // Computed
     const isManager = computed(() => userRole.value === ROLES.MANAGER);
@@ -57,30 +56,28 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
 
     const fetchRoles = async () => {
         if (!projectId.value) return;
-        
-        if (isManager.value) {
-            roles.value = await getProjectRoles(projectId.value);
-        } else if (isEmployee.value) {
-            roles.value = await getEmployeeProjectRoles(projectId.value);
-        } else if (isClient.value) {
-            roles.value = await getClientProjectRoles(projectId.value);
-        }
+        roles.value = await getProjectRoles(projectId.value);
     };
 
-    const loadData = async () => {
-        loading.value = true;
+    const loadData = async (silent: boolean = false) => {
+        if (!silent) {
+            loading.value = true;
+            roles.value = [];
+        }
         try {
             await Promise.all([
                 fetchProject(),
                 fetchRoles()
             ]);
         } finally {
-            loading.value = false;
+            if (!silent) {
+                loading.value = false;
+            }
         }
     };
 
     // Watchers
-    watch(projectId, loadData, { immediate: true });
+    watch(projectId, () => loadData(false), { immediate: true });
 
     // Sync editable fields from project data
     watch(project, (newProject) => {
@@ -99,31 +96,57 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
             
             if (data.title !== undefined) updatePayload.title = data.title;
             if (data.description !== undefined) updatePayload.description = data.description;
-            if (data.startDate !== undefined) updatePayload.startDate = data.startDate ? formatDate(data.startDate) : undefined;
-            if (data.endDate !== undefined) updatePayload.endDate = data.endDate ? formatDate(data.endDate) : undefined;
+            if (data.startDate !== undefined) {
+                updatePayload.startDate = data.startDate ? convertToIsoFormat(data.startDate) : undefined;
+            }
+            if (data.endDate !== undefined) {
+                updatePayload.endDate = data.endDate ? convertToIsoFormat(data.endDate) : undefined;
+            }
 
-            // Check availability
             if (Object.keys(updatePayload).length === 0) return;
 
-            // Remove values that haven't changed to avoid unnecessary requests
             if (updatePayload.title === project.value.title) delete updatePayload.title;
             if (updatePayload.description === project.value.description) delete updatePayload.description;
             
+
+
             if (Object.keys(updatePayload).length > 0) {
                 const updated = await updateProject(project.value.id, updatePayload);
                 if (updated) {
-                    project.value = { ...project.value, ...updatePayload } as Project; 
-                    fetchProject(); 
+                    project.value = updated;
                     emit('update-list');
                 }
             }
         }
     };
 
-
-
     const handleRefresh = async () => {
-        await loadData();
+        await loadData(true);
+    };
+
+    const handleSubmit = async () => {
+        if (!projectId.value) return;
+
+        const result = await submitProject(projectId.value);
+
+        if (result.success) {
+            toast.add({
+                severity: 'success',
+                summary: 'Успешно',
+                detail: 'Проект отправлен на согласование',
+                life: 3000
+            });
+            await loadData(true);
+            emit('update-list');
+        } else if (result.errors) {
+            const errorMessages = result.errors.map((e: ProjectValidationError) => `${e.field}: ${e.message}`).join('\n');
+            toast.add({
+                severity: 'error',
+                summary: 'Произошла ошибка',
+                detail: errorMessages,
+                life: 5000
+            });
+        }
     };
 
     return {
@@ -152,6 +175,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
         actions: {
             update: handleUpdate,
             refresh: handleRefresh,
+            submit: handleSubmit,
         }
     };
 }

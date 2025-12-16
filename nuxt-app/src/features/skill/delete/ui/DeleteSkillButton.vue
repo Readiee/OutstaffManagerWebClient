@@ -13,19 +13,17 @@ const emit = defineEmits<{
 const { deleteSkillFromRole, isDeleting } = useDeleteSkill();
 
 const handleDelete = async () => {
-    // TODO: Add confirmation dialog (maybe ConfirmationService)
-    if (confirm('Вы уверены, что хотите удалить этот навык из роли?')) {
-        const success = await deleteSkillFromRole(props.roleId, props.skillId);
-        if (success) {
-            emit('deleted');
-        }
+    // TODO: Add confirmation dialog
+    const success = await deleteSkillFromRole(props.roleId, props.skillId);
+    if (success) {
+        emit('deleted');
     }
 };
 </script>
 
 <template>
     <Button 
-        icon="pi pi-trash" 
+        icon="pi pi-times" 
         severity="danger" 
         text
         rounded

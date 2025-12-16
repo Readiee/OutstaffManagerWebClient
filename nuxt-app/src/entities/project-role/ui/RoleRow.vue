@@ -12,7 +12,7 @@ defineProps<{
         <div class="flex justify-between items-start gap-4">
             <div class="flex-1 min-w-0">
                 <h4 class="text-lg font-semibold text-surface-900 dark:text-surface-0 mb-2">
-                    {{ role.title }}
+                    {{ role.name }}
                 </h4>
                 <div v-if="role.skills.length" class="flex flex-wrap gap-1.5">
                     <TheTag 

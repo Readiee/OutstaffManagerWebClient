@@ -9,6 +9,7 @@ const props = defineProps<{
     userRole: Role;
     projectId?: number;
     companyId?: number;
+    isDraft?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -23,11 +24,17 @@ const isEmployee = computed(() => props.userRole === ROLES.EMPLOYEE);
 const isClient = computed(() => props.userRole === ROLES.COMPANY);
 
 const handleConfigure = () => {
-    if (props.companyId && props.projectId) {
-        router.push(`/companies/${props.companyId}/projects/${props.projectId}/roles?role=${props.role.id}`);
-    } else {
-        console.warn('Missing companyId or projectId for routing');
+    if (!props.projectId) {
+        console.warn('Missing projectId for routing.');
+        return;
     }
+
+    let path = `/projects/${props.projectId}/roles?role=${props.role.id}`;
+    if (props.companyId && isManager.value) {
+        path = `/companies/${props.companyId}` + path;
+    }
+
+    router.push(path);
 };
 </script>
 
@@ -37,15 +44,16 @@ const handleConfigure = () => {
             <!-- Manager actions -->
             <template v-if="isManager">
                 <Button 
-                    label="Настроить" 
-                    icon="pi pi-cog" 
+                    :label="isDraft ? 'Настроить' : 'Подробнее'" 
+                    :icon="isDraft ? 'pi pi-cog' : 'pi pi-chevron-right'" 
+                    :iconPos="isDraft ? 'left' : 'right'"
                     severity="secondary"
                     outlined
                     size="small"
                     @click="handleConfigure"
                 />
                 <DeleteProjectRoleButton 
-                    v-if="projectId"
+                    v-if="projectId && isDraft"
                     :projectId="projectId" 
                     :roleId="role.id" 
                     @deleted="emit('refresh')" 

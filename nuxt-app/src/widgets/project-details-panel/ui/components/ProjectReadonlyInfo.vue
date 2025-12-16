@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '@entities/project';
+import { formatIsoDate } from '@shared';
 
 defineProps<{
     project: Project;
@@ -16,11 +17,11 @@ defineProps<{
             <div class="flex gap-4 text-sm">
                 <span v-if="project.startDate">
                     <span class="text-surface-500">Начало:</span>
-                    <span class="text-primary font-medium ml-1">{{ project.startDate }}</span>
+                    <span class="text-primary font-medium ml-1">{{ formatIsoDate(project.startDate) }}</span>
                 </span>
                 <span v-if="project.endDate">
                     <span class="text-surface-500">Окончание:</span>
-                    <span class="text-primary font-medium ml-1">{{ project.endDate }}</span>
+                    <span class="text-primary font-medium ml-1">{{ formatIsoDate(project.endDate) }}</span>
                 </span>
             </div>
         </template>

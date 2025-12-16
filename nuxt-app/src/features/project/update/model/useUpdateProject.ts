@@ -9,7 +9,7 @@ export function useUpdateProject() {
     const update = async (id: number, data: Partial<Project>): Promise<Project | null> => {
         isUpdating.value = true;
         error.value = null;
-        
+
         try {
             const project = await updateProject(id, data);
             return project;

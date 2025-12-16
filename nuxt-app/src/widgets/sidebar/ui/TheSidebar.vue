@@ -99,22 +99,16 @@ const bottomItems = ref([
             <a v-ripple :href="href" v-bind="props.action" @click="navigate" class="flex items-center">
                 <span :class="item.icon" />
                 <span class="ml-2">{{ item.label }}</span>
-                <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             </a>
         </router-link>
     </template>
     
     <!-- Bottom menu -->
     <template #end>
-        
-        <!-- FIXME: Remove Role Switcher Feature later -->
-        <SessionRoleSwitcher />
-
         <div class="mt-auto  flex flex-col gap-2 p-2">
             <a v-for="item in bottomItems" :key="item.label" v-ripple class="flex items-center p-3 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md transition-colors duration-200" @click="item.command">
                 <span :class="item.icon" />
                 <span class="ml-4">{{ item.label }}</span>
-                <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             </a>
             
             <button @click="toggleUserMenu" v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md cursor-pointer transition-colors duration-200">

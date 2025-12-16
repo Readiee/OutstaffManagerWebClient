@@ -8,12 +8,22 @@ import { ROLES } from '@shared';
 const props = defineProps<{
     project: Project;
     variant?: 'default' | 'compact';
-    role?: Role;    
+    role?: Role;
+    showDelete?: boolean;
+}>();
+
+const emit = defineEmits<{
+    (e: 'delete', projectId: number): void;
 }>();
 
 const statusSeverity = computed(() => {
     return getProjectStatusSeverity(props.project.status);
 });
+
+const handleDelete = (event: Event) => {
+    event.stopPropagation();
+    emit('delete', props.project.id);
+};
 </script>
 
 <template>
@@ -40,6 +50,15 @@ const statusSeverity = computed(() => {
                     shape="circle" 
                     class="bg-surface-200 text-surface-600 dark:bg-surface-700 dark:text-surface-200 shrink-0" 
                 />
+                <Button
+                    v-else-if="showDelete"
+                    icon="pi pi-trash"
+                    severity="danger"
+                    text
+                    rounded
+                    size="small"
+                    @click="handleDelete"
+                />
             </div>
         </template>
 
@@ -53,9 +72,11 @@ const statusSeverity = computed(() => {
         </template>
 
         <template #footer>
-            <div class="flex justify-between">
+            <div class="flex justify-between items-center">
                 <ProjectRoleInfo :project="project" :role="role" />
-                <TheTag :value="project.status" :severity="statusSeverity" rounded></TheTag>
+                <div class="flex items-center gap-2">
+                    <TheTag :value="project.status" :severity="statusSeverity" rounded></TheTag>
+                </div>
             </div>
         </template>
     </Card>

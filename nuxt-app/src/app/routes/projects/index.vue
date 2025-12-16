@@ -16,5 +16,4 @@ const userRole = computed(() => sessionStore.user?.role);
   <ProjectsGridPage v-if="userRole === ROLES.MANAGER" />
   <ProjectsEmployeePage v-else-if="userRole === ROLES.EMPLOYEE" />
   <ProjectsCompanyPage v-else-if="userRole === ROLES.COMPANY" />
-  <h1 v-else>hello</h1>
 </template>

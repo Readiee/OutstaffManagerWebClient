@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useSessionStore } from '@entities/session';
+import { useToast } from 'primevue/usetoast';
 
 const sessionStore = useSessionStore();
 
 const username = ref('');
 const password = ref('');
 const loading = ref(false);
+
+const toast = useToast();
 
 const handleLogin = async () => {
   loading.value = true;
@@ -17,8 +20,12 @@ const handleLogin = async () => {
       password: password.value
     });
   } catch (error) {
-    // TODO: Show error message to user (using toast notification)
-    console.error('Login error:', error);
+    toast.add({
+      severity: 'error',
+      summary: 'Ошибка',
+      detail: 'Неверное имя пользователя или пароль',
+      life: 3000
+    });
   } finally {
     loading.value = false;
   }
@@ -26,6 +33,8 @@ const handleLogin = async () => {
 </script>
 
 <template>
+  <Toast />
+
   <div class="w-full max-w-md">
     <Form @submit="handleLogin" class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
