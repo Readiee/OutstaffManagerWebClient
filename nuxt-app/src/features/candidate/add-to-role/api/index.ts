@@ -3,12 +3,11 @@ import { mapCandidate, type Candidate, type CandidateBackend } from '@entities/c
 
 /**
  * Add candidate to role
- * POST /role/:roleId/candidate
+ * POST /role/:roleId/candidate/:employeeId
  */
 export async function addCandidateToRole(roleId: number, employeeId: number): Promise<Candidate> {
-    const response = await apiClient<CandidateBackend>(`/role/${roleId}/candidate`, {
+    const response = await apiClient<CandidateBackend>(`/role/${roleId}/candidate/${employeeId}`, {
         method: 'POST',
-        body: { employee_id: employeeId }
     });
     return mapCandidate(response);
 }
