@@ -89,18 +89,28 @@ const resolvedCompanyId = computed(() => {
         
         <div v-if="!status.isReadonly && status.isDraft" class="mt-8">
              <div v-if="!status.canSubmit" class="text-center text-sm text-surface-500 mb-2">
-                Назначьте кандидатов на все роли перед отправкой проекта на рассмотрение.
+                Назначьте кандидатов на все роли перед отправкой проекта на рассмотрение
             </div>
             <Button 
                 label="Отправить на рассмотрение" 
                 class="w-full"
-                severity="warning"
                 :disabled="!status.canSubmit"
                 @click="actions.submit()"
             />
         </div>
-    </div>
 
+        <div v-if="status.isClient && status.isApproval" class="mt-8">
+             <div v-if="!status.canApprove" class="text-center text-sm text-surface-500 mb-2">
+                Отберите кандидатов на все роли перед утверждением проекта
+            </div>
+            <Button 
+                label="Утвердить проект" 
+                class="w-full"
+                :disabled="!status.canApprove"
+                @click="actions.submit()"
+            />
+        </div>
+    </div>
     <div v-else class="flex items-center justify-center mt-12 text-surface-500">
         Выберите проект для просмотра деталей
     </div>
