@@ -1,18 +1,18 @@
 import { ref } from 'vue';
-import type { Skill } from '@entities/skill';
+import { type Skill, getSkills } from '@entities/skill';
 import type { SkillLevel } from '@shared';
-import { addSkillToRole as addSkillToRoleApi, addSkillToEmployee as addSkillToEmployeeApi, getAvailableSkills } from '../api';
+import { addSkillToRole as addSkillToRoleApi, addSkillToEmployee as addSkillToEmployeeApi } from '../api';
 
 export function useAddSkill() {
     const isAdding = ref(false);
     const error = ref<string | null>(null);
-    const availableSkills = ref<{ name: string; id: number }[]>([]);
+    const availableSkills = ref<Skill[]>([]);
     const isLoadingSkills = ref(false);
 
     const loadAvailableSkills = async () => {
         isLoadingSkills.value = true;
         try {
-            availableSkills.value = await getAvailableSkills();
+            availableSkills.value = await getSkills();
         } catch (e) {
             error.value = 'Ошибка при загрузке доступных навыков';
         } finally {
@@ -20,17 +20,16 @@ export function useAddSkill() {
         }
     };
 
-    const addSkillToRole = async (roleId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+    const addSkillToRole = async (roleId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
         isAdding.value = true;
         error.value = null;
         
         try {
             const skillData = {
-                name: skillName,
+                skill_id: skillId,
                 level,
                 description,
             };
-            
             return await addSkillToRoleApi(roleId, skillData);
         } catch (e) {
             error.value = 'Ошибка при добавлении навыка в роль';
@@ -40,13 +39,13 @@ export function useAddSkill() {
         }
     };
 
-    const addSkillToEmployee = async (employeeId: number, skillName: string, level: SkillLevel, description?: string): Promise<Skill | null> => {
+    const addSkillToEmployee = async (employeeId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
         isAdding.value = true;
         error.value = null;
         
         try {
             const skillData = {
-                name: skillName,
+                skill_id: skillId,
                 level,
                 description,
             };

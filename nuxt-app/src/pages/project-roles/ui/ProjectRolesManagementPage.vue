@@ -45,12 +45,6 @@ const loadData = async (silent: boolean = false) => {
     
     if (selectedRoleIdFromQuery.value) {
         selectedRoleId.value = selectedRoleIdFromQuery.value;
-    } else if (roles.value.length > 0 && !selectedRoleId.value) {
-        const firstRole = roles.value[0];
-        if (firstRole) {
-            selectedRoleId.value = firstRole.id;
-            router.replace({ query: { role: firstRole.id } });
-        }
     }
     
     if (!silent) {
@@ -61,6 +55,13 @@ const loadData = async (silent: boolean = false) => {
 const handleSelectRole = (roleId: number) => {
     selectedRoleId.value = roleId;
     router.push({ query: { role: roleId } });
+};
+
+const handleRoleDelete = (roleId: number) => {
+    if (selectedRoleId.value === roleId) {
+        selectedRoleId.value = null;
+        router.replace({ query: { ...route.query, role: undefined } });
+    }
 };
 
 const handleRolesUpdate = () => {
@@ -97,6 +98,7 @@ watch(selectedRoleIdFromQuery, () => {
                 :isDraft="isDraft"
                 @select="handleSelectRole"
                 @update="handleRolesUpdate"
+                @delete="handleRoleDelete"
             />
         </template>
         
@@ -110,6 +112,10 @@ watch(selectedRoleIdFromQuery, () => {
                 :isDraft="isDraft"
                 @update="handleRolesUpdate"
             />
+            
+            <div v-else class="flex items-center justify-center mt-12 text-surface-500">
+                Выберите роль для просмотра деталей
+            </div>
         </template>
     </SplitPanelLayout>
 </template>
