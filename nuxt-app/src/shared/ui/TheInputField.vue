@@ -12,7 +12,7 @@ const props = defineProps<{
         unstyled
         :value="props.defaultValue"
         class="outline-0 border-b-2 disabled:border-transparent inline-block"
-        :disabled="props.disabled"
+        :disabled="props.disabled ?? false"
     />
 </template>
 

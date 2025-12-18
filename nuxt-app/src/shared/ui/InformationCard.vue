@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TheInputField from "#shared/ui/TheInputField.vue";
 
 const MockInformation = ref({
     title: "Senior Full-Stack Developer",
@@ -7,6 +8,15 @@ const MockInformation = ref({
     text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet consectetur adipisicing elit."
 })
 
+type ROLE = 'one'| "two" | "three";
+
+const OBJECT: = {
+    one: <div></div>,
+    two: <div></div>>
+    three: <div></div>
+}
+
+OBJECT[one];
 
 </script>
 
@@ -25,7 +35,7 @@ const MockInformation = ref({
         </template>
         <template #content>
             <Textarea unstyled :value="MockInformation.text"
-            class=" w-full" 
+            class=" w-full"
             />
 <!--            <div class="bg-amber-600 p-4 border-2 border-0 rounded-md">-->
 <!--                {{MockInformation.text}}-->
