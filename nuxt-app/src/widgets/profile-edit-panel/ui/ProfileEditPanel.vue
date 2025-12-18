@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useSessionStore } from '@entities/session';
 
 // Entities UI
@@ -31,7 +31,7 @@ import DeleteEmployeeSkillButton from './components/DeleteEmployeeSkillButton.vu
 import AddWorkExperienceForm from './components/AddWorkExperienceForm.vue';
 import AddEducationForm from './components/AddEducationForm.vue';
 import AddCertificationForm from './components/AddCertificationForm.vue';
-
+const props = defineProps<{ employeeId?: number }>();
 const sessionStore = useSessionStore();
 
 const employeeId = ref<number>(1);
@@ -45,7 +45,7 @@ const loading = ref(false);
 const loadAll = async () => {
   loading.value = true;
   try {
-    const eid = sessionStore.user?.id ?? 1;
+    const eid = props.employeeId ?? sessionStore.user?.id ?? 1;
     employeeId.value = eid;
     skills.value = getEmployeeSkillsMock(eid).map(mapSkill);
     work.value = mockWorkExperiences.map(mapWorkExperience);
@@ -57,6 +57,10 @@ const loadAll = async () => {
 };
 
 onMounted(loadAll);
+
+watch(() => props.employeeId, () => {
+  loadAll();
+});
 
 const handleDeletedWork = async (id: number) => {
   await deleteWorkExperienceFromEmployee(employeeId.value, id);

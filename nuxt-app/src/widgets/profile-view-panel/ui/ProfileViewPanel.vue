@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 // TODO: replace mocks with real APIs when backend is ready
 import { type Skill, SkillItem } from '@entities/skill';
 import { mapSkill } from '@entities/skill/api';
@@ -22,20 +22,21 @@ const work = ref<WorkExperience[]>([]);
 const education = ref<Education[]>([]);
 const certifications = ref<Certification[]>([]);
 
-onMounted(async () => {
+const loadAll = async () => {
     loading.value = true;
     try {
-        const eid = sessionStore.user?.id ?? props.employeeId ?? 1;
-        // Skills from mock store
+        const eid = props.employeeId ?? sessionStore.user?.id ?? 1;
         skills.value = getEmployeeSkillsMock(eid).map(mapSkill);
-        // Other sections from entity mock arrays
         work.value = mockWorkExperiences.map(mapWorkExperience);
         education.value = mockEducation.map(mapEducation);
         certifications.value = mockCertifications.map(mapCertification);
     } finally {
         loading.value = false;
     }
-});
+};
+
+onMounted(loadAll);
+watch(() => props.employeeId, () => loadAll());
 </script>
 
 <template>

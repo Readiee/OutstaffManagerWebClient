@@ -3,6 +3,8 @@ import { useRoute } from 'nuxt/app';
 import { ref, computed, watch } from 'vue';
 import { getCompanyById } from '@entities/company';
 import { getProjectById } from '@entities/project';
+import { getEmployeeById } from '@entities/employee';
+import { getProjectRoles } from '@entities/project-role';
 
 const route = useRoute();
 
@@ -14,6 +16,8 @@ const home = ref({
 
 const companyName = ref<string | null>(null);
 const projectName = ref<string | null>(null);
+const employeeName = ref<string | null>(null);
+const roleName = ref<string | null>(null);
 
 const loadDynamicNames = async () => {
     const path = route?.path || '';
@@ -46,9 +50,38 @@ const loadDynamicNames = async () => {
             projectName.value = null;
         }
     }
+
+    // Resolve role name when ?role is present
+    roleName.value = null;
+    const roleIdFromQuery = route.query.role ? Number(route.query.role) : null;
+    const projectIdForRoles = projectsIndex !== -1 && parts[projectsIndex + 1]
+        ? Number(parts[projectsIndex + 1])
+        : route.query.project
+            ? Number(route.query.project)
+            : null;
+    if (roleIdFromQuery && projectIdForRoles) {
+        try {
+            const roles = await getProjectRoles(projectIdForRoles);
+            const role = roles.find(r => r.id === roleIdFromQuery);
+            roleName.value = role?.name || null;
+        } catch {}
+    }
+
+    // For resume page, try to resolve employee name from query ?employee=
+    const employeeIdFromQuery = route.query.employee;
+    if (employeeIdFromQuery) {
+        const employee = await getEmployeeById(Number(employeeIdFromQuery));
+        employeeName.value = employee?.name || null;
+    } else {
+        employeeName.value = null;
+    }
 };
 
-watch(() => [route.path, route.query.project], loadDynamicNames, { immediate: true });
+watch(
+    () => [route.path, route.query.project, route.query.role, route.query.employee],
+    loadDynamicNames,
+    { immediate: true }
+);
 
 const breadcrumbItems = computed(() => {
     const path = route?.path;
@@ -95,7 +128,14 @@ const breadcrumbItems = computed(() => {
                     label = 'Главная';
                     break;
                 case 'roles':
-                    label = 'Роли';
+                    label = roleName.value || 'Роли';
+                    // Preserve link but include role query if available
+                    if (roleName.value && route.query.role) {
+                        to = `${'/' + parts.slice(0, i + 1).join('/')}` + `?role=${route.query.role}`;
+                    }
+                    break;
+                case 'resume':
+                    label = employeeName.value ? `Резюме (${employeeName.value})` : 'Резюме';
                     break;
             }
         }
