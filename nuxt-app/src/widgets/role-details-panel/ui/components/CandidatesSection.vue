@@ -4,12 +4,15 @@ import type { SelectionStatus } from '@shared';
 import { CandidateRow } from '@entities/candidate';
 import { useRemoveCandidateFromRole } from '@features/candidate';
 import { ref, computed } from 'vue';
+import { SELECTION_STATUSES } from '../../../../shared';
 
 const props = defineProps<{
     candidates: Candidate[];
     loading: boolean;
     isManager: boolean;
+    isClient?: boolean;
     isDraft?: boolean;
+    isApproval?: boolean;
     roleId: number;
     projectId: number;
 }>();
@@ -17,6 +20,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     (e: 'refresh'): void;
     (e: 'add'): void;
+    (e: 'select', candidateId: number): void;
 }>();
 
 const statusFilter = ref<SelectionStatus | 'all'>('all');
@@ -126,6 +130,20 @@ const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'se
                             text
                             size="small"
                             @click="handleRemoveCandidate(candidate.id)"
+                        />
+                        <Button 
+                            v-if="isClient && isApproval && candidate.selectionStatus !== SELECTION_STATUSES.SELECTED"
+                            label="Отобрать"
+                            size="small"
+                            @click="emit('select', candidate.id)"
+                        />
+                        <Button
+                             v-if="isClient && isApproval && candidate.selectionStatus === SELECTION_STATUSES.SELECTED"
+                             label="Отобран"
+                             icon="pi pi-check"
+                             severity="success"
+                             disabled
+                             size="small"
                         />
                     </template>
                 </CandidateRow>

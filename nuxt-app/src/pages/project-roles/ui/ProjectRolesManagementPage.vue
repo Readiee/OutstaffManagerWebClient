@@ -20,6 +20,7 @@ const selectedRoleIdFromQuery = computed(() => {
 const company = ref<Company | null>(null);
 const project = ref<Project | null>(null);
 const isDraft = computed(() => project.value?.status === PROJECT_STATUSES.DRAFT);
+const isApproval = computed(() => project.value?.status === PROJECT_STATUSES.APPROVAL);
 const roles = ref<ProjectRole[]>([]);
 const loading = ref(true);
 const selectedRoleId = ref<number | null>(null);
@@ -110,6 +111,7 @@ watch(selectedRoleIdFromQuery, () => {
                 :companyId="companyId"
                 :userRole="ROLES.MANAGER"
                 :isDraft="isDraft"
+                :isApproval="isApproval"
                 @update="handleRolesUpdate"
             />
             

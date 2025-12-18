@@ -41,6 +41,9 @@ const handleBack = () => {
                 <span v-if="project.startDate">
                     Дата начала: {{ formatIsoDate(project.startDate) }}
                 </span>
+                <span v-else>
+                    Дата начала: не указано
+                </span>
                 <span class="text-surface-300">•</span>
                 <span v-if="project.endDate">
                     Дата окончания: {{ formatIsoDate(project.endDate) }}

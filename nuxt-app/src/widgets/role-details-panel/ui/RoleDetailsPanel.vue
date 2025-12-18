@@ -3,6 +3,7 @@ import type { ProjectRole, Candidate } from '@entities/project-role';
 import { getProjectRoles } from '@entities/project-role';
 import { getRoleCandidates } from '@entities/candidate';
 import { useUpdateProjectRole } from '@features/project-role/update';
+import { useSelectCandidateForRole } from '@features/candidate';
 import { type Role, ROLES } from '@shared';
 import { ref, computed, watch } from 'vue';
 
@@ -17,6 +18,7 @@ const props = defineProps<{
     companyId: number;
     userRole: Role;
     isDraft?: boolean;
+    isApproval?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -24,6 +26,7 @@ const emit = defineEmits<{
 }>();
 
 const { updateRoleDescription } = useUpdateProjectRole();
+const { selectCandidate } = useSelectCandidateForRole();
 
 const role = ref<ProjectRole | null>(null);
 const candidates = ref<Candidate[]>([]);
@@ -31,6 +34,7 @@ const loading = ref(true);
 const candidatesLoading = ref(false);
 
 const isManager = computed(() => props.userRole === ROLES.MANAGER);
+const isClient = computed(() => props.userRole === ROLES.COMPANY);
 
 const roleDescription = ref('');
 
@@ -70,6 +74,13 @@ const loadCandidates = async (silent = false) => {
 
 const handleAddCandidates = () => {
     showAddCandidateDialog.value = true;
+};
+
+const handleSelectCandidate = async (candidateId: number) => {
+    const success = await selectCandidate(props.roleId, candidateId);
+    if (success) {
+        handleRefresh('candidates');
+    }
 };
 
 const handleRefresh = (target: 'all' | 'role' | 'candidates' = 'all') => {
@@ -138,11 +149,14 @@ watch(() => props.roleId, () => {
             :candidates="candidates"
             :loading="candidatesLoading"
             :isManager="isManager"
+            :isClient="isClient"
             :isDraft="isDraft"
+            :isApproval="isApproval"
             :roleId="roleId"
             :projectId="projectId"
             @refresh="handleRefresh('candidates')"
             @add="handleAddCandidates"
+            @select="handleSelectCandidate"
         />
         
         <!-- Диалог добавления кандидата -->
