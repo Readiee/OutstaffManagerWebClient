@@ -4,7 +4,7 @@ import { getProjectById, type Project } from '@entities/project';
 import { RoleListPanel } from '@widgets/role-list-panel';
 import { RoleDetailsPanel } from '@widgets/role-details-panel';
 import { ProjectHeader } from '@widgets/project-header';
-import { ROLES } from '@shared';
+import { ROLES, PROJECT_STATUSES } from '@shared';
 
 const route = useRoute();
 const router = useRouter();
@@ -16,6 +16,7 @@ const selectedRoleIdFromQuery = computed(() => {
 });
 
 const project = ref<Project | null>(null);
+const isApproval = computed(() => project.value?.status === PROJECT_STATUSES.APPROVAL);
 const roles = ref<ProjectRole[]>([]);
 const loading = ref(true);
 const selectedRoleId = ref<number | null>(null);
@@ -91,6 +92,7 @@ watch(selectedRoleIdFromQuery, () => {
                 :projectId="projectId"
                 :companyId="project.companyId || 0"
                 :userRole="ROLES.COMPANY"
+                :isApproval="isApproval"
             />
         </template>
     </SplitPanelLayout>

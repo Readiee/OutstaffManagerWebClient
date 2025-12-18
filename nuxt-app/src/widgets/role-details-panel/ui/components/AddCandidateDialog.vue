@@ -152,7 +152,7 @@ watch(visible, (isVisible) => {
         v-model:visible="visible" 
         modal 
         header="Добавить кандидата"
-        :style="{ width: '50rem' }"
+        :style="{ width: '50rem', height: '50rem' }"
         :breakpoints="{ '960px': '75vw', '640px': '95vw' }"
     >
         <div class="mb-4">

@@ -41,12 +41,18 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
     });
 
     const isDraft = computed(() => project.value?.status === PROJECT_STATUSES.DRAFT);
+    const isApproval = computed(() => project.value?.status === PROJECT_STATUSES.APPROVAL);
 
     const allRolesHaveCandidates = computed(() => 
         roles.value.every(r => (r.candidatesCount || 0) > 0)
     );
 
+    const allRolesHaveSelectedCandidates = computed(() => 
+        roles.value.length > 0 && roles.value.every(r => !!r.selectedCandidate)
+    );
+
     const canSubmit = computed(() => isDraft.value && allRolesHaveCandidates.value && roles.value.length > 0);
+    const canApprove = computed(() => isApproval.value && allRolesHaveSelectedCandidates.value);
 
     // Data Fetching
     const fetchProject = async () => {
@@ -168,8 +174,11 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
             isManager,
             isReadonly,
             isDraft,
+            isApproval,
             canSubmit,
             isEmployee,
+            isClient,
+            canApprove,
         }),
 
         actions: {
