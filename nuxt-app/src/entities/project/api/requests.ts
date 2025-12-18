@@ -15,11 +15,24 @@ export type ProjectValidationError = {
  */
 export async function getProjects(params?: ProjectQueryParams): Promise<Project[]> {
     const queryParams: any = {};
+    // If request is specifically for employee's projects, attempt dedicated endpoint first
+    if (params?.employee_id) {
+        try {
+            const response = await apiClient<ProjectBackend[]>(`/employee/${params.employee_id}/projects`, {
+                method: 'GET'
+            });
+            return response.map(mapProject);
+        } catch (e) {
+            // fallback to generic endpoint with query param
+        }
+    }
+
     if (params) {
         if (params.search) queryParams.search = params.search;
         if (params.status) queryParams.status = params.status;
         if (params.sort) queryParams.sort = params.sort;
         if (params.client_id) queryParams.client_id = params.client_id;
+        if (params.employee_id) queryParams.employee_id = params.employee_id;
         if (params.with_draft !== undefined) queryParams.with_draft = params.with_draft;
         
         

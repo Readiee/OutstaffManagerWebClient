@@ -4,6 +4,10 @@ import { onMounted } from 'vue';
 
 const { employees, fetchEmployees } = useEmployees();
 
+const openEmployee = (id: number) => {
+  navigateTo(`/employees/${id}`);
+};
+
 onMounted(async () => {
     await fetchEmployees();
 });
@@ -17,7 +21,9 @@ onMounted(async () => {
       </template>
     </SectionHeader>
     <div class="flex flex-col rounded-2xl">
-      <EmployeeRow v-for="employee in employees" :key="employee.id" :employee="employee" />
+      <div v-for="employee in employees" :key="employee.id" @click="openEmployee(employee.id)">
+        <EmployeeRow :employee="employee" />
+      </div>
     </div>
   </div>
 </template>
