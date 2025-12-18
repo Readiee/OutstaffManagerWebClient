@@ -1,13 +1,19 @@
 // TODO: Заменить на реальные API-вызовы при подключении backend
 
 import type { WorkExperience } from '../model/types';
+import { 
+    getEmployeeWorkExperience, 
+    getEmployeeWorkExperienceById,
+    mapWorkExperience,
+    type WorkExperienceBackend 
+} from './requests';
 
-// Mock data for development
-const mockWorkExperiences: WorkExperience[] = [
+// Mock data for development - matches backend structure
+const mockWorkExperiences: WorkExperienceBackend[] = [
     {
         id: 1,
-        jobTitle: 'Senior Full-Stack Developer',
-        company: 'Tech Solutions Inc.',
+        jobname: 'Senior Full-Stack Developer',
+        client: 'Tech Solutions Inc.',
         location: 'New York, NY',
         startDate: '2022',
         endDate: '2024',
@@ -16,8 +22,8 @@ const mockWorkExperiences: WorkExperience[] = [
     },
     {
         id: 2,
-        jobTitle: 'Middle Frontend Developer',
-        company: 'Digital Agency Co.',
+        jobname: 'Middle Frontend Developer',
+        client: 'Digital Agency Co.',
         location: 'San Francisco, CA',
         startDate: '2020',
         endDate: '2022',
@@ -26,8 +32,8 @@ const mockWorkExperiences: WorkExperience[] = [
     },
     {
         id: 3,
-        jobTitle: 'Junior Developer',
-        company: 'StartUp Hub',
+        jobname: 'Junior Developer',
+        client: 'StartUp Hub',
         location: 'Austin, TX',
         startDate: '2018',
         endDate: '2020',
@@ -38,22 +44,31 @@ const mockWorkExperiences: WorkExperience[] = [
 
 /**
  * Получить опыт работы пользователя
- * TODO: GET /api/users/:userId/work-experience
+ * TODO: Replace with getEmployeeWorkExperience(userId) when backend is ready
  */
 export async function getWorkExperiences(userId: number): Promise<WorkExperience[]> {
     await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос: api.get(`/users/${userId}/work-experience`)
-    return [...mockWorkExperiences];
+    // TODO: Заменить на API запрос: getEmployeeWorkExperience(userId)
+    return mockWorkExperiences.map(mapWorkExperience);
 }
 
 /**
  * Получить опыт работы пользователя по ID
- * TODO: GET /api/users/:userId/work-experience/:id
+ * TODO: Replace with getEmployeeWorkExperienceById(userId, id) when backend is ready
  */
 export async function getWorkExperienceById(userId: number, id: number): Promise<WorkExperience | null> {
     await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос: api.get(`/users/${userId}/work-experience/${id}`)
-    return mockWorkExperiences.find(exp => exp.id === id) || null;
+    // TODO: Заменить на API запрос: getEmployeeWorkExperienceById(userId, id)
+    const exp = mockWorkExperiences.find(e => e.id === id);
+    return exp ? mapWorkExperience(exp) : null;
 }
+
+// Export the real API functions for future use
+export { 
+    getEmployeeWorkExperience,
+    getEmployeeWorkExperienceById,
+    mapWorkExperience,
+    type WorkExperienceBackend 
+};
 
 export { mockWorkExperiences };

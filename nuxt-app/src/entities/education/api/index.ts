@@ -1,9 +1,15 @@
 // TODO: Заменить на реальные API-вызовы при подключении backend
 
 import type { Education } from '../model/types';
+import { 
+    getEmployeeEducation, 
+    getEmployeeEducationById,
+    mapEducation,
+    type EducationBackend 
+} from './requests';
 
-// Mock data for development
-const mockEducation: Education[] = [
+// Mock data for development - matches backend structure
+const mockEducation: EducationBackend[] = [
     {
         id: 1,
         institution: 'Massachusetts Institute of Technology',
@@ -32,22 +38,31 @@ const mockEducation: Education[] = [
 
 /**
  * Получить образование пользователя
- * TODO: GET /api/users/:userId/education
+ * TODO: Replace with getEmployeeEducation(userId) when backend is ready
  */
 export async function getEducation(userId: number): Promise<Education[]> {
     await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос: api.get(`/users/${userId}/education`)
-    return [...mockEducation];
+    // TODO: Заменить на API запрос: getEmployeeEducation(userId)
+    return mockEducation.map(mapEducation);
 }
 
 /**
  * Получить образование пользователя по ID
- * TODO: GET /api/users/:userId/education/:id
+ * TODO: Replace with getEmployeeEducationById(userId, id) when backend is ready
  */
 export async function getEducationById(userId: number, id: number): Promise<Education | null> {
     await new Promise(resolve => setTimeout(resolve, 200));
-    // TODO: Заменить на API запрос: api.get(`/users/${userId}/education/${id}`)
-    return mockEducation.find(edu => edu.id === id) || null;
+    // TODO: Заменить на API запрос: getEmployeeEducationById(userId, id)
+    const edu = mockEducation.find(e => e.id === id);
+    return edu ? mapEducation(edu) : null;
 }
+
+// Export the real API functions for future use
+export { 
+    getEmployeeEducation,
+    getEmployeeEducationById,
+    mapEducation,
+    type EducationBackend 
+};
 
 export { mockEducation };
