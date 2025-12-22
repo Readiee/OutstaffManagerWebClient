@@ -11,3 +11,10 @@ export type EmployeeBackend = {
     avatar?: string;
     skills?: SkillBackend[];
 };
+
+export type GetEmployeesParams = {
+    skills?: {
+        id: number;
+        level: string;
+    }[];
+}
