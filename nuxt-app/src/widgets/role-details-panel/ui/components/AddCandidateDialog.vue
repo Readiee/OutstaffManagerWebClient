@@ -145,6 +145,7 @@ watch(visible, (isVisible) => {
         addedEmployees.value.clear();
     }
 });
+
 </script>
 
 <template>
@@ -193,7 +194,7 @@ watch(visible, (isVisible) => {
                 <!-- TODO: UI: wrap to CandidateCard -->
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                     <Avatar 
-                        :image="employee.avatar"
+                        :image="employee.avatar.startsWith('http') ? employee.avatar : 'https://i.sstatic.net/SE2cv.jpg'"
                         :label="!employee.avatar ? employee.name.charAt(0).toUpperCase() : undefined"
                         size="small"
                         shape="circle"
