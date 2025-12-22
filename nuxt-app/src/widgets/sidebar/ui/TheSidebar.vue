@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { UserItem, useSessionStore } from "@entities/session";
-import { SessionRoleSwitcher } from "@features/session-role-switcher";
+import { useTheme } from "@features/color-theme-switcher";
 import { ROLES } from "@shared";    
 import { storeToRefs } from "pinia";
 import { ref, computed } from "vue";
@@ -70,13 +70,20 @@ const topItems = computed(() => {
     return items;
 });
 
-const bottomItems = ref([
+const { isDark, toggleTheme } = useTheme();
+
+const bottomItems = computed(() => [
     {
         label: 'Уведомления',
         icon: 'pi pi-bell',
         command: toggleNotificationsMenu,
         badge: 2
     },
+    {
+        label: isDark.value ? 'Светлая тема' : 'Темная тема',
+        icon: isDark.value ? 'pi pi-sun' : 'pi pi-moon',
+        command: toggleTheme
+    }
 ]);
 </script>
 
@@ -105,13 +112,18 @@ const bottomItems = ref([
     
     <!-- Bottom menu -->
     <template #end>
-        <div class="mt-auto  flex flex-col gap-2 p-2">
-            <a v-for="item in bottomItems" :key="item.label" v-ripple class="flex items-center p-3 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md transition-colors duration-200" @click="item.command">
-                <span :class="item.icon" />
-                <span class="ml-4">{{ item.label }}</span>
+        <div class="mt-auto flex flex-col gap-0 p-2">
+            <a 
+                v-for="item in bottomItems" 
+                :key="item.label" 
+                v-ripple 
+                class="flex items-center p-3 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md transition-colors duration-200" 
+                @click="item.command">
+                    <span :class="item.icon" />
+                    <span class="ml-4">{{ item.label }}</span>
             </a>
             
-            <button @click="toggleUserMenu" v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md cursor-pointer transition-colors duration-200">
+            <button @click="toggleUserMenu" v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-md cursor-pointer transition-colors duration-200 mt-2">
                 <UserItem :user="user"></UserItem>
             </button>
         </div>

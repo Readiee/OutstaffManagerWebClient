@@ -68,7 +68,7 @@ export default defineNuxtConfig({
 				preset: MyPreset,
 				options: {
 					prefix: 'p',
-					darkModeSelector: 'system',
+					darkModeSelector: '.dark',
 					cssLayer: false
 				}
 			},

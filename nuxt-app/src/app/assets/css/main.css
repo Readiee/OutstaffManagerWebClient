@@ -2,6 +2,7 @@
 
 /* Tailwind base/styles */
 @import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
 @source "../../../pages";
 @source "../../../widgets";
 @source "../../../features";
