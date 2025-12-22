@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import type { Company } from '../model/types';
 
-defineProps<{
+const props = defineProps<{
     company: Company;
 }>();
+
+const avatarUrl = computed(() => {
+    if (!props.company.avatar || props.company.avatar === '' || !props.company.avatar.startsWith('http')) return 'https://i.sstatic.net/SE2cv.jpg';
+    return props.company.avatar;
+});
 </script>
 
 <template>
     <div class="flex items-start gap-4 p-4">
         <Avatar 
-            v-if="company.avatar"
-            :image="company.avatar" 
+            v-if="avatarUrl"
+            :image="avatarUrl" 
             size="xlarge"
             shape="circle" 
         />
@@ -30,9 +35,17 @@ defineProps<{
                 <span v-if="company.registrationDate" class="text-sm text-surface-500">
                     • Зарегистрирован {{ company.registrationDate }}
                 </span>
+                <span v-else class="text-sm text-surface-500">
+                    <!-- TODO: remove when backend is ready -->
+                    • Зарегистрирован {{ '12.12.2025' }}
+                </span>
             </div>
             <p v-if="company.description" class="text-sm text-surface-600 dark:text-surface-400 line-clamp-2">
                 {{ company.description }}
+            </p>
+            <p v-else class="text-sm text-surface-500">
+                <!-- TODO: remove when backend is ready -->
+                {{ 'Описание компании' }}
             </p>
         </div>
         <slot name="actions" />

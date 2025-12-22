@@ -13,13 +13,18 @@ const props = defineProps<{
 const initial = computed(() => {
   return props.name ? props.name.charAt(0).toUpperCase() : '';
 });
+
+const avatarUrl = computed(() => {
+  if (!props.image || props.image === '' || !props.image.startsWith('http')) return 'https://i.sstatic.net/SE2cv.jpg';
+  return props.image;
+});
 </script>
 
 <template>
   <div class="flex flex-row gap-3 items-center">
     <Avatar 
-      :image="image" 
-      :label="!image ? initial : undefined" 
+      :image="avatarUrl" 
+      :label="!avatarUrl ? initial : undefined" 
       :size="avatarSize || 'large'"
       shape="circle"
       class="shrink-0"
