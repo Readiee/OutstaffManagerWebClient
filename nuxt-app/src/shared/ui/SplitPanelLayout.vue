@@ -23,12 +23,19 @@ const handleResize = (e: MouseEvent) => {
     // Width = MouseX - ContainerLeft.
     if (containerRef.value) {
         const containerRect = containerRef.value.getBoundingClientRect();
-        const newWidth = e.clientX - containerRect.left;
+        const newRawWidth = e.clientX - containerRect.left;
         
         const min = props.minWidth || 300;
         const max = props.maxWidth || 600;
         
-        panelWidth.value = Math.max(min, Math.min(newWidth, max));
+        const newWidth = Math.max(min, Math.min(newRawWidth, max));
+        
+        if (leftPanelRef.value) {
+            leftPanelRef.value.style.width = `${newWidth}px`;
+        }
+        if (resizeHandleRef.value) {
+            resizeHandleRef.value.style.left = `${newWidth}px`;
+        }
     }
 };
 
@@ -37,9 +44,18 @@ const stopResize = () => {
     document.removeEventListener('mousemove', handleResize);
     document.removeEventListener('mouseup', stopResize);
     document.body.style.userSelect = '';
+    
+    if (leftPanelRef.value) {
+        const width = parseFloat(leftPanelRef.value.style.width);
+        if (!isNaN(width)) {
+            panelWidth.value = width;
+        }
+    }
 };
 
 const containerRef = ref<HTMLElement | null>(null);
+const leftPanelRef = ref<HTMLElement | null>(null);
+const resizeHandleRef = ref<HTMLElement | null>(null);
 </script>
 
 <template>
@@ -49,6 +65,7 @@ const containerRef = ref<HTMLElement | null>(null);
         </div>
         <div class="flex flex-1 overflow-hidden relative">
             <div 
+                ref="leftPanelRef"
                 class="shrink-0 border-r border-surface-200 dark:border-surface-700 overflow-y-auto bg-surface-50 dark:bg-surface-900"
                 :style="{ width: `${panelWidth}px` }"
             >
@@ -57,6 +74,7 @@ const containerRef = ref<HTMLElement | null>(null);
             
             <!-- Resize Handle -->
             <div 
+                ref="resizeHandleRef"
                 class="w-1 cursor-col-resize hover:bg-primary-500 active:bg-primary-600 transition-colors absolute z-20 h-full opacity-0 hover:opacity-100 active:opacity-100"
                 :style="{ left: `${panelWidth}px` }"
                 @mousedown="startResize"

@@ -22,6 +22,10 @@ const selectedProjectIdFromQuery = computed(() => {
     return queryProject ? Number(queryProject) : null;
 });
 
+const baseQueryParams = computed(() => ({
+    client_id: companyId.value
+}));
+
 
 const company = ref<Company | null>(null);
 const loading = ref(true);
@@ -113,7 +117,7 @@ watch(selectedProjectIdFromQuery, () => {
         <template #left-panel>
             <ProjectListPanel 
                 ref="projectList"
-                :baseQueryParams="{ client_id: companyId }"
+                :baseQueryParams="baseQueryParams"
                 :selectedProjectId="selectedProjectId"
                 :userRole="userRole"
                 :showCreateButton="true"
@@ -129,7 +133,7 @@ watch(selectedProjectIdFromQuery, () => {
                 :projectId="selectedProjectId"
                 :companyId="companyId"
                 :userRole="userRole"
-                @update-list="() => loadData(true)"
+                @update-list="() => { loadData(true); projectList?.refresh(); }"
             />
         </template>
     </SplitPanelLayout>
