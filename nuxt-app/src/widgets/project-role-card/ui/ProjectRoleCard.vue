@@ -11,6 +11,7 @@ const props = defineProps<{
     projectId?: number;
     companyId?: number;
     isDraft?: boolean;
+    reviewToken?: string;
 }>();
 
 const emit = defineEmits<{
@@ -27,6 +28,11 @@ const isClient = computed(() => props.userRole === ROLES.COMPANY);
 const handleConfigure = () => {
     if (!props.projectId) {
         console.warn('Missing projectId for routing.');
+        return;
+    }
+
+    if (props.reviewToken) {
+        router.push(`/review/${props.reviewToken}/roles?role=${props.role.id}`);
         return;
     }
 

@@ -13,6 +13,7 @@ const props = defineProps<{
     isClient?: boolean;
     isDraft?: boolean;
     isApproval?: boolean;
+    isReadonly?: boolean;
     roleId: number;
     projectId: number;
 }>();
@@ -132,7 +133,7 @@ const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'se
                             @click="handleRemoveCandidate(candidate.id)"
                         />
                         <Button 
-                            v-if="isClient && isApproval && candidate.selectionStatus !== SELECTION_STATUSES.SELECTED"
+                            v-if="isClient && isApproval && candidate.selectionStatus !== SELECTION_STATUSES.SELECTED && !isReadonly"
                             label="Отобрать"
                             size="small"
                             @click="emit('select', candidate.id)"

@@ -19,6 +19,7 @@ const props = defineProps<{
     userRole: Role;
     isDraft?: boolean;
     isApproval?: boolean;
+    isReadonly?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -137,7 +138,7 @@ watch(() => props.roleId, () => {
         <!-- Требования к навыкам -->
         <SkillRequirementsSection 
             :skills="skillRequirements"
-            :isReadonly="!isManager || !isDraft"
+            :isReadonly="(!isManager || !isDraft) || isReadonly"
             :roleId="roleId"
             @refresh="handleRefresh('role')"
         />
@@ -152,6 +153,7 @@ watch(() => props.roleId, () => {
             :isClient="isClient"
             :isDraft="isDraft"
             :isApproval="isApproval"
+            :isReadonly="isReadonly"
             :roleId="roleId"
             :projectId="projectId"
             @refresh="handleRefresh('candidates')"

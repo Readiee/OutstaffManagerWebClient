@@ -13,13 +13,14 @@ const props = defineProps<{
     projectId: number | undefined;
     companyId?: number;
     userRole: Role;
+    reviewToken?: string;
 }>();
 
 const emit = defineEmits<{
     (e: 'update-list'): void; 
 }>();
 
-const { projectId, userRole, companyId } = toRefs(props);
+const { projectId, userRole, companyId, reviewToken } = toRefs(props);
 
 const {
     state,
@@ -84,6 +85,7 @@ const resolvedCompanyId = computed(() => {
             :isEmployee="status.isEmployee"
             :isDraft="status.isDraft"
             :loading="state.rolesLoading"
+            :reviewToken="reviewToken"
             @refresh="actions.refresh"
         />
         

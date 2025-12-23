@@ -14,6 +14,7 @@ const props = defineProps<{
     isEmployee: boolean;
     isDraft?: boolean;
     loading?: boolean;
+    reviewToken?: string;
 }>();
 
 const emit = defineEmits<{
@@ -73,6 +74,7 @@ const selectedRoleValue = computed(() => {
                 :projectId="projectId"
                 :companyId="companyId"
                 :isDraft="isDraft"
+                :reviewToken="reviewToken"
                 @refresh="emit('refresh')"
             />
         </div>
