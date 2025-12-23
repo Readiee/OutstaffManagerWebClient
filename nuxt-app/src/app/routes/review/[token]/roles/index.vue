@@ -2,7 +2,7 @@
 import ProjectRolesReviewPage from '@pages/review/ui/ProjectRolesReviewPage.vue';
 
 definePageMeta({
-  layout: 'default',
+  layout: 'review',
   middleware: [],
 });
 </script>
