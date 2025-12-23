@@ -5,6 +5,8 @@ definePageMeta({
     middleware: 'manager',
     layout: 'default'
 });
+
+setPageLayout('default');
 </script>
 
 <template>
