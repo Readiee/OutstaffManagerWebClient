@@ -7,7 +7,7 @@ import { RoleListPanel } from '@widgets/role-list-panel';
 import { RoleDetailsPanel } from '@widgets/role-details-panel';
 import { ROLES, PROJECT_STATUSES } from '@shared';
 import { getProjectIdByToken } from '@shared/api/approval';
-import { setToken } from '@shared/api/token';
+
 
 const route = useRoute();
 const router = useRouter();
@@ -36,7 +36,7 @@ const loadData = async (silent: boolean = false) => {
     try {
         if (!token) throw new Error('No token');
         
-        setToken(token);
+
 
         if (!projectId.value) {
             projectId.value = await getProjectIdByToken(token);

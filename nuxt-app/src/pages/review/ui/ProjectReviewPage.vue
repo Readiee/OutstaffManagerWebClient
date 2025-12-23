@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 import { getProjectIdByToken } from '@shared/api/approval';
-import { setToken } from '@shared/api/token';
+
 import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { ROLES } from '@shared';
 
@@ -20,7 +20,7 @@ onMounted(async () => {
             return;
         }
 
-        setToken(token);
+
         projectId.value = await getProjectIdByToken(token);
     } catch (e) {
         console.error('Failed to load project for review', e);
