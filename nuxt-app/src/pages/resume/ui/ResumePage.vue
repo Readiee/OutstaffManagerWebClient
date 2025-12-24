@@ -56,7 +56,7 @@ const getResumeDetailed = async (empId: number) => {
         return {
             title,
             name: emp.name,
-            avatar: emp.avatar,
+            avatar: emp.avatar.startsWith('http') ? emp.avatar : 'https://i.sstatic.net/SE2cv.jpg',
             email: 'employee@company.com', // TODO: API: not supported now
             location: 'Санкт-Петербург',// TODO: API: not supported now
             summary: 'Опытный специалист с широким стеком технологий.',// TODO: API: not supported now
