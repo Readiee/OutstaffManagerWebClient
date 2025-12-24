@@ -1,7 +1,7 @@
 
 // API Types
 export type ClientBackend = {
-    account_id: number;
+    id: number;
     name: string;
     avatar?: string;
     description?: string;

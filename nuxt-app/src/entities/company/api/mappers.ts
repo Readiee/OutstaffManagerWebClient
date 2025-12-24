@@ -5,7 +5,7 @@ import type { ClientBackend } from './types';
 // Mapper
 export function mapClient(c: ClientBackend): Company {
     return {
-        id: c.account_id,
+        id: c.id,
         name: c.name,
         avatar: c.avatar,
         description: c.description,
