@@ -4,7 +4,9 @@ import type { SelectionStatus } from '@shared';
 import { CandidateRow } from '@entities/candidate';
 import { useRemoveCandidateFromRole } from '@features/candidate';
 import { ref, computed } from 'vue';
-import { SELECTION_STATUSES } from '../../../../shared';
+import { SELECTION_STATUSES } from '@shared';
+
+const router = useRouter();
 
 const props = defineProps<{
     candidates: Candidate[];
@@ -15,6 +17,7 @@ const props = defineProps<{
     isApproval?: boolean;
     roleId: number;
     projectId: number;
+    companyId: number;
 }>();
 
 const emit = defineEmits<{
@@ -48,8 +51,8 @@ const handleRemoveCandidate = async (candidateId: number) => {
 };
 
 const handleViewResume = (candidateId: number) => {
-    // TODO: MANDATORY: Navigate to resume view
-    console.log('View resume for candidate', candidateId);
+    const path = `/projects/${props.projectId}/roles/${props.roleId}/candidates/${candidateId}/resume`;
+    router.push(!props.isManager ? path : `/companies/${props.companyId}${path}`);
 };
 
 const getStatusText = (status: SelectionStatus | undefined): string => {

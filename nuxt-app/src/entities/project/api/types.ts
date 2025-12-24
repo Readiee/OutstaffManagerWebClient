@@ -3,6 +3,7 @@ export type ProjectQueryParams = {
     status?: string;
     sort?: string;
     client_id?: number;
+    employee_id?: number;
     with_draft?: boolean;
     // Not supported yet
     page?: number;

@@ -1,0 +1,2803 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TRIS Project Management API",
+    "description": "API for TRIS project management system - managing clients, projects, employees, project roles, certifications, education, and work experience with authentication",
+    "version": "1.0.0",
+    "contact": {
+      "name": "TRIS Development Team"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Development server"
+    },
+    {
+      "url": "https://api.tris.com/api",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/employee/{employee_id}/certification": {
+      "get": {
+        "tags": [
+          "Certifications"
+        ],
+        "summary": "Get user certifications",
+        "description": "Retrieve all certifications for a specific user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of user certifications",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Certification"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Certifications"
+        ],
+        "summary": "Create certification",
+        "description": "Create a new certification for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCertification"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Certification created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/certification/{certification_id}": {
+      "get": {
+        "tags": [
+          "Certifications"
+        ],
+        "summary": "Get user certification by ID",
+        "description": "Retrieve a specific certification for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "certification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Certification details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certification"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Certification not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Certifications"
+        ],
+        "summary": "Update certification",
+        "description": "Update an existing certification for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "certification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCertification"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Certification updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "404": {
+            "description": "Certification not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Certifications"
+        ],
+        "summary": "Delete certification",
+        "description": "Delete a certification for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "certification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Certification deleted successfully"
+          },
+          "404": {
+            "description": "Certification not found"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/education": {
+      "get": {
+        "tags": [
+          "Education"
+        ],
+        "summary": "Get user education",
+        "description": "Retrieve all education records for a specific user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of user education records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Education"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Education"
+        ],
+        "summary": "Create education",
+        "description": "Create a new education record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEducation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Education record created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Education"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/education/{education_id}": {
+      "get": {
+        "tags": [
+          "Education"
+        ],
+        "summary": "Get user education by ID",
+        "description": "Retrieve a specific education record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "education_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Education record details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Education"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Education record not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Education"
+        ],
+        "summary": "Update education",
+        "description": "Update an existing education record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "education_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEducation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Education record updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Education"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "404": {
+            "description": "Education record not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Education"
+        ],
+        "summary": "Delete education",
+        "description": "Delete an education record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "education_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Education record deleted successfully"
+          },
+          "404": {
+            "description": "Education record not found"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/work_experience": {
+      "get": {
+        "tags": [
+          "Work Experience"
+        ],
+        "summary": "Get user work experience",
+        "description": "Retrieve all work experience records for a specific user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of user work experience records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WorkExperience"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Work Experience"
+        ],
+        "summary": "Create work experience",
+        "description": "Create a new work experience record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWorkExperience"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Work experience created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkExperience"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/work_experience/{work_experience_id}": {
+      "get": {
+        "tags": [
+          "Work Experience"
+        ],
+        "summary": "Get user work experience by ID",
+        "description": "Retrieve a specific work experience record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "work_experience_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Work experience record details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkExperience"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Work experience record not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Work Experience"
+        ],
+        "summary": "Update work experience",
+        "description": "Update an existing work experience record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "work_experience_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWorkExperience"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Work experience updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkExperience"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "404": {
+            "description": "Work experience record not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Work Experience"
+        ],
+        "summary": "Delete work experience",
+        "description": "Delete a work experience record for a user",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "work_experience_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Work experience deleted successfully"
+          },
+          "404": {
+            "description": "Work experience record not found"
+          }
+        }
+      }
+    },
+    "/client": {
+      "get": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Get all clients",
+        "description": "Retrieve a list of all clients",
+        "responses": {
+          "200": {
+            "description": "List of clients",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Client"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/client/{client_id}": {
+      "get": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Get Client by ID",
+        "description": "Retrieve a specific Client by its ID",
+        "parameters": [
+          {
+            "name": "client_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Client details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Client"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Client not found"
+          }
+        }
+      }
+    },
+    "/project": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get all projects",
+        "description": "Retrieve all projects with optional filtering and sorting",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ProjectStatus"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest"
+              ]
+            }
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of projects",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Create a new project",
+        "description": "Create a new draft project, NO ADDITIONAL DATA, NO MANAGER_ID, EVERYTHING THAT CAN BE INFERED FROM API KEY SHOULD BE INFERED FROM API KEY; Use patch endpoint to update the project further",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Project created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/project/{project_id}": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get project by ID",
+        "description": "Retrieve a specific project by its ID",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Update project",
+        "description": "Update project details",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Project updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        }
+      }
+    },
+    "/project/{project_id}/submit": {
+      "post": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Submit project for review",
+        "description": "Submit a project for review/approval workflow. Status transition depends on user role: MANAGER can transition from 'draft' to 'approval' (triggers BPMN validation), CLIENT can transition from 'approval' to 'active'. Returns validation errors if the project is not ready for submission. MANAGER can submit if candidates are added to all roles, CLIENT can submit if all roles have selected (submited) candidates (one per role).",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors - project not ready for submission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "description": "Field name that has validation error"
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "Validation error message"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        }
+      }
+    },
+    "/project/{project_id}/role": {
+      "get": {
+        "tags": [
+          "Project Roles"
+        ],
+        "summary": "Get project roles TODO BY TOKEN -- FOR MANAGER - ALL ROLES, FOR EMPLOYEE   - HIS ROLES, FOR CLIENT - ALL ROLES",
+        "description": "Retrieve all roles for a project (manager perspective)",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of project roles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectRole"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Project Roles"
+        ],
+        "summary": "Add project role",
+        "description": "Add a new role to a project",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddProjectRoleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Project role created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRole"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/project/{project_id}/role/{role_id}": {
+      "patch": {
+        "tags": [
+          "Project Roles"
+        ],
+        "summary": "Update project role description",
+        "description": "Update the description of a project role",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "description": "Description for the role"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role description updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRole"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid status value"
+          },
+          "404": {
+            "description": "Project role not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Project Roles"
+        ],
+        "summary": "Delete project role",
+        "description": "Remove a role from a project",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Project role deleted successfully"
+          },
+          "404": {
+            "description": "Project role not found"
+          }
+        }
+      }
+    },
+    "/role/{role_id}/candidate": {
+      "get": {
+        "tags": [
+          "Role Candidates"
+        ],
+        "summary": "Get role candidates",
+        "description": "Retrieve list of candidates for a specific role. Response depends on user role: MANAGER receives Candidate objects with original_employee_id field, CLIENT receives Candidate objects WITHOUT original_employee_id field (anonymized), EMPLOYEE has no access.",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of role candidates. MANAGER: receives Candidate objects with original_employee_id. CLIENT: receives Candidate objects without original_employee_id. EMPLOYEE: no access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Candidate"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        }
+      }
+    },
+    "/role/{role_id}/candidate/{employee_id}":
+    {
+      "post": {
+        "tags": [
+          "Role Candidates"
+        ],
+        "summary": "Add candidate to role",
+        "description": "Add a candidate to a role",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Employee ID to add as candidate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candidate added successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candidate"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role or employee not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Role Candidates"
+        ],
+        "summary": "Remove candidate from role",
+        "description": "Remove a candidate from a role",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candidate removed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candidate"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role or candidate not found"
+          }
+        }
+      }
+    },
+    "/role/{role_id}/candidate/{candidate_id}/submit": {
+      "post": {
+        "tags": [
+          "Role Candidates"
+        ],
+        "summary": "Submit candidate for role",
+        "description": "Submit the single candidate for a role - FOR CLIENT ROLE",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candidate submitted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candidate"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role or candidate not found"
+          }
+        }
+      }
+    },
+    "/role/{role_id}/skill": {
+      "get": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Get role skills",
+        "description": "Retrieve all skills for a specific role",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of role skills",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Skill"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Add skill to role",
+        "description": "Add a skill requirement to a project role",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddSkillRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Skill added to role successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/role/{role_id}/skill/{skill_id}": {
+      "delete": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Remove skill from role",
+        "description": "Remove a skill requirement from a project role",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Skill removed from role successfully"
+          },
+          "404": {
+            "description": "Skill or role not found"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/skill": {
+      "get": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Get employee skills",
+        "description": "Retrieve all skills of a specific employee",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of employee skills",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Skill"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Add skill to employee",
+        "description": "Add a skill to a specific employee",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddSkillRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Skill added to employee successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}/skill/{skill_id}": {
+      "delete": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Remove skill from employee",
+        "description": "Remove a skill from an employee",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Skill removed from employee successfully"
+          },
+          "404": {
+            "description": "Skill or employee not found"
+          }
+        }
+      }
+    },
+    "/skill": {
+      "get": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Get all skills",
+        "description": "Retrieve all available skills",
+        "responses": {
+          "200": {
+            "description": "List of skills",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Skill"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/skill/{skill_id}": {
+      "get": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "Get skill by ID",
+        "description": "Retrieve a specific skill by its ID",
+        "parameters": [
+          {
+            "name": "skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Skill details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Skill not found"
+          }
+        }
+      }
+    },
+    "/employee": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "Get all employees",
+        "description": "Retrieve all employees with optional skill filtering",
+        "parameters": [
+          {
+            "name": "skills",
+            "in": "query",
+            "description": "Filter employees by required skills and their levels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "level"],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Skill ID"
+                  },
+                  "level": {
+                    "type": "string",
+                    "description": "Required skill level"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of employees",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Employee"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/{employee_id}": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "Get employee by ID",
+        "description": "Retrieve a specific employee by their ID",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Employee not found"
+          }
+        }
+      }
+    },
+    "/account/info": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Возвращает информацию о текущем авторизованном пользователе",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Получить информацию о пользователе",
+        "parameters": [
+          {
+            "description": "Bearer {token}",
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Информация о пользователе",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_handler_account.InfoResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Неавторизованный доступ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/login": {
+      "post": {
+        "description": "Авторизует пользователя и возвращает JWT токен",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Авторизация пользователя",
+        "responses": {
+          "200": {
+            "description": "token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "Данные для входа",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/internal_handler_account.LoginRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/register": {
+      "post": {
+        "description": "Регистрирует нового пользователя с username, типом и паролем",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Регистрация пользователя",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "Данные для регистрации",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/internal_handler_account.RegisterRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LoginCredentials": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "User username"
+          },
+          "password": {
+            "type": "string",
+            "description": "User password"
+          }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "token": {
+            "type": "string",
+            "description": "Authentication token"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "User ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "User full name"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri",
+            "description": "Avatar URL"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "User email"
+          }
+        }
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "Компания",
+          "Сотрудник",
+          "Менеджер"
+        ],
+        "description": "User role in the system"
+      },
+      "Client": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Client ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Client name"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri",
+            "description": "Client avatar URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "Client description"
+          },
+          "status": {
+            "type": "string",
+            "description": "Client status"
+          },
+          "registrationDate": {
+            "type": "string",
+            "description": "Registration date"
+          }
+        }
+      },
+      "Project": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Project ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "сlient": {
+            "type": "string",
+            "description": "Client name"
+          },
+          "client_id": {
+            "type": "integer",
+            "description": "Client ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "Project description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation date"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Project start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Project end date"
+          },
+          "role": {
+            "type": "string",
+            "description": "Employee role in the project (for employee view)"
+          },
+          "rolesCount": {
+            "type": "integer",
+            "description": "Number of roles in the project (for manager/Client view)"
+          }
+        }
+      },
+      "ProjectStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "awaiting",
+          "approval",
+          "active",
+          "completed",
+          "canceled"
+        ],
+        "description": "Project status"
+      },
+      
+      "CreateProjectRequest": {
+        "type": "object",
+        "required": [
+          "client_id",
+          "name"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "integer",
+            "description": "Client ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Projet name"
+          }
+        }
+      },
+      "UpdateProjectRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Project description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Project start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Project end date"
+          }
+        }
+      },
+      "ProjectRole": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "skills"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Project role ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Role name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Role description"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Skill"
+            },
+            "description": "Required skills for the role"
+          },
+          "candidatesCount": {
+            "type": "integer",
+            "description": "Number of candidates for the role"
+          },
+          "selectedCandidate": {
+            "$ref": "#/components/schemas/Candidate"
+          }
+        }
+      },
+      "SkillLevel": {
+        "type": "string",
+        "enum": [
+          "junior",
+          "middle",
+          "senior",
+          "any"
+        ],
+        "description": "Skill level"
+      },
+      "SelectionStatus": {
+        "type": "string",
+        "enum": [
+          "selected",
+          "rejected",
+          "none"
+        ],
+        "description": "Selection status"
+      },
+      "ResumeStatus": {
+        "type": "string",
+        "enum": [
+          "original",
+          "modified"
+        ],
+        "description": "Resume status"
+      },
+      "AddProjectRoleRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Role name"
+          }
+        }
+      },
+      "Skill": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Skill ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Skill name"
+          },
+          "level": {
+            "$ref": "#/components/schemas/SkillLevel"
+          },
+          "description": {
+            "type": "string",
+            "description": "Skill description"
+          }
+        }
+      },
+      "AvailableSkill": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Skill ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Skill name"
+          }
+        }
+      },
+      "AddSkillRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "level"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Skill name"
+          },
+          "level": {
+            "$ref": "#/components/schemas/SkillLevel"
+          },
+          "description": {
+            "type": "string",
+            "description": "Skill description"
+          }
+        }
+      },
+      "Employee": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Employee ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Employee full name"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri",
+            "description": "Employee avatar URL"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Skill"
+            },
+            "description": "Employee skills"
+          }
+        }
+      },
+      "Candidate": {
+        "description": "Candidate is a modified employee for a specific role. Contains all Employee fields plus original employee reference.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Employee"
+          },
+          {
+            "type": "object",
+            "required": [
+              "original_employee_id"
+            ],
+            "properties": {
+              "original_employee_id": {
+                "type": "integer",
+                "description": "Original employee ID reference. Only visible to MANAGER role, not visible to CLIENT role."
+              },
+              "selection_status": {
+                "$ref": "#/components/schemas/SelectionStatus"
+              }
+            }
+          }
+        ]
+      },
+      "Certification": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "issuer",
+          "date"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Certification ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Certification name"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Issuing organization"
+          },
+          "date": {
+            "type": "string",
+            "description": "Certification date"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Certification verification link"
+          }
+        }
+      },
+      "CreateCertification": {
+        "type": "object",
+        "required": [
+          "name",
+          "issuer",
+          "date"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Certification name"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Issuing organization"
+          },
+          "date": {
+            "type": "string",
+            "description": "Certification date"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Certification verification link"
+          }
+        }
+      },
+      "UpdateCertification": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Certification name"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Issuing organization"
+          },
+          "date": {
+            "type": "string",
+            "description": "Certification date"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Certification verification link"
+          }
+        }
+      },
+      "Education": {
+        "type": "object",
+        "required": [
+          "id",
+          "institution",
+          "location",
+          "degree",
+          "field",
+          "startDate",
+          "endDate",
+          "currentEducation"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Education record ID"
+          },
+          "institution": {
+            "type": "string",
+            "description": "Educational institution name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Institution location"
+          },
+          "degree": {
+            "type": "string",
+            "description": "Degree obtained"
+          },
+          "field": {
+            "type": "string",
+            "description": "Field of study"
+          },
+          "grade": {
+            "type": "string",
+            "description": "Grade or GPA"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Education start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Education end date"
+          },
+          "currentEducation": {
+            "type": "boolean",
+            "description": "Whether currently enrolled"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional education details"
+          }
+        }
+      },
+      "CreateEducation": {
+        "type": "object",
+        "required": [
+          "institution",
+          "location",
+          "degree",
+          "field",
+          "startDate",
+          "endDate",
+          "currentEducation"
+        ],
+        "properties": {
+          "institution": {
+            "type": "string",
+            "description": "Educational institution name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Institution location"
+          },
+          "degree": {
+            "type": "string",
+            "description": "Degree obtained"
+          },
+          "field": {
+            "type": "string",
+            "description": "Field of study"
+          },
+          "grade": {
+            "type": "string",
+            "description": "Grade or GPA"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Education start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Education end date"
+          },
+          "currentEducation": {
+            "type": "boolean",
+            "description": "Whether currently enrolled"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional education details"
+          }
+        }
+      },
+      "UpdateEducation": {
+        "type": "object",
+        "properties": {
+          "institution": {
+            "type": "string",
+            "description": "Educational institution name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Institution location"
+          },
+          "degree": {
+            "type": "string",
+            "description": "Degree obtained"
+          },
+          "field": {
+            "type": "string",
+            "description": "Field of study"
+          },
+          "grade": {
+            "type": "string",
+            "description": "Grade or GPA"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Education start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Education end date"
+          },
+          "currentEducation": {
+            "type": "boolean",
+            "description": "Whether currently enrolled"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional education details"
+          }
+        }
+      },
+      "WorkExperience": {
+        "type": "object",
+        "required": [
+          "id",
+          "jobname",
+          "сlient",
+          "location",
+          "startDate",
+          "endDate",
+          "currentJob"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Work experience ID"
+          },
+          "jobname": {
+            "type": "string",
+            "description": "Job name"
+          },
+          "сlient": {
+            "type": "string",
+            "description": "Client name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Job location"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Job start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Job end date"
+          },
+          "currentJob": {
+            "type": "boolean",
+            "description": "Whether currently employed"
+          },
+          "description": {
+            "type": "string",
+            "description": "Job description and responsibilities"
+          }
+        }
+      },
+      "CreateWorkExperience": {
+        "type": "object",
+        "required": [
+          "jobname",
+          "сlient",
+          "location",
+          "startDate",
+          "endDate",
+          "currentJob"
+        ],
+        "properties": {
+          "jobname": {
+            "type": "string",
+            "description": "Job name"
+          },
+          "сlient": {
+            "type": "string",
+            "description": "Client name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Job location"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Job start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Job end date"
+          },
+          "currentJob": {
+            "type": "boolean",
+            "description": "Whether currently employed"
+          },
+          "description": {
+            "type": "string",
+            "description": "Job description and responsibilities"
+          }
+        }
+      },
+      "UpdateWorkExperience": {
+        "type": "object",
+        "properties": {
+          "jobname": {
+            "type": "string",
+            "description": "Job name"
+          },
+          "сlient": {
+            "type": "string",
+            "description": "Client name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Job location"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Job start date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Job end date"
+          },
+          "currentJob": {
+            "type": "boolean",
+            "description": "Whether currently employed"
+          },
+          "description": {
+            "type": "string",
+            "description": "Job description and responsibilities"
+          }
+        }
+      },
+      "Resume": {
+        "type": "object",
+        "required": [
+          "id",
+          "employee_id",
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Resume ID"
+          },
+          "employee_id": {
+            "type": "integer",
+            "description": "User ID this resume belongs to"
+          },
+          "name": {
+            "type": "string",
+            "description": "Resume name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Resume description or objective"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "Whether this is the default resume"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Resume creation date"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Resume last update date"
+          }
+        }
+      },
+      "CreateResume": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Resume name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Resume description or objective"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "Whether this is the default resume"
+          }
+        }
+      },
+      "UpdateResume": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Resume name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Resume description or objective"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "Whether this is the default resume"
+          }
+        }
+      },
+      "internal_handler_account.InfoResponse": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "internal_handler_account.LoginRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "example": "securepassword"
+          },
+          "username": {
+            "type": "string",
+            "example": "username"
+          }
+        }
+      },
+      "gin.H": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "internal_handler_account.RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "example": "name"
+          },
+          "password": {
+            "type": "string",
+            "example": "securepassword"
+          },
+          "type": {
+            "type": "string",
+            "example": "manager"
+          },
+          "username": {
+            "type": "string",
+            "example": "username"
+          }
+        }
+      },
+      "internal_handler_project.CreateProjectRequest": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "manager_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "internal_handler_project.UpdateProjectRequest": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "manager_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "internal_handler_role.CreateRoleRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "project_id"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        }
+      },
+      "internal_handler_role.UpdateRoleRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "project_id"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Clients",
+      "description": "Client management operations"
+    },
+    {
+      "name": "Projects",
+      "description": "Project management operations"
+    },
+    {
+      "name": "Project Roles",
+      "description": "Project role management operations"
+    },
+    {
+      "name": "Role Candidates",
+      "description": "Candidate management and filtering operations for roles"
+    },
+    {
+      "name": "Skills",
+      "description": "Skill management operations"
+    },
+    {
+      "name": "Employees",
+      "description": "Employee management operations"
+    },
+    {
+      "name": "Certifications",
+      "description": "Certification management operations"
+    },
+    {
+      "name": "Education",
+      "description": "Education record management operations"
+    },
+    {
+      "name": "Work Experience",
+      "description": "Work experience management operations"
+    }
+  ]
+}

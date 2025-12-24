@@ -3,6 +3,8 @@ import { useRoute } from 'nuxt/app';
 import { ref, computed, watch } from 'vue';
 import { getCompanyById } from '@entities/company';
 import { getProjectById } from '@entities/project';
+import { getEmployeeById } from '@entities/employee';
+import { getProjectRoles } from '@entities/project-role';
 
 const route = useRoute();
 
@@ -14,11 +16,14 @@ const home = ref({
 
 const companyName = ref<string | null>(null);
 const projectName = ref<string | null>(null);
+const employeeName = ref<string | null>(null);
+const roleName = ref<string | null>(null);
 
 const loadDynamicNames = async () => {
     const path = route?.path || '';
     const parts = path.split('/').filter(Boolean);
     
+    // Companies
     const companiesIndex = parts.indexOf('companies');
     if (companiesIndex !== -1 && parts[companiesIndex + 1]) {
         const companyId = Number(parts[companiesIndex + 1]);
@@ -30,25 +35,73 @@ const loadDynamicNames = async () => {
         companyName.value = null;
     }
 
+    // Projects
     const projectsIndex = parts.indexOf('projects');
+    let currentProjectId: number | null = null;
+    
     if (projectsIndex !== -1 && parts[projectsIndex + 1]) {
         const pId = Number(parts[projectsIndex + 1]);
         if (!isNaN(pId)) {
+            currentProjectId = pId;
             const project = await getProjectById(pId);
             projectName.value = project?.title || null;
         }
     } else {
         const projectIdFromQuery = route.query.project;
         if (projectIdFromQuery) {
-            const project = await getProjectById(Number(projectIdFromQuery));
+            currentProjectId = Number(projectIdFromQuery);
+            const project = await getProjectById(currentProjectId);
             projectName.value = project?.title || null;
         } else {
             projectName.value = null;
         }
     }
+
+    // Roles: Resolve name from path /roles/:id or query ?role=:id
+    roleName.value = null;
+    const rolesIndex = parts.indexOf('roles');
+    let roleId: number | null = null;
+    
+    if (rolesIndex !== -1 && parts[rolesIndex + 1]) {
+        const rId = Number(parts[rolesIndex + 1]);
+        if (!isNaN(rId)) roleId = rId;
+    }
+    if (!roleId && route.query.role) {
+        roleId = Number(route.query.role);
+    }
+
+    if (roleId && currentProjectId) {
+        try {
+            const roles = await getProjectRoles(currentProjectId);
+            const role = roles.find(r => r.id === roleId);
+            roleName.value = role?.name || null;
+        } catch {}
+    }
+
+    // Employees / Candidates: Resolve name from path /candidates/:id or query ?employee=:id
+    employeeName.value = null;
+    const candidatesIndex = parts.indexOf('candidates');
+    let empId: number | null = null;
+    
+    if (candidatesIndex !== -1 && parts[candidatesIndex + 1]) {
+        const eId = Number(parts[candidatesIndex + 1]);
+        if (!isNaN(eId)) empId = eId;
+    }
+    if (!empId && route.query.employee) {
+        empId = Number(route.query.employee);
+    }
+
+    if (empId) {
+        const employee = await getEmployeeById(empId);
+        employeeName.value = employee?.name || null;
+    }
 };
 
-watch(() => [route.path, route.query.project], loadDynamicNames, { immediate: true });
+watch(
+    () => [route.path, route.query.project, route.query.role, route.query.employee],
+    loadDynamicNames,
+    { immediate: true }
+);
 
 const breadcrumbItems = computed(() => {
     const path = route?.path;
@@ -77,6 +130,10 @@ const breadcrumbItems = computed(() => {
             // Override route for project to use query parameter
             const projectsPath = '/' + parts.slice(0, i).join('/');
             to = `${projectsPath}?project=${part}`;
+        } else if (parts[i - 1] === 'roles' && !isNaN(Number(part))) {
+            label = roleName.value || part;
+        } else if (parts[i - 1] === 'candidates' && !isNaN(Number(part))) {
+            label = employeeName.value || part;
         } else {
             switch (part) {
                 case 'employees':
@@ -95,7 +152,22 @@ const breadcrumbItems = computed(() => {
                     label = 'Главная';
                     break;
                 case 'roles':
-                    label = 'Роли';
+                    // If next part is ID, this is just a category label. Otherwise it might be the specific role view from legacy query params
+                    if (parts[i + 1] && !isNaN(Number(parts[i + 1]))) {
+                        label = 'Роли';
+                    } else {
+                        label = roleName.value || 'Роли';
+                        // Preserve link but include role query if available
+                        if (roleName.value && route.query.role) {
+                            to = `${'/' + parts.slice(0, i + 1).join('/')}` + `?role=${route.query.role}`;
+                        }
+                    }
+                    break;
+                case 'candidates':
+                    label = 'Кандидаты';
+                    break;
+                case 'resume':
+                    label = 'Резюме';
                     break;
             }
         }

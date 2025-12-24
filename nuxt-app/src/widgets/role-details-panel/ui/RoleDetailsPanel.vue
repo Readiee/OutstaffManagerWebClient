@@ -154,6 +154,7 @@ watch(() => props.roleId, () => {
             :isApproval="isApproval"
             :roleId="roleId"
             :projectId="projectId"
+            :companyId="companyId"
             @refresh="handleRefresh('candidates')"
             @add="handleAddCandidates"
             @select="handleSelectCandidate"
