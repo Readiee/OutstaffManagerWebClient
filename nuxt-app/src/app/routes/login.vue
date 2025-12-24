@@ -5,6 +5,8 @@ definePageMeta({
   layout: 'auth',
   middleware: 'guest'
 });
+
+setPageLayout('auth');
 </script>
 
 <template>

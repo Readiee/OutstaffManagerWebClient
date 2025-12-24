@@ -8,6 +8,8 @@ definePageMeta({
   middleware: 'auth'
 });
 
+setPageLayout('default');
+
 const sessionStore = useSessionStore();
 const userRole = computed(() => sessionStore.user?.role);
 </script>
