@@ -7,9 +7,9 @@ export function mapWorkExperience(exp: WorkExperienceBackend): WorkExperience {
         jobTitle: exp.jobname, // Map backend "jobname" to frontend "jobTitle"
         company: exp.client, 
         location: exp.location,
-        startDate: exp.startDate,
-        endDate: exp.endDate,
-        currentJob: exp.currentJob,
+        startDate: exp.start_date,
+        endDate: exp.end_date || '',
+        currentJob: exp.current_job,
         description: exp.description
     };
 }

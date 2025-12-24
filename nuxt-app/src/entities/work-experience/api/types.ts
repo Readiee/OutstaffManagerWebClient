@@ -3,8 +3,8 @@ export type WorkExperienceBackend = {
     jobname: string; // Note: backend uses "jobname" instead of "jobTitle"
     client: string; 
     location: string;
-    startDate: string;
-    endDate: string;
-    currentJob: boolean;
+    start_date: string;
+    end_date: string | null;
+    current_job: boolean;
     description?: string;
 };

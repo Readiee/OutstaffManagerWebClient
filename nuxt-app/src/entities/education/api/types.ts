@@ -5,8 +5,8 @@ export type EducationBackend = {
     degree: string;
     field: string;
     grade?: string;
-    startDate: string;
-    endDate: string;
-    currentEducation: boolean;
+    start_date: string;
+    end_date: string | null;
+    current_education: boolean;
     description?: string;
 };

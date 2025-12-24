@@ -49,16 +49,16 @@ const loadAll = async () => {
         employeeId.value = eid;
         
         // Parallel requests
-        const [s, c] = await Promise.all([
+        const [s, w, e, c] = await Promise.all([
             getEmployeeSkills(eid),
-            // getEmployeeWorkExperience(eid),
-            // getEmployeeEducation(eid),
+            getEmployeeWorkExperience(eid),
+            getEmployeeEducation(eid),
             getEmployeeCertifications(eid)
         ]);
         
         skills.value = s;
-        // work.value = w;
-        // educations.value = e;
+        work.value = w;
+        educations.value = e;
         certs.value = c;
     } catch (e) {
         console.error('Failed to load profile data', e);
@@ -110,7 +110,7 @@ const handleDeletedCert = async (id: number) => {
                 <h3 class="text-lg font-semibold mb-3">Технические навыки</h3>
                 <div class="flex flex-col gap-2 mb-4">
                     <div class="flex items-center gap-2" v-for="s in skills" :key="s.id">
-                        <SkillItem :skill="s">
+                        <SkillItem class="flex-1" :skill="s">
                             <template #actions>
                                 <DeleteEmployeeSkillButton :employee-id="employeeId" :skill-id="s.id"
                                                            @deleted="loadAll"/>

@@ -13,8 +13,7 @@ import { getEmployeeWorkExperience } from '@entities/work-experience/api';
 import { getEmployeeEducation } from '@entities/education/api';
 import { getEmployeeCertifications } from '@entities/certification/api';
 
-const props = defineProps<{ employeeId?: number }>();
-const sessionStore = useSessionStore();
+const props = defineProps<{ employeeId: number }>();
 
 const loading = ref(true);
 const skills = ref<Skill[]>([]);
@@ -25,19 +24,19 @@ const certifications = ref<Certification[]>([]);
 const loadAll = async () => {
     loading.value = true;
     try {
-        const eid = props.employeeId ?? sessionStore.user?.id ?? 1;
+        const eid = props.employeeId;
         
         // Parallel requests
-        const [s, c] = await Promise.all([
+        const [s, w, e, c] = await Promise.all([
             getEmployeeSkills(eid),
-            // getEmployeeWorkExperience(eid),
-            // getEmployeeEducation(eid),
+            getEmployeeWorkExperience(eid),
+            getEmployeeEducation(eid),
             getEmployeeCertifications(eid)
         ]);
         
         skills.value = s;
-        // work.value = w;
-        // education.value = e;
+        work.value = w;
+        education.value = e;
         certifications.value = c;
     } catch (e) {
         console.error('Failed to load profile data', e);
