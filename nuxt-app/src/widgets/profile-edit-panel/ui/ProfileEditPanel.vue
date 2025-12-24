@@ -32,6 +32,7 @@ import AddEducationForm from './components/AddEducationForm.vue';
 import AddCertificationForm from './components/AddCertificationForm.vue';
 
 const props = defineProps<{ employeeId?: number }>();
+const emit = defineEmits<{ (e: 'update'): void }>();
 const sessionStore = useSessionStore();
 
 const employeeId = ref<number>(1);
@@ -72,6 +73,11 @@ const loadAll = async () => {
     }
 };
 
+const refreshAndNotify = async () => {
+    await loadAll();
+    emit('update');
+};
+
 onMounted(loadAll);
 
 watch(() => props.employeeId, () => {
@@ -81,7 +87,7 @@ watch(() => props.employeeId, () => {
 const handleDeletedWork = async (id: number) => {
     try {
         await deleteWorkExperienceFromEmployee(employeeId.value, id);
-        await loadAll();
+        await refreshAndNotify();
     } catch (e) {
         console.error('Failed to delete work experience', e);
     }
@@ -89,7 +95,7 @@ const handleDeletedWork = async (id: number) => {
 const handleDeletedEdu = async (id: number) => {
     try {
         await deleteEducationFromEmployee(employeeId.value, id);
-        await loadAll();
+        await refreshAndNotify();
     } catch (e) {
         console.error('Failed to delete education', e);
     }
@@ -97,7 +103,7 @@ const handleDeletedEdu = async (id: number) => {
 const handleDeletedCert = async (id: number) => {
     try {
         await deleteCertificationFromEmployee(employeeId.value, id);
-        await loadAll();
+        await refreshAndNotify();
     } catch (e) {
         console.error('Failed to delete certification', e);
     }
@@ -118,7 +124,7 @@ const handleDeletedCert = async (id: number) => {
                         <SkillItem class="flex-1" :skill="s">
                             <template #actions>
                                 <DeleteEmployeeSkillButton :employee-id="employeeId" :skill-id="s.id"
-                                                           @deleted="loadAll"/>
+                                                           @deleted="refreshAndNotify"/>
                             </template>
                         </SkillItem>
                     </div>
@@ -133,7 +139,7 @@ const handleDeletedCert = async (id: number) => {
                     <AddSkillForm
                         v-else
                         :employeeId="employeeId"
-                        @success="loadAll(); showAddSkillForm = false"
+                        @success="refreshAndNotify(); showAddSkillForm = false"
                         @cancel="showAddSkillForm = false"
                     />
                 </div>
@@ -161,7 +167,7 @@ const handleDeletedCert = async (id: number) => {
                     <AddWorkExperienceForm
                         v-else
                         :employee-id="employeeId"
-                        @added="loadAll(); showAddWorkForm = false"
+                        @added="refreshAndNotify(); showAddWorkForm = false"
                         @cancel="showAddWorkForm = false"
                     />
                 </div>
@@ -189,7 +195,7 @@ const handleDeletedCert = async (id: number) => {
                     <AddEducationForm
                         v-else
                         :employee-id="employeeId"
-                        @added="loadAll(); showAddEduForm = false"
+                        @added="refreshAndNotify(); showAddEduForm = false"
                         @cancel="showAddEduForm = false"
                     />
                 </div>
@@ -217,7 +223,7 @@ const handleDeletedCert = async (id: number) => {
                     <AddCertificationForm
                         v-else
                         :employee-id="employeeId"
-                        @added="loadAll(); showAddCertForm = false"
+                        @added="refreshAndNotify(); showAddCertForm = false"
                         @cancel="showAddCertForm = false"
                     />
                 </div>

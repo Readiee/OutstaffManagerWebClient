@@ -147,7 +147,7 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                         </div>
 
                         <template v-if="mode === 'edit'">
-                            <ProfileEditPanel :employee-id="employeeId"/>
+                            <ProfileEditPanel :employee-id="employeeId" @update="loadResumes"/>
                         </template>
                         <template v-else>
                             <ResumeCard ref="fakeCard" :resume="fakeResume"/>
