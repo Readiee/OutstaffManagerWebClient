@@ -11,7 +11,10 @@ import ResumeModeSwitch from './components/ResumeModeSwitch.vue';
 
 // Preview entity and pdf export
 import {ResumeCard, exportElementToPdf} from '@entities/resume';
-import {getResumeMock} from '@entities/resume/api/mock';
+import {getEmployeeById} from '@entities/employee/api';
+import {getEmployeeEducation} from '@entities/education/api';
+import {getEmployeeWorkExperience} from '@entities/work-experience/api';
+import {getEmployeeCertifications} from '@entities/certification/api';
 
 const route = useRoute();
 const router = useRouter();
@@ -35,11 +38,45 @@ const isManager = computed(() => session.user?.role === ROLES.MANAGER);
 const isClient = computed(() => session.user?.role === ROLES.COMPANY);
 const isEmployee = computed(() => session.user?.role === ROLES.EMPLOYEE);
 
+const getResumeDetailed = async (empId: number) => {
+    try {
+        const [emp, edu, work, certs] = await Promise.all([
+            getEmployeeById(empId),
+            getEmployeeEducation(empId),
+            getEmployeeWorkExperience(empId),
+            getEmployeeCertifications(empId)
+        ]);
+
+        if (!emp) return null;
+
+        // Infer title from last job
+        const lastJob = work && work.length > 0 ? work.sort((a,b) => Number(b.startDate) - Number(a.startDate))[0] : null;
+        const title = lastJob ? lastJob.jobTitle : 'Специалист';
+
+        return {
+            title,
+            name: emp.name,
+            avatar: emp.avatar,
+            email: 'employee@company.com', // TODO: API: not supported now
+            location: 'Санкт-Петербург',// TODO: API: not supported now
+            summary: 'Опытный специалист с широким стеком технологий.',// TODO: API: not supported now
+            skills: emp.skills || [],
+            education: edu || [],
+            work: work || [],
+            certifications: certs || [],
+            createdAt: new Date().toISOString()
+        };
+    } catch (e) {
+        console.error(e);
+        return null;
+    }
+};
+
 const loadResumes = async () => {
     loading.value = true;
     try {
-        realResume.value = await getResumeMock(origEmployeeId.value);
-        fakeResume.value = await getResumeMock(employeeId.value);
+        realResume.value = await getResumeDetailed(origEmployeeId.value);
+        fakeResume.value = await getResumeDetailed(employeeId.value);
     } finally {
         loading.value = false;
     }
@@ -123,7 +160,7 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
             <template v-else-if="isClient">
                 <div class="rounded-md border border-surface-200 dark:border-surface-700 bg-surface-0 p-4">
                     <div class="mb-4 flex items-center justify-between">
-                        <h2 class="text-xl font-semibold">Скорректированное резюме</h2>
+                        <h2 class="text-xl font-semibold">Резюме</h2>
                         <Button icon="pi pi-download" label="Сохранить PDF" size="small" @click="exportFake"/>
                     </div>
                     <ResumeCard ref="fakeCard" :resume="fakeResume"/>

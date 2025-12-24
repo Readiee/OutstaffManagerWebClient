@@ -105,6 +105,25 @@ defineExpose({ root });
       </div>
     </div>
 
+    <!-- Certifications -->
+    <div v-if="resume.certifications?.length" class="mt-8">
+      <div class="font-semibold mb-3">Сертификаты</div>
+      <div class="space-y-4">
+        <div v-for="c in resume.certifications" :key="c.id" class="flex gap-4 items-start">
+          <div class="w-12 h-12 flex items-center justify-center bg-blue-50 text-blue-600 rounded-lg shrink-0">
+            <i class="pi pi-verified text-xl"></i>
+          </div>
+          <div>
+            <div class="font-medium text-zinc-900">{{ c.name }}</div>
+            <div class="text-sm text-zinc-600">{{ c.issuer }} • {{ c.date }}</div>
+            <a v-if="c.link" :href="c.link" target="_blank" class="text-sm text-blue-600 hover:underline mt-1 inline-block">
+              Посмотреть сертификат
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <div v-if="createdAtText" class="mt-8 text-xs text-zinc-500">Создано: {{ createdAtText }}</div>
   </div>
