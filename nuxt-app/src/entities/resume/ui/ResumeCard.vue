@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Resume } from '../model/types';
+import { formatIsoDate } from '../../../shared';
 
 const props = defineProps<{
   resume: Resume;
@@ -22,7 +23,14 @@ const createdAtText = computed(() => {
   }
 });
 
-const skillColor = (i: number) => ['#F05252', '#F59E0B', '#10B981', '#3B82F6', '#8B5CF6'][i % 5];
+const skillColor = (level: string) => {
+  switch (level) {
+    case 'senior': return '#ef4444';
+    case 'middle': return '#eab308';
+    case 'junior': return '#22c55e';
+    default: return '#3b82f6';
+  }
+};
 
 // expose element for PDF export
 defineExpose({ root });
@@ -56,9 +64,8 @@ defineExpose({ root });
         <div class="font-semibold mb-2">Навыки</div>
         <div class="grid grid-cols-2 gap-y-2">
           <div v-for="(s, idx) in resume.skills" :key="s.id" class="flex items-center gap-2 text-sm">
-            <span class="inline-block w-2 h-2 rounded-full" :style="{ background: skillColor(idx) }" />
+            <span class="inline-block w-2 h-2 rounded-full" :style="{ background: skillColor(s.level) }" />
             <span class="font-medium">{{ s.name }}</span>
-            <span class="text-zinc-600">• {{ s.level }}</span>
           </div>
         </div>
       </div>
@@ -70,7 +77,7 @@ defineExpose({ root });
       <div class="space-y-5">
         <div v-for="e in resume.education" :key="e.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] gap-3">
           <div class="text-zinc-600 text-sm">
-            {{ e.startDate }} – {{ e.currentEducation ? 'Сейчас' : e.endDate }}
+            {{ formatIsoDate(e.startDate) }} – {{ e.currentEducation ? 'Сейчас' : formatIsoDate(e.endDate) }}
           </div>
           <div>
             <div class="font-semibold">{{ e.institution }}</div>
@@ -91,7 +98,7 @@ defineExpose({ root });
       <div class="space-y-6">
         <div v-for="w in resume.work" :key="w.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] gap-3">
           <div class="text-zinc-600 text-sm">
-            {{ w.startDate }} – {{ w.currentJob ? 'Сейчас' : w.endDate }}
+            {{ formatIsoDate(w.startDate) }} – {{ w.currentJob ? 'Сейчас' : formatIsoDate(w.endDate) }}
           </div>
           <div>
             <div class="font-semibold">{{ w.jobTitle }}</div>
@@ -115,7 +122,7 @@ defineExpose({ root });
           </div>
           <div>
             <div class="font-medium text-zinc-900">{{ c.name }}</div>
-            <div class="text-sm text-zinc-600">{{ c.issuer }} • {{ c.date }}</div>
+            <div class="text-sm text-zinc-600">{{ c.issuer }} • {{ formatIsoDate(c.date) }}</div>
             <a v-if="c.link" :href="c.link" target="_blank" class="text-sm text-blue-600 hover:underline mt-1 inline-block">
               Посмотреть сертификат
             </a>

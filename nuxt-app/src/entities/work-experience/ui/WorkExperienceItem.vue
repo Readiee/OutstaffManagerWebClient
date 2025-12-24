@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { WorkExperience } from '../model/types';
+import { formatIsoDate } from '@/shared';
 
 defineProps<{
     workExperience: WorkExperience;
@@ -13,7 +14,7 @@ defineProps<{
                 {{ workExperience.jobTitle }}
             </h4>
             <div class="text-sm text-surface-600 dark:text-surface-400 shrink-0 ml-4">
-                {{ workExperience.startDate }} - {{ workExperience.currentJob ? 'Сейчас' : workExperience.endDate }}
+                {{ formatIsoDate(workExperience.startDate) }} - {{ workExperience.currentJob ? 'Сейчас' : formatIsoDate(workExperience.endDate) }}
             </div>
         </div>
         <div class="text-sm text-surface-600 dark:text-surface-400 mb-3">

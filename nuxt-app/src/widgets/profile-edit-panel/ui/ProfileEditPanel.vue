@@ -25,7 +25,7 @@ import {deleteEducationFromEmployee} from '@features/education/delete/api';
 import {deleteCertificationFromEmployee} from '@features/certification/delete/api';
 
 // Local widget components (add forms + helpers)
-import AddEmployeeSkillForm from './components/AddEmployeeSkillForm.vue';
+import { AddSkillForm } from '@features/skill/add';
 import DeleteEmployeeSkillButton from './components/DeleteEmployeeSkillButton.vue';
 import AddWorkExperienceForm from './components/AddWorkExperienceForm.vue';
 import AddEducationForm from './components/AddEducationForm.vue';
@@ -41,6 +41,11 @@ const work = ref<WorkExperience[]>([]);
 const educations = ref<Education[]>([]);
 const certs = ref<Certification[]>([]);
 const loading = ref(false);
+
+const showAddSkillForm = ref(false);
+const showAddWorkForm = ref(false);
+const showAddEduForm = ref(false);
+const showAddCertForm = ref(false);
 
 const loadAll = async () => {
     loading.value = true;
@@ -118,7 +123,20 @@ const handleDeletedCert = async (id: number) => {
                         </SkillItem>
                     </div>
                 </div>
-                <AddEmployeeSkillForm :employee-id="employeeId" @added="loadAll"/>
+                <div class="mt-4">
+                    <Button
+                        v-if="!showAddSkillForm"
+                        label="Добавить навык"
+                        icon="pi pi-plus"
+                        @click="showAddSkillForm = true"
+                    />
+                    <AddSkillForm
+                        v-else
+                        :employeeId="employeeId"
+                        @success="loadAll(); showAddSkillForm = false"
+                        @cancel="showAddSkillForm = false"
+                    />
+                </div>
             </section>
 
             <!-- Work Experience -->
@@ -133,7 +151,20 @@ const handleDeletedCert = async (id: number) => {
                         </WorkExperienceEdit>
                     </div>
                 </div>
-                <AddWorkExperienceForm :employee-id="employeeId" @added="loadAll"/>
+                <div class="mt-4">
+                    <Button
+                        v-if="!showAddWorkForm"
+                        label="Добавить опыт работы"
+                        icon="pi pi-plus"
+                        @click="showAddWorkForm = true"
+                    />
+                    <AddWorkExperienceForm
+                        v-else
+                        :employee-id="employeeId"
+                        @added="loadAll(); showAddWorkForm = false"
+                        @cancel="showAddWorkForm = false"
+                    />
+                </div>
             </section>
 
             <!-- Education -->
@@ -148,7 +179,20 @@ const handleDeletedCert = async (id: number) => {
                         </EducationEdit>
                     </div>
                 </div>
-                <AddEducationForm :employee-id="employeeId" @added="loadAll"/>
+                <div class="mt-4">
+                    <Button
+                        v-if="!showAddEduForm"
+                        label="Добавить образование"
+                        icon="pi pi-plus"
+                        @click="showAddEduForm = true"
+                    />
+                    <AddEducationForm
+                        v-else
+                        :employee-id="employeeId"
+                        @added="loadAll(); showAddEduForm = false"
+                        @cancel="showAddEduForm = false"
+                    />
+                </div>
             </section>
 
             <!-- Certifications -->
@@ -163,7 +207,20 @@ const handleDeletedCert = async (id: number) => {
                         </CertificationEdit>
                     </div>
                 </div>
-                <AddCertificationForm :employee-id="employeeId" @added="loadAll"/>
+                <div class="mt-4">
+                    <Button
+                        v-if="!showAddCertForm"
+                        label="Добавить сертификат"
+                        icon="pi pi-plus"
+                        @click="showAddCertForm = true"
+                    />
+                    <AddCertificationForm
+                        v-else
+                        :employee-id="employeeId"
+                        @added="loadAll(); showAddCertForm = false"
+                        @cancel="showAddCertForm = false"
+                    />
+                </div>
             </section>
         </template>
     </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Education } from '../model/types';
+import { formatIsoDate } from '@/shared';
 
 defineProps<{
     education: Education;
@@ -10,10 +11,10 @@ defineProps<{
     <div class="border border-surface-200 dark:border-surface-700 rounded-lg p-4 bg-surface-0 dark:bg-surface-800">
         <div class="flex justify-between items-start mb-2">
             <h4 class="text-base font-semibold text-surface-900 dark:text-surface-0">
-                {{ education.degree }} in {{ education.field }}
+                {{ education.degree }} | {{ education.field }}
             </h4>
             <div class="text-xs text-surface-600 dark:text-surface-400 shrink-0 ml-4">
-                {{ education.startDate }} - {{ education.currentEducation ? 'Сейчас' : education.endDate }}
+                {{ formatIsoDate(education.startDate) }} - {{ education.currentEducation ? 'Сейчас' : formatIsoDate(education.endDate) }}
             </div>
         </div>
         <div class="text-sm text-surface-600 dark:text-surface-400 mb-1">

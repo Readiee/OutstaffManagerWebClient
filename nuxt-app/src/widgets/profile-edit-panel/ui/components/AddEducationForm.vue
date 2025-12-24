@@ -4,7 +4,7 @@ import {ref} from 'vue';
 import {addEducationToEmployee} from '@features/education/add/api/requests';
 
 const props = defineProps<{ employeeId: number }>();
-const emit = defineEmits<{ (e: 'added'): void }>();
+const emit = defineEmits<{ (e: 'added'): void; (e: 'cancel'): void; }>();
 
 const institution = ref('');
 const location = ref('');
@@ -76,6 +76,7 @@ const handleAdd = async () => {
         </div>
         <div class="flex gap-2 mt-3">
             <Button label="Добавить" :loading="isLoading" @click="handleAdd"/>
+            <Button label="Отмена" severity="secondary" outlined @click="$emit('cancel')"/>
             <Message v-if="error" severity="error" :closable="false">{{ error }}</Message>
         </div>
     </div>
