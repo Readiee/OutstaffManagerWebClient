@@ -57,7 +57,7 @@ export async function getEmployees(params: GetEmployeesParams = {}): Promise<Emp
  */
 export async function getEmployeeById(id: number): Promise<Employee | null> {
     try {
-        const response = await apiClient<EmployeeBackend>(`/employee/${id}`, {
+        const response = await apiClient<EmployeeBackend>(`account/employee/${id}`, {
             method: 'GET'
         });
         return mapEmployee(response);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 // TODO: swap to real composable/API when backend is ready
-import {addWorkExperienceToEmployee} from '@features/work-experience/add/api/mock';
+import {addWorkExperienceToEmployee} from '@features/work-experience/add/api/requests';
 
 const props = defineProps<{ employeeId: number }>();
 const emit = defineEmits<{ (e: 'added'): void; }>();

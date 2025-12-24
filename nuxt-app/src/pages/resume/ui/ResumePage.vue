@@ -19,10 +19,10 @@ const session = useSessionStore();
 
 const companyId = computed(() => Number(route.params.companyId));
 const projectId = computed(() => Number(route.params.projectId));
-const roleId = computed(() => (route.query.role ? Number(route.query.role) : null));
+const roleId = computed(() => Number(route.params.roleId));
 
-const realEmployeeId = computed(() => (route.query.employee ? Number(route.query.employee) : 1));
-const fakeEmployeeId = computed(() => (route.query.fake ? Number(route.query.fake) : 1));
+const origEmployeeId = computed(() => (route.query.origEmployeeId ? Number(route.query.origEmployeeId) : 1));
+const employeeId = computed(() => Number(route.params.employeeId));
 
 const mode = ref<'edit' | 'preview'>('edit');
 const loading = ref(true);
@@ -38,8 +38,8 @@ const isEmployee = computed(() => session.user?.role === ROLES.EMPLOYEE);
 const loadResumes = async () => {
     loading.value = true;
     try {
-        realResume.value = await getResumeMock(realEmployeeId.value);
-        fakeResume.value = await getResumeMock(fakeEmployeeId.value);
+        realResume.value = await getResumeMock(origEmployeeId.value);
+        fakeResume.value = await getResumeMock(employeeId.value);
     } finally {
         loading.value = false;
     }
@@ -56,7 +56,7 @@ onMounted(async () => {
     await loadResumes();
 });
 
-watch([realEmployeeId, fakeEmployeeId], () => loadResumes());
+watch([origEmployeeId, employeeId], () => loadResumes());
 
 // PDF export helpers
 const realCard = ref();
@@ -91,7 +91,7 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                         </div>
 
                         <template v-if="mode === 'edit'">
-                            <ProfileViewPanel :employee-id="realEmployeeId"/>
+                            <ProfileViewPanel :employee-id="origEmployeeId"/>
                         </template>
                         <template v-else>
                             <ResumeCard ref="realCard" :resume="realResume"/>
@@ -110,7 +110,7 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                         </div>
 
                         <template v-if="mode === 'edit'">
-                            <ProfileEditPanel :employee-id="fakeEmployeeId"/>
+                            <ProfileEditPanel :employee-id="employeeId"/>
                         </template>
                         <template v-else>
                             <ResumeCard ref="fakeCard" :resume="fakeResume"/>

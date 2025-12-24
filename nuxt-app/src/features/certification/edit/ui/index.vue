@@ -1,73 +1,79 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import type { Certification } from '@entities/certification';
-import LinkDropdown from '@shared/ui/LinkDropdown';
-import TheInputField from '@shared/ui/TheInputField.vue';
+import { updateCertification } from '../api';
 
 interface Props {
     certification: Certification;
+    employeeId: number;
 }
 
 const props = defineProps<Props>();
 
-const linkButtonRef = ref();
-const linkDropdownRef = ref();
+// Local state
+const name = ref(props.certification.name);
+const issuer = ref(props.certification.issuer);
+const date = ref(props.certification.date);
+const link = ref(props.certification.link || '');
 
-const showLinkDropdown = (event: Event) => {
-    linkDropdownRef.value?.show(event);
+const isLoading = ref(false);
+const isDirty = ref(false);
+
+watch(() => props.certification, (newVal) => {
+    name.value = newVal.name;
+    issuer.value = newVal.issuer;
+    date.value = newVal.date;
+    link.value = newVal.link || '';
+    isDirty.value = false;
+});
+
+const markDirty = () => {
+    isDirty.value = true;
 };
 
-const handleLinkAdd = (link: { text: string; url: string }) => {
-    console.log('Link added:', link);
-    // TODO: Handle link addition logic
-};
+const handleSave = async () => {
+    if (!isDirty.value) return;
 
-const handleLinkCancel = () => {
-    console.log('Link addition cancelled');
+    isLoading.value = true;
+    try {
+        await updateCertification(props.employeeId, props.certification.id, {
+            name: name.value,
+            issuer: issuer.value,
+            date: date.value,
+            link: link.value || undefined
+        });
+        isDirty.value = false;
+    } catch (e) {
+        console.error('Failed to update certification', e);
+    } finally {
+        isLoading.value = false;
+    }
 };
 </script>
 
 <template>
     <div class="border border-surface-200 dark:border-surface-700 rounded-lg p-4 bg-surface-0 dark:bg-surface-800">
-        <div class="flex justify-between items-start mb-2">
-            <TheInputField
-                class="text-base font-semibold text-surface-900 dark:text-surface-0 w-[70%] mr-3"
-                :defaultValue="certification.name"
-            />
-            <!-- Link button -->
-            <button
-                ref="linkButtonRef"
-                @click="showLinkDropdown"
-                class="inline-flex items-center gap-1 font-medium bg-transparent border-none cursor-pointer px-3 py-1"
-                style="color: #3b82f6;"
-            >
-                <i class="pi pi-paperclip" />
-                <span class="text-sm">
-                    Добавить ссылку
-                </span>
-            </button>
+        <div class="flex flex-col gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <InputText v-model="name" placeholder="Название" @input="markDirty"/>
+                <InputText v-model="issuer" placeholder="Выдавшая организация" @input="markDirty"/>
+                <InputText v-model="date" placeholder="Дата (YYYY)" @input="markDirty"/>
+                <InputText v-model="link" placeholder="Ссылка (необязательно)" @input="markDirty"/>
+            </div>
         </div>
-        <div class="flex justify-between items-center mb-3">
-            <TheInputField
-                class="text-sm text-surface-600 dark:text-surface-400 grow"
-                :defaultValue="certification.issuer"
+
+        <div class="flex justify-between items-center mt-3">
+            <Button 
+                v-if="isDirty" 
+                label="Сохранить" 
+                size="small" 
+                :loading="isLoading" 
+                @click="handleSave"
             />
-            <TheInputField
-                class="text-xs text-surface-600 dark:text-surface-400 w-24 ml-4"
-                :defaultValue="certification.date"
-            />
-        </div>
-        <div class="flex justify-end">
+            <div v-else></div>
+
             <!-- Actions slot -->
             <slot name="actions" />
         </div>
-
-        <!-- Link Dropdown -->
-        <LinkDropdown
-            ref="linkDropdownRef"
-            label="Ссылка на сертификат:"
-            @confirm="handleLinkAdd"
-            @cancel="handleLinkCancel"
-        />
     </div>
 </template>

@@ -8,22 +8,21 @@ import {WorkExperienceItem, type WorkExperience} from '@entities/work-experience
 import {EducationItem, type Education} from '@entities/education';
 import {CertificationItem, type Certification} from '@entities/certification';
 
-// Entity mock sources (TODO: replace with real API calls)
-import {getEmployeeSkillsMock} from '@entities/skill/api/mock-data';
-import {mapSkill} from '@entities/skill/api/mappers';
-import {mockWorkExperiences, mapWorkExperience} from '@entities/work-experience/api';
-import {mockEducation, mapEducation} from '@entities/education/api';
-import {mockCertifications, mapCertification} from '@entities/certification/api';
+// API
+import {getEmployeeSkills} from '@entities/skill/api/requests';
+import {getEmployeeWorkExperience} from '@entities/work-experience/api/requests';
+import {getEmployeeEducation} from '@entities/education/api/requests';
+import {getEmployeeCertifications} from '@entities/certification/api/requests';
 
 // Feature Edit UIs
 import {WorkExperienceEdit} from '@features/work-experience/edit';
 import {EducationEdit} from '@features/education/edit';
 import {CertificationEdit} from '@features/certification/edit';
 
-// Feature Delete mocks (TODO: swap to real API)
-import {deleteWorkExperienceFromEmployee} from '@features/work-experience/delete/api/mock';
-import {deleteEducationFromEmployee} from '@features/education/delete/api/mock';
-import {deleteCertificationFromEmployee} from '@features/certification/delete/api/mock';
+// Feature Delete
+import {deleteWorkExperienceFromEmployee} from '@features/work-experience/delete/api';
+import {deleteEducationFromEmployee} from '@features/education/delete/api';
+import {deleteCertificationFromEmployee} from '@features/certification/delete/api';
 
 // Local widget components (add forms + helpers)
 import AddEmployeeSkillForm from './components/AddEmployeeSkillForm.vue';
@@ -48,10 +47,21 @@ const loadAll = async () => {
     try {
         const eid = props.employeeId ?? sessionStore.user?.id ?? 1;
         employeeId.value = eid;
-        skills.value = getEmployeeSkillsMock(eid).map(mapSkill);
-        work.value = mockWorkExperiences.map(mapWorkExperience);
-        educations.value = mockEducation.map(mapEducation);
-        certs.value = mockCertifications.map(mapCertification);
+        
+        // Parallel requests
+        const [s, c] = await Promise.all([
+            getEmployeeSkills(eid),
+            // getEmployeeWorkExperience(eid),
+            // getEmployeeEducation(eid),
+            getEmployeeCertifications(eid)
+        ]);
+        
+        skills.value = s;
+        // work.value = w;
+        // educations.value = e;
+        certs.value = c;
+    } catch (e) {
+        console.error('Failed to load profile data', e);
     } finally {
         loading.value = false;
     }
@@ -64,16 +74,28 @@ watch(() => props.employeeId, () => {
 });
 
 const handleDeletedWork = async (id: number) => {
-    await deleteWorkExperienceFromEmployee(employeeId.value, id);
-    await loadAll();
+    try {
+        await deleteWorkExperienceFromEmployee(employeeId.value, id);
+        await loadAll();
+    } catch (e) {
+        console.error('Failed to delete work experience', e);
+    }
 };
 const handleDeletedEdu = async (id: number) => {
-    await deleteEducationFromEmployee(employeeId.value, id);
-    await loadAll();
+    try {
+        await deleteEducationFromEmployee(employeeId.value, id);
+        await loadAll();
+    } catch (e) {
+        console.error('Failed to delete education', e);
+    }
 };
 const handleDeletedCert = async (id: number) => {
-    await deleteCertificationFromEmployee(employeeId.value, id);
-    await loadAll();
+    try {
+        await deleteCertificationFromEmployee(employeeId.value, id);
+        await loadAll();
+    } catch (e) {
+        console.error('Failed to delete certification', e);
+    }
 };
 </script>
 
@@ -104,7 +126,7 @@ const handleDeletedCert = async (id: number) => {
                 <h3 class="text-lg font-semibold mb-3">Опыт работы</h3>
                 <div class="flex flex-col gap-3 mb-4">
                     <div v-for="we in work" :key="we.id" class="space-y-2">
-                        <WorkExperienceEdit :work-experience="we">
+                        <WorkExperienceEdit :work-experience="we" :employee-id="employeeId">
                             <template #actions>
                                 <Button icon="pi pi-trash" severity="danger" text @click="handleDeletedWork(we.id)"/>
                             </template>
@@ -119,7 +141,7 @@ const handleDeletedCert = async (id: number) => {
                 <h3 class="text-lg font-semibold mb-3">Образование</h3>
                 <div class="flex flex-col gap-3 mb-4">
                     <div v-for="e in educations" :key="e.id" class="space-y-2">
-                        <EducationEdit :education="e">
+                        <EducationEdit :education="e" :employee-id="employeeId">
                             <template #actions>
                                 <Button icon="pi pi-trash" severity="danger" text @click="handleDeletedEdu(e.id)"/>
                             </template>
@@ -134,7 +156,7 @@ const handleDeletedCert = async (id: number) => {
                 <h3 class="text-lg font-semibold mb-3">Сертификаты</h3>
                 <div class="flex flex-col gap-3 mb-4">
                     <div v-for="c in certs" :key="c.id" class="space-y-2">
-                        <CertificationEdit :certification="c">
+                        <CertificationEdit :certification="c" :employee-id="employeeId">
                             <template #actions>
                                 <Button icon="pi pi-trash" severity="danger" text @click="handleDeletedCert(c.id)"/>
                             </template>

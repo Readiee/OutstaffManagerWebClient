@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // TODO: swap to real API when backend is ready
 import {ref} from 'vue';
-import {deleteSkillFromEmployee} from '@features/skill/delete/api/mock';
+import {deleteSkillFromEmployee} from '@features/skill/delete/api';
 
 const props = defineProps<{ employeeId: number; skillId: number }>();
 const emit = defineEmits<{ (e: 'deleted'): void }>();

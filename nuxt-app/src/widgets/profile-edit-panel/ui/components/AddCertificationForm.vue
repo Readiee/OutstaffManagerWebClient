@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 // TODO: swap to real API when backend is ready
-import {addCertificationToEmployee} from '@features/certification/add/api/mock';
+import {addCertificationToEmployee} from '@features/certification/add/api/requests';
 
 const props = defineProps<{ employeeId: number }>();
 const emit = defineEmits<{ (e: 'added'): void }>();

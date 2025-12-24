@@ -1,87 +1,112 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import type { Education } from '@entities/education';
-import LinkDropdown from '@shared/ui/LinkDropdown.vue';
-import TheInputField from '@shared/ui/TheInputField.vue';
+import { updateEducation } from '../api';
 
 interface Props {
     education: Education;
+    employeeId: number;
 }
 
 const props = defineProps<Props>();
 
-const linkButtonRef = ref();
-const linkDropdownRef = ref();
+// Local state
+const institution = ref(props.education.institution);
+const location = ref(props.education.location);
+const degree = ref(props.education.degree);
+const field = ref(props.education.field);
+const grade = ref(props.education.grade || '');
+const startDate = ref(props.education.startDate);
+const endDate = ref(props.education.endDate);
+const currentEducation = ref(props.education.currentEducation);
+const description = ref(props.education.description || '');
 
-const showLinkDropdown = (event: Event) => {
-    linkDropdownRef.value?.show(event);
+const isLoading = ref(false);
+const isDirty = ref(false);
+
+watch(() => props.education, (newVal) => {
+    institution.value = newVal.institution;
+    location.value = newVal.location;
+    degree.value = newVal.degree;
+    field.value = newVal.field;
+    grade.value = newVal.grade || '';
+    startDate.value = newVal.startDate;
+    endDate.value = newVal.endDate;
+    currentEducation.value = newVal.currentEducation;
+    description.value = newVal.description || '';
+    isDirty.value = false;
+});
+
+const markDirty = () => {
+    isDirty.value = true;
 };
 
-const handleLinkAdd = (link: { text: string; url: string }) => {
-    console.log('Link added:', link);
-    // TODO: Handle link addition logic
-};
+const handleSave = async () => {
+    if (!isDirty.value) return;
 
-const handleLinkCancel = () => {
-    console.log('Link addition cancelled');
+    isLoading.value = true;
+    try {
+        await updateEducation(props.employeeId, props.education.id, {
+            institution: institution.value,
+            location: location.value,
+            degree: degree.value,
+            field: field.value,
+            grade: grade.value || undefined,
+            startDate: startDate.value,
+            endDate: endDate.value,
+            currentEducation: currentEducation.value,
+            description: description.value || undefined
+        });
+        isDirty.value = false;
+    } catch (e) {
+        console.error('Failed to update education', e);
+    } finally {
+        isLoading.value = false;
+    }
 };
 </script>
 
 <template>
     <div class="border border-surface-200 dark:border-surface-700 rounded-lg p-4 bg-surface-0 dark:bg-surface-800">
-        <div class="flex justify-between items-start mb-2">
-            <TheInputField 
-                class="text-base font-semibold text-surface-900 dark:text-surface-0 grow shrink" 
-                :defaultValue="education.degree + ' in ' + education.field" 
-            />
-            <TheInputField 
-                class="text-xs text-surface-600 dark:text-surface-400 shrink-0 ml-4 w-24" 
-                :defaultValue="education.startDate + ' - ' + (education.currentEducation ? 'Сейчас' : education.endDate)"
+        <div class="flex flex-col gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <InputText v-model="institution" placeholder="Институт" @input="markDirty"/>
+                <InputText v-model="location" placeholder="Локация" @input="markDirty"/>
+                <InputText v-model="degree" placeholder="Степень" @input="markDirty"/>
+                <InputText v-model="field" placeholder="Направление" @input="markDirty"/>
+                <InputText v-model="grade" placeholder="Средняя оценка" @input="markDirty"/>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <InputText v-model="startDate" placeholder="Начало (YYYY)" @input="markDirty"/>
+                    <InputText v-model="endDate" placeholder="Окончание (YYYY)" @input="markDirty"/>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <Checkbox v-model="currentEducation" :binary="true" inputId="currEduEdit" @change="markDirty"/>
+                <label for="currEduEdit">Текущее обучение</label>
+            </div>
+
+            <Textarea 
+                v-model="description" 
+                rows="3" 
+                placeholder="Описание образования..."
+                @input="markDirty"
             />
         </div>
-        <div class="text-sm text-surface-600 dark:text-surface-400 mb-1">
-            <TheInputField 
-                class="text-sm w-full" 
-                :defaultValue="education.institution + ' | ' + education.location" 
+
+        <div class="flex justify-between items-center mt-3">
+            <Button 
+                v-if="isDirty" 
+                label="Сохранить" 
+                size="small" 
+                :loading="isLoading" 
+                @click="handleSave"
             />
-        </div>
-        <div class="flex justify-between items-center mb-3">
-            <TheInputField 
-                v-if="education.grade"
-                class="text-xs text-surface-600 dark:text-surface-400 w-20" 
-                :defaultValue="education.grade"
-            />
-            <!-- Link button -->
-            <button
-                ref="linkButtonRef"
-                @click="showLinkDropdown"
-                class="inline-flex items-center gap-1 font-medium bg-transparent border-none cursor-pointer"
-                style="color: #3b82f6;"
-            >
-                <i class="pi pi-paperclip" />
-                <span class="text-sm">
-                    Добавить ссылку
-                </span>
-            </button>
-        </div>
-        <Textarea 
-            v-if="education.description"
-            :value="education.description"
-            class="text-xs text-surface-700 dark:text-surface-300 w-full mb-3"
-            rows="3"
-            placeholder="Описание образования..."
-        />
-        <div class="flex justify-end">
+            <div v-else></div> <!-- Spacer -->
+
             <!-- Actions slot -->
             <slot name="actions" />
         </div>
-        
-        <!-- Link Dropdown -->
-        <LinkDropdown 
-            ref="linkDropdownRef"
-            label="Ссылка на сертификат:"
-            @confirm="handleLinkAdd"
-            @cancel="handleLinkCancel"
-        />
     </div>
 </template>

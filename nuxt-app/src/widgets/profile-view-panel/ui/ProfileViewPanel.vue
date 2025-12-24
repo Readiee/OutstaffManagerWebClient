@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
-// TODO: replace mocks with real APIs when backend is ready
 import { type Skill, SkillItem } from '@entities/skill';
-import { mapSkill } from '@entities/skill/api';
-import { getEmployeeSkillsMock } from '@entities/skill/api/mock-data';
 import { type WorkExperience, WorkExperienceItem } from '@entities/work-experience';
-import { mockWorkExperiences, mapWorkExperience } from '@entities/work-experience/api';
 import { type Education, EducationItem } from '@entities/education';
-import { mockEducation, mapEducation } from '@entities/education/api';
 import { type Certification, CertificationItem } from '@entities/certification';
-import { mockCertifications, mapCertification } from '@entities/certification/api';
-import { CertificationViewLink as ViewCertificationLink } from '../../../features/certification';
+import { CertificationViewLink as ViewCertificationLink } from '@features/certification';
 import { useSessionStore } from '@entities/session';
+
+// API
+import { getEmployeeSkills } from '@entities/skill/api';
+import { getEmployeeWorkExperience } from '@entities/work-experience/api';
+import { getEmployeeEducation } from '@entities/education/api';
+import { getEmployeeCertifications } from '@entities/certification/api';
 
 const props = defineProps<{ employeeId?: number }>();
 const sessionStore = useSessionStore();
@@ -26,10 +26,21 @@ const loadAll = async () => {
     loading.value = true;
     try {
         const eid = props.employeeId ?? sessionStore.user?.id ?? 1;
-        skills.value = getEmployeeSkillsMock(eid).map(mapSkill);
-        work.value = mockWorkExperiences.map(mapWorkExperience);
-        education.value = mockEducation.map(mapEducation);
-        certifications.value = mockCertifications.map(mapCertification);
+        
+        // Parallel requests
+        const [s, c] = await Promise.all([
+            getEmployeeSkills(eid),
+            // getEmployeeWorkExperience(eid),
+            // getEmployeeEducation(eid),
+            getEmployeeCertifications(eid)
+        ]);
+        
+        skills.value = s;
+        // work.value = w;
+        // education.value = e;
+        certifications.value = c;
+    } catch (e) {
+        console.error('Failed to load profile data', e);
     } finally {
         loading.value = false;
     }

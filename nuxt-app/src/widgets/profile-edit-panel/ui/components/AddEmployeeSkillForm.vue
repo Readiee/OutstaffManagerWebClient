@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import {ref, computed} from 'vue';
 // TODO: swap to real API when backend is ready
-import {addSkillToEmployee} from '@features/skill/add/api/mock';
-import {getEmployeeSkillsMock} from '@entities/skill/api/mock-data';
-import {mapSkill, type SkillBackend} from '@entities/skill/api';
+// import {addSkillToEmployee} from '@features/skill/add/api/mock';
+import {addSkillToEmployee} from '@features/skill/add/api/requests';
 import type {Skill} from '@entities/skill';
 import {SKILL_LEVELS} from '@shared';
 
@@ -13,9 +12,6 @@ const emit = defineEmits<{ (e: 'added'): void }>();
 const selectedSkillId = ref<number | null>(null);
 const level = ref<string>('junior');
 const description = ref('');
-
-// Simple temporary options using existing employee skills' names as suggestions
-const existingSkills = computed<Skill[]>(() => getEmployeeSkillsMock(props.employeeId).map(mapSkill));
 
 const isLoading = ref(false);
 const error = ref<string | null>(null);
