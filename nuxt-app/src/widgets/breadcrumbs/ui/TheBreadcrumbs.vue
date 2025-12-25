@@ -121,6 +121,7 @@ const breadcrumbItems = computed(() => {
             } else {
                 label = `Компания ${part}`;
             }
+            to = '/' + parts.slice(0, i + 1).join('/') + '/projects';
         } else if (parts[i - 1] === 'projects' && !isNaN(Number(part))) {
             if (projectName.value) {
                 label = projectName.value;
@@ -132,8 +133,15 @@ const breadcrumbItems = computed(() => {
             to = `${projectsPath}?project=${part}`;
         } else if (parts[i - 1] === 'roles' && !isNaN(Number(part))) {
             label = roleName.value || part;
+            const rolesPath = '/' + parts.slice(0, i).join('/');
+            to = `${rolesPath}?role=${part}`;
         } else if (parts[i - 1] === 'candidates' && !isNaN(Number(part))) {
             label = employeeName.value || part;
+            // Redirect to role parent
+            if (parts[i - 2] && !isNaN(Number(parts[i - 2]))) {
+                const rolesPath = '/' + parts.slice(0, i - 2).join('/');
+                to = `${rolesPath}?role=${parts[i - 2]}`;
+            }
         } else {
             switch (part) {
                 case 'employees':
@@ -165,6 +173,11 @@ const breadcrumbItems = computed(() => {
                     break;
                 case 'candidates':
                     label = 'Кандидаты';
+                    // Redirect to role parent
+                    if (parts[i - 1] && !isNaN(Number(parts[i - 1]))) {
+                         const rolesPath = '/' + parts.slice(0, i - 1).join('/');
+                         to = `${rolesPath}?role=${parts[i - 1]}`;
+                    }
                     break;
                 case 'resume':
                     label = 'Резюме';
