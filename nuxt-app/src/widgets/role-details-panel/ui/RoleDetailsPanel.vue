@@ -168,6 +168,7 @@ watch(() => props.roleId, () => {
             :roleId="roleId"
             :projectId="projectId"
             :skillRequirements="skillRequirements"
+            :existingCandidates="candidates"
             @added="handleRefresh('candidates')"
         />
     </div>

@@ -9,6 +9,7 @@ const props = defineProps<{
     roleId: number;
     projectId: number;
     skillRequirements: Skill[];
+    existingCandidates?: { id: number; name: string; originalEmployeeId?: number }[];
 }>();
 
 const emit = defineEmits<{
@@ -77,29 +78,29 @@ const toggleFilter = (filter: FilterOption) => {
 
 const filteredEmployees = computed(() => {
     let result = employees.value;
-    
-    // TODO: restore if backend has no search: 
-    /*
-    if (searchQuery.value) {
-        const query = searchQuery.value.toLowerCase();
-        result = result.filter(emp => 
-            emp.name.toLowerCase().includes(query)
+
+    if (props.existingCandidates?.length) {
+        const existingIds = new Set(
+            props.existingCandidates
+                .map(c => c.originalEmployeeId)
+                .filter(id => id != null)
+                .map(id => Number(id))
         );
-    }
-    */
-    
-    // TODO: restore if backend has no filters
-    /*
-    if (selectedFilterKeys.value.size > 0) {
-        result = result.filter(emp => 
-            emp.skills?.some(skill => {
-                const key = `${skill.name}:${skill.level}`;
-                return selectedFilterKeys.value.has(key);
-            })
+        
+        const existingNames = new Set(
+            props.existingCandidates.map(c => c.name.toLowerCase().trim())
         );
+
+        result = result.filter(emp => {
+            // First check by ID if possible
+            if (existingIds.has(Number(emp.id))) return false;
+            // Fallback check by Name (if ID check didn't catch it)
+            if (existingNames.has(emp.name.toLowerCase().trim())) return false;
+
+            return true;
+        });
     }
-    */
-    
+
     return result;
 });
 
