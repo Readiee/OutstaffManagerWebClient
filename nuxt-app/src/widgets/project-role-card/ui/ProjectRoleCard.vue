@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue';
 import type { ProjectRole } from '@entities/project-role';
 import RoleRow from '@entities/project-role/ui/RoleRow.vue';
 import { DeleteProjectRoleButton } from '@features/project-role/delete';
 import { type Role, ROLES, SELECTION_STATUSES } from '@shared';
 import { pluralizeCandidates } from '@shared';
+import RoleDetailsModal from './RoleDetailsModal.vue';
 
 const props = defineProps<{
     role: ProjectRole;
@@ -25,7 +27,15 @@ const isManager = computed(() => props.userRole === ROLES.MANAGER);
 const isEmployee = computed(() => props.userRole === ROLES.EMPLOYEE);
 const isClient = computed(() => props.userRole === ROLES.COMPANY);
 
+const showRoleDetails = ref(false);
+
 const handleConfigure = () => {
+    // For employees, show modal instead of routing
+    if (isEmployee.value) {
+        showRoleDetails.value = true;
+        return;
+    }
+
     if (!props.projectId) {
         console.warn('Missing projectId for routing.');
         return;
@@ -112,14 +122,7 @@ const handleConfigure = () => {
             
             <!-- Employee footer -->
             <template v-if="isEmployee">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <i v-if="role.resumeStatus === 'Оригинальное резюме'" class="pi pi-check-circle text-green-600 text-sm" />
-                        <i v-else class="pi pi-exclamation-triangle text-orange-600 text-sm" />
-                        <span class="text-sm text-surface-600 dark:text-surface-400">
-                            {{ role.resumeStatus }}
-                        </span>
-                    </div>
+                <div class="flex flex-row-reverse items-center justify-between">
                     <Button 
                         label="Резюме" 
                         link 
@@ -128,6 +131,13 @@ const handleConfigure = () => {
                         iconPos="right"
                         @click="emit('viewResume', role.id)"
                     />
+                    <div v-if="role.resumeStatus" class="flex items-center gap-2">
+                        <i v-if="role.resumeStatus === 'Оригинальное резюме'" class="pi pi-check-circle text-green-600 text-sm" />
+                        <i v-else class="pi pi-exclamation-triangle text-orange-600 text-sm" />
+                        <span class="text-sm text-surface-600 dark:text-surface-400">
+                            {{ role.resumeStatus     }}
+                        </span>
+                    </div>
                 </div>
             </template>
             
@@ -147,4 +157,14 @@ const handleConfigure = () => {
             </template>
         </template>
     </RoleRow>
+
+    <!-- Modal for role details (for employees) -->
+    <RoleDetailsModal 
+        v-model:visible="showRoleDetails"
+        :roleId="role.id"
+        :projectId="projectId || 0"
+        :userRole="userRole"
+        :isDraft="isDraft"
+        @update="emit('refresh')"
+    />
 </template>

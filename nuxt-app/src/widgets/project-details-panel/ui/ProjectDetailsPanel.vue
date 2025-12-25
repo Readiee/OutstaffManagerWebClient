@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { toRefs, computed } from 'vue';
-import { useRoute } from 'vue-router';
 import { type Role } from '@shared';
 import { useProjectDetails } from '../model/useProjectDetails';
 
