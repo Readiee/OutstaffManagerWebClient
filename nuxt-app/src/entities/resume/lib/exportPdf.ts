@@ -41,6 +41,13 @@ export async function exportElementToPdf(el: HTMLElement, filename = 'resume.pdf
             @page {
               size: A4;
               margin: 15mm;
+              /* Hide browser headers and footers */
+              margin-top: 0;
+              margin-bottom: 0;
+            }
+            
+            @page :first {
+              margin-top: 15mm;
             }
             
             * {

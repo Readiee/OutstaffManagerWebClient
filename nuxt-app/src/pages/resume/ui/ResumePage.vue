@@ -98,8 +98,10 @@ watch([origEmployeeId, employeeId], () => loadResumes());
 // PDF export helpers
 const realCard = ref();
 const fakeCard = ref();
-const exportReal = () => realCard.value?.root && exportElementToPdf(realCard.value.root, 'resume-original.pdf');
-const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.value.root, 'resume-updated.pdf');
+const realResumeFileName = computed(() => `Резюме - ${realResume.value?.name || 'Сотрудник'}`);
+const fakeResumeFileName = computed(() => `Резюме - ${fakeResume.value?.name || 'Сотрудник'}`);
+const exportReal = () => realCard.value?.root && exportElementToPdf(realCard.value.root, `${realResumeFileName.value}.pdf`);
+const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.value.root, `${fakeResumeFileName.value}.pdf`);
 </script>
 
 <template>
