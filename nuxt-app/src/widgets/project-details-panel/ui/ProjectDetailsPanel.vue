@@ -30,6 +30,7 @@ const {
     projectId,
     userRole,
     companyId,
+    reviewToken,
     emit
 });
 
@@ -106,9 +107,30 @@ const resolvedCompanyId = computed(() => {
             </div>
             <Button 
                 label="Утвердить проект" 
-                class="w-full"
+                class="w-full mb-2"
                 :disabled="!status.canApprove"
                 @click="actions.submit()"
+            />
+            <Button 
+                label="Отклонить проект" 
+                class="w-full"
+                severity="danger"
+                @click="actions.reject()"
+            />
+        </div>
+
+        <div v-if="reviewToken && !status.isClient && status.isApproval" class="mt-8">
+            <Button 
+                label="Утвердить проект" 
+                class="w-full mb-2"
+                :disabled="!status.canApprove"
+                @click="actions.submit()"
+            />
+            <Button 
+                label="Отклонить проект" 
+                class="w-full"
+                severity="danger"
+                @click="actions.reject()"
             />
         </div>
     </div>

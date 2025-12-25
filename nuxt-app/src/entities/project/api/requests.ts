@@ -92,3 +92,25 @@ export async function submitProject(id: number): Promise<{ success: boolean; pro
         throw error;
     }
 }
+
+/**
+ * Reject project
+ * POST /project/:id/reject
+ * 
+ * Can be called by:
+ * - CLIENT: when status is 'approval' (status.isClient && status.isApproval)
+ * - Anyone with a valid reviewToken
+ */
+export async function rejectProject(id: number): Promise<{ success: boolean; project?: Project; errors?: ProjectValidationError[] }> {
+    try {
+        const response = await apiClient<ProjectBackend>(`/project/${id}/reject`, {
+            method: 'POST'
+        });
+        return { success: true, project: mapProject(response) };
+    } catch (error: any) {
+        if (error.response?.status === 400 && error.data) {
+            return { success: false, errors: error.data as ProjectValidationError[] };
+        }
+        throw error;
+    }
+}

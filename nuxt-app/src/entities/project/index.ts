@@ -5,6 +5,7 @@ import {
     getRecentProjects, 
     getProjectById, 
     submitProject,
+    rejectProject,
     type ProjectQueryParams,
     type ProjectValidationError,
 } from './api';
@@ -18,4 +19,5 @@ export {
     getRecentProjects, 
     getProjectById, 
     submitProject,
+    rejectProject,
 };

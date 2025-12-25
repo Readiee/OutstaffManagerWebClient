@@ -1,5 +1,5 @@
 import { ref, reactive, computed, watch, type Ref } from 'vue';
-import { getProjectById, submitProject, type Project, type ProjectValidationError } from '@entities/project';
+import { getProjectById, submitProject, rejectProject, type Project, type ProjectValidationError } from '@entities/project';
 import { getProjectRoles, type ProjectRole } from '@entities/project-role';
 import { PROJECT_STATUSES, ROLES, type Role, parseDate, convertToIsoFormat } from '@shared';
 import { useUpdateProject } from '@features/project/update';
@@ -10,10 +10,11 @@ type UseProjectDetailsProps = {
     projectId: Ref<number | undefined>;
     userRole: Ref<Role>;
     companyId: Ref<number | undefined>;
+    reviewToken?: Ref<string | undefined>;
     emit: (event: any, ...args: any[]) => void;
 }
 
-export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetailsProps) {
+export function useProjectDetails({ projectId, userRole, reviewToken, emit }: UseProjectDetailsProps) {
     // State
     const project = ref<Project | null>(null);
     const roles = ref<ProjectRole[]>([]);
@@ -155,6 +156,31 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
         }
     };
 
+    const handleReject = async () => {
+        if (!projectId.value) return;
+
+        const result = await rejectProject(projectId.value);
+
+        if (result.success) {
+            toast.add({
+                severity: 'success',
+                summary: 'Успешно',
+                detail: 'Проект отклонен',
+                life: 3000
+            });
+            await loadData(true);
+            emit('update-list');
+        } else if (result.errors) {
+            const errorMessages = result.errors.map((e: ProjectValidationError) => `${e.field}: ${e.message}`).join('\n');
+            toast.add({
+                severity: 'error',
+                summary: 'Произошла ошибка',
+                detail: errorMessages,
+                life: 5000
+            });
+        }
+    };
+
     return {
         state: reactive({
             project,
@@ -185,6 +211,7 @@ export function useProjectDetails({ projectId, userRole, emit }: UseProjectDetai
             update: handleUpdate,
             refresh: handleRefresh,
             submit: handleSubmit,
+            reject: handleReject,
         }
     };
 }
