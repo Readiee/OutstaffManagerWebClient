@@ -6,8 +6,8 @@ export default defineNuxtRouteMiddleware((to) => {
     const token = Array.isArray(to.params.token) ? to.params.token[0] : to.params.token;
     
     if (getToken()) {
-        return navigateTo('/');
+        // return navigateTo('/');
     } else if (token) {
-        setToken(token);
+        // setToken(token);
     }
 });

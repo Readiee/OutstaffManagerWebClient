@@ -186,7 +186,7 @@ watch(visible, (isVisible) => {
             <ProgressSpinner />
         </div>
         
-        <div v-else class="h-96 overflow-y-auto space-y-2">
+        <div v-else class="h-full overflow-y-auto space-y-2">
             <div 
                 v-for="employee in filteredEmployees" 
                 :key="employee.id"
