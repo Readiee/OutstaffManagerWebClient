@@ -2,6 +2,7 @@ import { ref, reactive, computed, watch, type Ref } from 'vue';
 import { getProjectById, submitProject, rejectProject, type Project, type ProjectValidationError } from '@entities/project';
 import { getProjectRoles, type ProjectRole } from '@entities/project-role';
 import { PROJECT_STATUSES, ROLES, type Role, parseDate, convertToIsoFormat } from '@shared';
+import { approveProjectByToken, rejectProjectByToken } from '@shared/api/approval';
 import { useUpdateProject } from '@features/project/update';
 import { useToast } from 'primevue/usetoast';
 
@@ -53,7 +54,8 @@ export function useProjectDetails({ projectId, userRole, reviewToken, emit }: Us
     );
 
     const canSubmit = computed(() => isDraft.value && allRolesHaveCandidates.value && roles.value.length > 0);
-    const canApprove = computed(() => isApproval.value && allRolesHaveSelectedCandidates.value);
+    // const canApprove = computed(() => isApproval.value && allRolesHaveSelectedCandidates.value); TODO: restore later
+    const canApprove = computed(() => isApproval.value);
 
     // Data Fetching
     const fetchProject = async () => {
@@ -63,7 +65,7 @@ export function useProjectDetails({ projectId, userRole, reviewToken, emit }: Us
 
     const fetchRoles = async () => {
         if (!projectId.value) return;
-        roles.value = await getProjectRoles(projectId.value, reviewToken?.value);
+        roles.value = await getProjectRoles(projectId.value);
     };
 
     const loadData = async (silent: boolean = false) => {
@@ -134,7 +136,12 @@ export function useProjectDetails({ projectId, userRole, reviewToken, emit }: Us
     const handleSubmit = async () => {
         if (!projectId.value) return;
 
-        const result = await submitProject(projectId.value);
+        let result;
+        if (reviewToken?.value && !isClient.value) {
+            result = await approveProjectByToken(reviewToken.value);
+        } else {
+            result = await submitProject(projectId.value);
+        }
 
         if (result.success) {
             toast.add({
@@ -159,7 +166,12 @@ export function useProjectDetails({ projectId, userRole, reviewToken, emit }: Us
     const handleReject = async () => {
         if (!projectId.value) return;
 
-        const result = await rejectProject(projectId.value);
+        let result;
+        if (reviewToken?.value && !isClient.value) {
+            result = await rejectProjectByToken(reviewToken.value);
+        } else {
+            result = await rejectProject(projectId.value);
+        }
 
         if (result.success) {
             toast.add({
