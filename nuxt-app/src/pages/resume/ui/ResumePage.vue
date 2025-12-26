@@ -87,10 +87,7 @@ onMounted(async () => {
     if (!session.isAuthenticated) {
         await session.initAuth();
     }
-    if (isEmployee.value) {
-        router.replace('/');
-        return;
-    }
+
     await loadResumes();
 });
 
@@ -183,11 +180,10 @@ const exportDocx = async (empId: number, fileName: string) => {
                 </div>
             </template>
 
-            <!-- Client view: only fake resume, no switch -->
-            <template v-else-if="isClient">
+            <!-- Client & Employee view: only fake resume, no switch -->
+            <template v-else-if="isClient || isEmployee">
                 <div class="rounded-md border border-surface-200 dark:border-surface-700 bg-surface-0 p-4">
                     <div class="mb-4 flex items-center justify-between">
-                        <h2 class="text-xl font-semibold">Резюме</h2>
                         <h2 class="text-xl font-semibold">Резюме</h2>
                         <div class="flex gap-2">
                             <Button icon="pi pi-download" label="PDF" size="small" @click="exportFake"/>
