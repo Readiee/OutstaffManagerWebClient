@@ -21,7 +21,7 @@ onMounted(async () => {
         }
 
         projectId.value = await getProjectIdByToken(token);
-        alert(projectId.value);
+
     } catch (e) {
         console.error('Failed to load project for review', e);
     } finally {
