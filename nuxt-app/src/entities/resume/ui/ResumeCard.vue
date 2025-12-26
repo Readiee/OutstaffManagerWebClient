@@ -42,6 +42,12 @@ const formatSkillLevel = (level: string) => {
   }
 };
 
+const ensureProtocol = (link: string) => {
+  if (!link) return '';
+  if (/^https?:\/\//i.test(link)) return link;
+  return `https://${link}`;
+};
+
 // expose element for PDF export
 defineExpose({ root });
 </script>
@@ -136,7 +142,7 @@ defineExpose({ root });
           <div>
             <div class="font-medium text-zinc-900">{{ c.name }}</div>
             <div class="text-sm text-zinc-600">{{ c.issuer }} • {{ formatIsoDate(c.date) }}</div>
-            <a v-if="c.link" :href="c.link" target="_blank" class="text-sm text-blue-600 hover:underline mt-1 inline-block">
+            <a v-if="c.link" :href="ensureProtocol(c.link)" target="_blank" class="text-sm text-blue-600 hover:underline mt-1 inline-block">
               Посмотреть сертификат
             </a>
           </div>
