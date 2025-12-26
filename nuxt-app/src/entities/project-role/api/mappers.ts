@@ -41,7 +41,7 @@ export function mapRole(r: RoleBackend): ProjectRole {
         name: r.name,
         description: r.description || '',
         skills: r.skills ? r.skills.map(mapSkill) : [],
-        candidatesCount: r.candidatesCount,
-        selectedCandidate: r.selectedCandidate ? mapCandidateForRole(r.selectedCandidate) : undefined,
+        candidatesCount: r.candidates_count,
+        selectedCandidate: r.selected_candidate ? mapCandidateForRole(r.selected_candidate) : undefined,
     };
 }

@@ -6,8 +6,8 @@ export type RoleBackend = {
     name: string;
     description?: string;
     skills?: SkillBackend[];
-    candidatesCount?: number;
-    selectedCandidate?: CandidateBackend;
+    candidates_count?: number;
+    selected_candidate?: CandidateBackend;
 }
 
 export type CreateRoleDTO = {
