@@ -32,12 +32,10 @@ onMounted(async () => {
 
 <template>
     <div class="h-full bg-surface-50 dark:bg-surface-950">
-        hello
         <div v-if="loading" class="flex items-center justify-center h-full">
             <ProgressSpinner />
         </div>
         <div v-else-if="projectId" class="h-full">
-            project id: {{ projectId }}
             <ProjectDetailsPanel 
                 :projectId="projectId"
                 :reviewToken="token"
