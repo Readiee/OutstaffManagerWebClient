@@ -62,9 +62,14 @@ export async function exportElementToPdf(el: HTMLElement, filename = 'resume.pdf
               color: #000;
               background: white;
             }
-            
-            /* Preserve resume styling for print */
+
             @media print {
+              * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                -webkit-user-select: text !important;
+                user-select: text !important;
+              }
               body {
                 background: white;
               }

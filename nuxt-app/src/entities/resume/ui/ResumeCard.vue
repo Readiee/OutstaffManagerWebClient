@@ -24,11 +24,21 @@ const createdAtText = computed(() => {
 });
 
 const skillColor = (level: string) => {
-  switch (level) {
+  switch (level?.toLowerCase()) {
     case 'senior': return '#ef4444';
     case 'middle': return '#eab308';
     case 'junior': return '#22c55e';
     default: return '#3b82f6';
+  }
+};
+
+const formatSkillLevel = (level: string) => {
+  switch (level?.toLowerCase()) {
+    case 'junior': return 'Junior';
+    case 'middle': return 'Middle';
+    case 'senior': return 'Senior';
+    case 'any': return '';
+    default: return level;
   }
 };
 
@@ -37,7 +47,7 @@ defineExpose({ root });
 </script>
 
 <template>
-  <div ref="root" class="bg-white shadow rounded-lg p-6 border border-surface-200 text-zinc-900">
+  <div ref="root" class="bg-white shadow rounded-lg p-6 border border-surface-200 text-zinc-900 print:shadow-none print:border-none print:p-0 print:rounded-none">
     <!-- Header -->
     <div class="grid grid-cols-[96px_1fr] gap-4 items-center">
       <img v-if="resume.avatar" :src="resume.avatar" alt="avatar" class="w-24 h-24 rounded-lg object-cover" />
@@ -55,7 +65,7 @@ defineExpose({ root });
     <div class="my-6 border-b" />
 
     <!-- Summary + Skills -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-8">
       <div>
         <div class="font-semibold mb-2">Резюме</div>
         <p class="text-zinc-700 text-sm whitespace-pre-line">{{ resume.summary }}</p>
@@ -64,8 +74,11 @@ defineExpose({ root });
         <div class="font-semibold mb-2">Навыки</div>
         <div class="grid grid-cols-2 gap-y-2">
           <div v-for="(s, idx) in resume.skills" :key="s.id" class="flex items-center gap-2 text-sm">
-            <span class="inline-block w-2 h-2 rounded-full" :style="{ background: skillColor(s.level) }" />
-            <span class="font-medium">{{ s.name }}</span>
+            <span class="inline-block w-2 h-2 rounded-full shrink-0" :style="{ background: skillColor(s.level), 'print-color-adjust': 'exact', '-webkit-print-color-adjust': 'exact' }" />
+            <span class="font-medium flex flex-col ml-1">
+              {{ s.name }}
+              <span v-if="formatSkillLevel(s.level)" class="text-zinc-500 font-normal text-xs">{{ formatSkillLevel(s.level) }}</span>
+            </span>
           </div>
         </div>
       </div>
@@ -75,7 +88,7 @@ defineExpose({ root });
     <div class="mt-8">
       <div class="font-semibold mb-3">Образование</div>
       <div class="space-y-5">
-        <div v-for="e in resume.education" :key="e.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] gap-3">
+        <div v-for="e in resume.education" :key="e.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] print:grid-cols-[140px_1fr_auto] gap-3">
           <div class="text-zinc-600 text-sm">
             {{ formatIsoDate(e.startDate) }} – {{ e.currentEducation ? 'Сейчас' : formatIsoDate(e.endDate) }}
           </div>
@@ -96,7 +109,7 @@ defineExpose({ root });
     <div class="mt-8">
       <div class="font-semibold mb-3">Опыт работы</div>
       <div class="space-y-6">
-        <div v-for="w in resume.work" :key="w.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] gap-3">
+        <div v-for="w in resume.work" :key="w.id" class="grid grid-cols-1 md:grid-cols-[140px_1fr_auto] print:grid-cols-[140px_1fr_auto] gap-3">
           <div class="text-zinc-600 text-sm">
             {{ formatIsoDate(w.startDate) }} – {{ w.currentJob ? 'Сейчас' : formatIsoDate(w.endDate) }}
           </div>
