@@ -19,4 +19,15 @@ export async function getRoleCandidates(roleId: number): Promise<Candidate[]> {
     return response.map(mapCandidate);
 }
 
+export async function getCandidateById(roleId: number, candidateId: number): Promise<Candidate | null> {
+    try {
+        const response = await apiClient<CandidateBackend>(`/role/${roleId}/candidate/${candidateId}`, {
+            method: 'GET'
+        });
+        return mapCandidate(response);
+    } catch {
+        return null;
+    }
+}
+
 

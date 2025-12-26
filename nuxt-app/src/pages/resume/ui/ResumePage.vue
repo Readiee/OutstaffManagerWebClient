@@ -12,6 +12,7 @@ import ResumeModeSwitch from './components/ResumeModeSwitch.vue';
 // Preview entity and pdf export
 import {ResumeCard, exportElementToPdf} from '@entities/resume';
 import {getEmployeeById} from '@entities/employee/api';
+import {getCandidateById} from '@entities/candidate';
 import {getEmployeeEducation} from '@entities/education/api';
 import {getEmployeeWorkExperience} from '@entities/work-experience/api';
 import {getEmployeeCertifications} from '@entities/certification/api';
@@ -38,16 +39,16 @@ const isManager = computed(() => session.user?.role === ROLES.MANAGER);
 const isClient = computed(() => session.user?.role === ROLES.COMPANY);
 const isEmployee = computed(() => session.user?.role === ROLES.EMPLOYEE);
 
-const getResumeDetailed = async (empId: number) => {
+const getResumeDetailed = async (empId: number, isCandidate = false) => {
     try {
-        const [emp, edu, work, certs] = await Promise.all([
-            getEmployeeById(empId),
+        const [person, edu, work, certs] = await Promise.all([
+            isCandidate ? getCandidateById(roleId.value, empId) : getEmployeeById(empId),
             getEmployeeEducation(empId),
             getEmployeeWorkExperience(empId),
             getEmployeeCertifications(empId)
         ]);
 
-        if (!emp) return null;
+        if (!person) return null;
 
         // Infer title from last job
         const lastJob = work && work.length > 0 ? work.sort((a,b) => Number(b.startDate) - Number(a.startDate))[0] : null;
@@ -55,12 +56,12 @@ const getResumeDetailed = async (empId: number) => {
 
         return {
             title,
-            name: emp.name,
-            avatar: emp.avatar.startsWith('http') ? emp.avatar : 'https://i.sstatic.net/SE2cv.jpg',
+            name: person.name,
+            avatar: person.avatar?.startsWith('http') ? person.avatar : 'https://i.sstatic.net/SE2cv.jpg',
             email: 'employee@company.com', // TODO: API: not supported now
             location: 'Санкт-Петербург',// TODO: API: not supported now
             summary: 'Опытный специалист с широким стеком технологий.',// TODO: API: not supported now
-            skills: emp.skills || [],
+            skills: person.skills || [],
             education: edu || [],
             work: work || [],
             certifications: certs || [],
@@ -75,8 +76,8 @@ const getResumeDetailed = async (empId: number) => {
 const loadResumes = async () => {
     loading.value = true;
     try {
-        realResume.value = await getResumeDetailed(origEmployeeId.value);
-        fakeResume.value = await getResumeDetailed(employeeId.value);
+        realResume.value = await getResumeDetailed(origEmployeeId.value, false);
+        fakeResume.value = await getResumeDetailed(employeeId.value, true);
     } finally {
         loading.value = false;
     }

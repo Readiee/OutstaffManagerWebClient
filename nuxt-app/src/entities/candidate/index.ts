@@ -1,6 +1,7 @@
 import type { Candidate } from './model/types';
 import { 
     getRoleCandidates, 
+    getCandidateById,
     mapCandidate,
     type CandidateBackend 
 } from './api';
@@ -11,6 +12,7 @@ export {
     type Candidate,
     type CandidateBackend,
     getRoleCandidates,
+    getCandidateById,
     mapCandidate,
     CandidateRow
 };

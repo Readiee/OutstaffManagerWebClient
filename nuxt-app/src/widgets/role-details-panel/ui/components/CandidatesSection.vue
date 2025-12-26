@@ -51,9 +51,16 @@ const handleRemoveCandidate = async (candidateId: number) => {
     }
 };
 
-const handleViewResume = (candidateId: number) => {
-    const path = `/projects/${props.projectId}/roles/${props.roleId}/candidates/${candidateId}/resume`;
-    router.push(!props.isManager ? path : `/companies/${props.companyId}${path}`);
+const handleViewResume = (candidate: Candidate) => {
+    const basePath = `/projects/${props.projectId}/roles/${props.roleId}/candidates/${candidate.id}/resume`;
+    const path = props.isManager ? `/companies/${props.companyId}${basePath}` : basePath;
+    
+    const query: Record<string, any> = {};
+    if (props.isManager && candidate.originalEmployeeId) {
+        query.origEmployeeId = candidate.originalEmployeeId;
+    }
+
+    router.push({ path, query });
 };
 
 const getStatusText = (status: SelectionStatus | undefined): string => {
@@ -125,7 +132,7 @@ const getStatusSeverity = (status: SelectionStatus | undefined): 'success' | 'se
                             iconPos="right"
                             severity="secondary" 
                             size="small"
-                            @click="handleViewResume(candidate.id)"
+                            @click="handleViewResume(candidate)"
                         />
                         <Button 
                             v-if="isManager && isDraft"
