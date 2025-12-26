@@ -5,6 +5,7 @@ import { getCompanyById } from '@entities/company';
 import { getProjectById } from '@entities/project';
 import { getEmployeeById } from '@entities/employee';
 import { getProjectRoles } from '@entities/project-role';
+import { getCandidateById } from '@entities/candidate';
 
 const route = useRoute();
 
@@ -81,18 +82,28 @@ const loadDynamicNames = async () => {
     // Employees / Candidates: Resolve name from path /candidates/:id or query ?employee=:id
     employeeName.value = null;
     const candidatesIndex = parts.indexOf('candidates');
-    let empId: number | null = null;
+    let currentCandidateId: number | null = null;
+    let currentEmployeeId: number | null = null;
     
     if (candidatesIndex !== -1 && parts[candidatesIndex + 1]) {
-        const eId = Number(parts[candidatesIndex + 1]);
-        if (!isNaN(eId)) empId = eId;
+        const id = Number(parts[candidatesIndex + 1]);
+        if (!isNaN(id)) currentCandidateId = id;
     }
-    if (!empId && route.query.employee) {
-        empId = Number(route.query.employee);
+    if (!currentCandidateId && route.query.employee) {
+        const id = Number(route.query.employee);
+        if (!isNaN(id)) currentEmployeeId = id;
     }
 
-    if (empId) {
-        const employee = await getEmployeeById(empId);
+    if (currentCandidateId) {
+        if (roleId) {
+            const candidate = await getCandidateById(roleId, currentCandidateId);
+            employeeName.value = candidate?.name || null;
+        } else {
+            const employee = await getEmployeeById(currentCandidateId);
+            employeeName.value = employee?.name || null;
+        }
+    } else if (currentEmployeeId) {
+        const employee = await getEmployeeById(currentEmployeeId);
         employeeName.value = employee?.name || null;
     }
 };
