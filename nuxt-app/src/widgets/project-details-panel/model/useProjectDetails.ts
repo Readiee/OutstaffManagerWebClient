@@ -63,7 +63,7 @@ export function useProjectDetails({ projectId, userRole, reviewToken, emit }: Us
 
     const fetchRoles = async () => {
         if (!projectId.value) return;
-        roles.value = await getProjectRoles(projectId.value);
+        roles.value = await getProjectRoles(projectId.value, reviewToken?.value);
     };
 
     const loadData = async (silent: boolean = false) => {

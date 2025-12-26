@@ -9,8 +9,9 @@ export const apiClient = ofetch.create({
     baseURL: API_config.baseURL,
     onRequest({ options }) {
         const token = getToken();
-        if (token) {
-            const headers = new Headers(options.headers);
+        const headers = new Headers(options.headers);
+        
+        if (token && !headers.has('Authorization')) {
             headers.set('Authorization', `Bearer ${token}`);
             options.headers = headers;
         }
