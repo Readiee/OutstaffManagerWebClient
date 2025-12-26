@@ -53,6 +53,15 @@ const handleConfigure = () => {
 
     router.push(path);
 };
+
+const handleViewResume = (roleId: number) => {
+    const path = `/projects/${props.projectId}/roles/${roleId}/candidates/${props.role.selectedCandidate.id}/resume`;
+    router.push(path);
+};
+const avatarUrl = computed(() => {
+  if (!props.role.selectedCandidate?.avatar.startsWith('http')) return 'https://i.sstatic.net/SE2cv.jpg';
+  return props.role.selectedCandidate?.avatar;
+});
 </script>
 
 <template>
@@ -129,13 +138,13 @@ const handleConfigure = () => {
                         size="small"
                         icon="pi pi-chevron-right"
                         iconPos="right"
-                        @click="emit('viewResume', role.id)"
+                        @click="handleViewResume(role.id)"
                     />
                     <div v-if="role.resumeStatus" class="flex items-center gap-2">
                         <i v-if="role.resumeStatus === 'Оригинальное резюме'" class="pi pi-check-circle text-green-600 text-sm" />
                         <i v-else class="pi pi-exclamation-triangle text-orange-600 text-sm" />
                         <span class="text-sm text-surface-600 dark:text-surface-400">
-                            {{ role.resumeStatus     }}
+                            {{ role.resumeStatus }}
                         </span>
                     </div>
                 </div>
@@ -144,14 +153,14 @@ const handleConfigure = () => {
             <!-- Client footer -->
             <template v-if="isClient && role.selectedCandidate">
                 <div class="flex items-center gap-3">
-                    <Chip class="text-sm" :label="role.selectedCandidate.name" :image="role.selectedCandidate.avatar" />
+                    <Chip class="text-sm" :label="role.selectedCandidate.name" :image="avatarUrl" />
                     <Button 
                         label="Резюме" 
                         link 
                         size="small"
                         icon="pi pi-chevron-right"
                         iconPos="right"
-                        @click="emit('viewResume', role.id)"
+                        @click="handleViewResume(role.id)"
                     />
                 </div>
             </template>

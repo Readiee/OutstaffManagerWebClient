@@ -10,7 +10,7 @@ import {ProfileEditPanel} from '@widgets/profile-edit-panel';
 import ResumeModeSwitch from './components/ResumeModeSwitch.vue';
 
 // Preview entity and pdf export
-import {ResumeCard, exportElementToPdf} from '@entities/resume';
+import {ResumeCard, exportElementToPdf, exportResumeToDocx} from '@entities/resume';
 import {getEmployeeById} from '@entities/employee/api';
 import {getCandidateById} from '@entities/candidate';
 import {getEmployeeEducation} from '@entities/education/api';
@@ -103,6 +103,22 @@ const realResumeFileName = computed(() => `Резюме - ${realResume.value?.na
 const fakeResumeFileName = computed(() => `Резюме - ${fakeResume.value?.name || 'Сотрудник'}`);
 const exportReal = () => realCard.value?.root && exportElementToPdf(realCard.value.root, `${realResumeFileName.value}.pdf`);
 const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.value.root, `${fakeResumeFileName.value}.pdf`);
+
+const exportDocx = async (empId: number, fileName: string) => {
+    try {
+        const blob = await exportResumeToDocx(empId);
+        const url = window.URL.createObjectURL(blob as Blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${fileName}.docx`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+    } catch (e) {
+        console.error('Failed to export DOCX:', e);
+    }
+};
 </script>
 
 <template>
@@ -126,8 +142,12 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                                 <h2 class="text-xl font-semibold">Оригинальное резюме</h2>
                                 <p class="text-xs text-surface-500">С исходными данными сотрудника</p>
                             </div>
-                            <Button v-if="mode === 'preview'" icon="pi pi-download" label="Сохранить PDF" size="small"
-                                    @click="exportReal"/>
+                            <div class="flex gap-2" v-if="mode === 'preview'">
+                                <Button icon="pi pi-download" label="PDF" size="small"
+                                        @click="exportReal"/>
+                                <Button icon="pi pi-file-word" label="Word" size="small" outlined
+                                        @click="exportDocx(origEmployeeId, realResumeFileName)"/>
+                            </div>
                         </div>
 
                         <template v-if="mode === 'edit'">
@@ -145,8 +165,12 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                                 <h2 class="text-xl font-semibold">Скорректированное резюме</h2>
                                 <p class="text-xs text-surface-500">С учетом изменений</p>
                             </div>
-                            <Button v-if="mode === 'preview'" icon="pi pi-download" label="Сохранить PDF" size="small"
-                                    @click="exportFake"/>
+                            <div class="flex gap-2" v-if="mode === 'preview'">
+                                <Button icon="pi pi-download" label="PDF" size="small"
+                                        @click="exportFake"/>
+                                <Button icon="pi pi-file-word" label="Word" size="small" outlined
+                                        @click="exportDocx(employeeId, fakeResumeFileName)"/>
+                            </div>
                         </div>
 
                         <template v-if="mode === 'edit'">
@@ -164,7 +188,12 @@ const exportFake = () => fakeCard.value?.root && exportElementToPdf(fakeCard.val
                 <div class="rounded-md border border-surface-200 dark:border-surface-700 bg-surface-0 p-4">
                     <div class="mb-4 flex items-center justify-between">
                         <h2 class="text-xl font-semibold">Резюме</h2>
-                        <Button icon="pi pi-download" label="Сохранить PDF" size="small" @click="exportFake"/>
+                        <h2 class="text-xl font-semibold">Резюме</h2>
+                        <div class="flex gap-2">
+                            <Button icon="pi pi-download" label="PDF" size="small" @click="exportFake"/>
+                            <Button icon="pi pi-file-word" label="Word" size="small" outlined
+                                    @click="exportDocx(employeeId, fakeResumeFileName)"/>
+                        </div>
                     </div>
                     <ResumeCard ref="fakeCard" :resume="fakeResume"/>
                 </div>
