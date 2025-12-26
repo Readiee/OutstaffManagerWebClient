@@ -8,7 +8,7 @@ import { ProjectDetailsPanel } from '@widgets/project-details-panel';
 import { ROLES } from '@shared';
 
 const route = useRoute();
-const token = `Bearer ${route.params.token}`;
+const token = route.params.token as string;
 
 const projectId = ref<number | null>(null);
 const loading = ref(true);
