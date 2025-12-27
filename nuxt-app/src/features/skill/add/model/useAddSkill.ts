@@ -1,0 +1,71 @@
+import { ref } from 'vue';
+import { type Skill, getSkills } from '@entities/skill';
+import type { SkillLevel } from '@shared';
+import { addSkillToRole as addSkillToRoleApi, addSkillToEmployee as addSkillToEmployeeApi } from '../api';
+
+export function useAddSkill() {
+    const isAdding = ref(false);
+    const error = ref<string | null>(null);
+    const availableSkills = ref<Skill[]>([]);
+    const isLoadingSkills = ref(false);
+
+    const loadAvailableSkills = async () => {
+        isLoadingSkills.value = true;
+        try {
+            availableSkills.value = await getSkills();
+        } catch (e) {
+            error.value = 'Ошибка при загрузке доступных навыков';
+        } finally {
+            isLoadingSkills.value = false;
+        }
+    };
+
+    const addSkillToRole = async (roleId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
+        isAdding.value = true;
+        error.value = null;
+        
+        try {
+            const skillData = {
+                skill_id: skillId,
+                level,
+                description,
+            };
+            return await addSkillToRoleApi(roleId, skillData);
+        } catch (e) {
+            error.value = 'Ошибка при добавлении навыка в роль';
+            return null;
+        } finally {
+            isAdding.value = false;
+        }
+    };
+
+    const addSkillToEmployee = async (employeeId: number, skillId: number, level: SkillLevel, description?: string): Promise<Skill | null> => {
+        isAdding.value = true;
+        error.value = null;
+        
+        try {
+            const skillData = {
+                skill_id: skillId,
+                level,
+                description,
+            };
+            
+            return await addSkillToEmployeeApi(employeeId, skillData);
+        } catch (e) {
+            error.value = 'Ошибка при добавлении навыка для сотрудника';
+            return null;
+        } finally {
+            isAdding.value = false;
+        }
+    };
+
+    return {
+        addSkillToRole,
+        addSkillToEmployee,
+        loadAvailableSkills,
+        isAdding,
+        isLoadingSkills,
+        error,
+        availableSkills
+    };
+}

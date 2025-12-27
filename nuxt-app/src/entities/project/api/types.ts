@@ -1,0 +1,38 @@
+export type ProjectQueryParams = {
+    search?: string;
+    status?: string;
+    sort?: string;
+    client_id?: number;
+    employee_id?: number;
+    with_draft?: boolean;
+    // Not supported yet
+    page?: number;
+    limit?: number;
+}
+
+export type ProjectBackend = {
+    id: number;
+    name: string;
+    client_id: number;
+    description: string;
+    status: string;
+    created_at: string;
+    start_date: string;
+    end_date: string;
+    manager_id: number;
+    roles_count?: number;
+    client_name: string;
+    role?: string;
+}
+
+export type CreateProjectDTO = {
+    name: string;
+    client_id: number;
+}
+
+export type UpdateProjectDTO = Partial<CreateProjectDTO> & {
+    description?: string;
+    status?: string;
+    start_date?: string;
+    end_date?: string;
+};

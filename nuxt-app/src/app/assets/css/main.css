@@ -1,0 +1,25 @@
+/* Ensure postcss-import processes these imports first (postcss.config.cjs) */
+
+/* Tailwind base/styles */
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+@source "../../../pages";
+@source "../../../widgets";
+@source "../../../features";
+@source "../../../entities";
+@source "../../../shared";
+@source "../../../layers";
+@source "../../../components";
+
+/* Tailwind components (pre-PrimeVue so components can be inserted after) */
+/*@import "tailwindcss/components";*/
+
+/* PrimeVue Tailwind CSS (plugin output / utilities for components)
+   Some guides suggest importing a provided primevue/tailwind.css here;
+   we're importing the primeui plugin (tailwindcss-primeui) via tailwind plugins,
+   but if you have a separate primevue/tailwind.css, import it here instead.
+*/
+@import "tailwindcss-primeui";
+
+/* Tailwind utilities */
+@import "tailwindcss/utilities";

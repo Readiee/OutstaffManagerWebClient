@@ -1,0 +1,26 @@
+:root{
+    /* PrimeVue semantic tokens — values are examples, adapt to your palette */
+    /* --p-primary-50:  rgb(239 246 255);
+    --p-primary-100: rgb(219 234 254);
+    --p-primary-200: rgb(191 219 254);
+    --p-primary-300: rgb(147 197 253);
+    --p-primary-400: rgb(96 165 250);
+    --p-primary-500: rgb(59 130 246);
+    --p-primary-600: rgb(37 99 235);
+    --p-primary-700: rgb(29 78 216);
+    --p-primary-800: rgb(30 64 175);
+    --p-primary-900: rgb(30 58 138); */
+
+    /* surfaces */
+    /* --p-surface-50:  rgb(255 255 255);
+    --p-surface-100: rgb(249 250 251);
+    --p-surface-200: rgb(243 244 246);
+    --p-surface-300: rgb(229 231 235);
+    --p-surface-400: rgb(209 213 219);
+    --p-surface-500: rgb(156 163 175); */
+
+    /* alt surface (example) */
+    /* --p-surface-alt: rgb(255 255 255); */
+}
+
+/* helper: map PrimeVue tokens to CSS variables expected by primeui plugin */
